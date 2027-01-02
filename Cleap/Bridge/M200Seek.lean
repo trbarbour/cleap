@@ -23,7 +23,7 @@ open Cleap.Bridge.M180Nearest
 open Cleap.Bridge.M180Seek (Sought Way seek)
 open Cleap.Bridge.M200Choices
 open Cleap.Bridge.NegFind
-open Cleap.Bridge.NegFind.Change (putN withLine)
+open Cleap.Bridge.NegFind.Change (putN)
 open Cleap.Bridge.NegShow (Asked Claim)
 
 /-- The statement for one direction, with `chosen_reading` as its proof. The kernel computes the premise. -/

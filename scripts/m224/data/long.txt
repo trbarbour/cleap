@@ -1,0 +1,732 @@
+quick	1	bakery-300	one	first	syntax	313952
+quick	1	bakery-300	one	first	request	858
+quick	1	bakery-300	one	first	evidence	602642
+quick	1	bakery-300	one	first	check	1201424
+quick	1	bakery-300	one	first	reason	262804
+quick	1	bakery-300	one	first	words	1064
+quick	1	bakery-300	one	first	end	19909
+quick	1	bakery-300	one	first	display	54
+quick	1	bakery-300	one	first	sum	2402712
+quick	1	bakery-300	one	first	whole	2511892
+quick	1	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	1	bakery-300	one	right	syntax	333997
+quick	1	bakery-300	one	right	request	538
+quick	1	bakery-300	one	right	evidence	662506
+quick	1	bakery-300	one	right	check	2532592
+quick	1	bakery-300	one	right	theorem_	943264
+quick	1	bakery-300	one	right	end	15033
+quick	1	bakery-300	one	right	display	1191085
+quick	1	bakery-300	one	right	sum	5679018
+quick	1	bakery-300	one	right	whole	5614168
+quick	1	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	1	bakery-300	one	first	syntax	355866
+again	1	bakery-300	one	first	request	968
+again	1	bakery-300	one	first	evidence	606311
+again	1	bakery-300	one	first	check	1174946
+again	1	bakery-300	one	first	reason	247245
+again	1	bakery-300	one	first	end	17338
+again	1	bakery-300	one	first	display	58
+again	1	bakery-300	one	first	sum	2402734
+again	1	bakery-300	one	first	whole	2351664
+again	1	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	1	bakery-300	one	right	syntax	314830
+again	1	bakery-300	one	right	request	488
+again	1	bakery-300	one	right	evidence	633285
+again	1	bakery-300	one	right	check	2446160
+again	1	bakery-300	one	right	theorem_	955177
+again	1	bakery-300	one	right	end	13505
+again	1	bakery-300	one	right	display	1157355
+again	1	bakery-300	one	right	sum	5520803
+again	1	bakery-300	one	right	whole	5575699
+again	1	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	1	bakery-300	one	first	syntax	355914
+now	1	bakery-300	one	first	request	1005
+now	1	bakery-300	one	first	evidence	665063
+now	1	bakery-300	one	first	check	1248520
+now	1	bakery-300	one	first	reason	236218
+now	1	bakery-300	one	first	end	18649
+now	1	bakery-300	one	first	display	49
+now	1	bakery-300	one	first	sum	2525421
+now	1	bakery-300	one	first	whole	2429768
+now	1	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+now	1	bakery-300	one	right	syntax	326997
+now	1	bakery-300	one	right	request	508
+now	1	bakery-300	one	right	evidence	645364
+now	1	bakery-300	one	right	check	2448851
+now	1	bakery-300	one	right	theorem_	938353
+now	1	bakery-300	one	right	end	13955
+now	1	bakery-300	one	right	display	1222559
+now	1	bakery-300	one	right	sum	5596590
+now	1	bakery-300	one	right	whole	5437087
+now	1	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	2	bakery-300	one	right	whole	5442134
+again	2	bakery-300	one	right	syntax	322509
+again	2	bakery-300	one	right	request	729
+again	2	bakery-300	one	right	evidence	628868
+again	2	bakery-300	one	right	check	2528246
+again	2	bakery-300	one	right	theorem_	957258
+again	2	bakery-300	one	right	end	14653
+again	2	bakery-300	one	right	display	1192521
+again	2	bakery-300	one	right	sum	5644786
+again	2	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	2	bakery-300	one	first	whole	2474270
+again	2	bakery-300	one	first	syntax	321288
+again	2	bakery-300	one	first	request	490
+again	2	bakery-300	one	first	evidence	644384
+again	2	bakery-300	one	first	check	1238900
+again	2	bakery-300	one	first	reason	232444
+again	2	bakery-300	one	first	end	18130
+again	2	bakery-300	one	first	display	27
+again	2	bakery-300	one	first	sum	2455667
+again	2	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+quick	2	bakery-300	one	right	whole	5158187
+quick	2	bakery-300	one	right	syntax	316221
+quick	2	bakery-300	one	right	request	1079
+quick	2	bakery-300	one	right	evidence	603669
+quick	2	bakery-300	one	right	check	2322124
+quick	2	bakery-300	one	right	theorem_	860923
+quick	2	bakery-300	one	right	end	11859
+quick	2	bakery-300	one	right	display	1089488
+quick	2	bakery-300	one	right	sum	5205366
+quick	2	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	2	bakery-300	one	first	whole	2415787
+quick	2	bakery-300	one	first	syntax	313368
+quick	2	bakery-300	one	first	request	787
+quick	2	bakery-300	one	first	evidence	612033
+quick	2	bakery-300	one	first	check	1137955
+quick	2	bakery-300	one	first	reason	230550
+quick	2	bakery-300	one	first	words	118
+quick	2	bakery-300	one	first	end	15031
+quick	2	bakery-300	one	first	display	25
+quick	2	bakery-300	one	first	sum	2309872
+quick	2	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+now	2	bakery-300	one	right	whole	5255995
+now	2	bakery-300	one	right	syntax	308041
+now	2	bakery-300	one	right	request	658
+now	2	bakery-300	one	right	evidence	611542
+now	2	bakery-300	one	right	check	2558192
+now	2	bakery-300	one	right	theorem_	1026569
+now	2	bakery-300	one	right	end	17745
+now	2	bakery-300	one	right	display	1161101
+now	2	bakery-300	one	right	sum	5683851
+now	2	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	2	bakery-300	one	first	whole	2458216
+now	2	bakery-300	one	first	syntax	322657
+now	2	bakery-300	one	first	request	444
+now	2	bakery-300	one	first	evidence	626226
+now	2	bakery-300	one	first	check	1318265
+now	2	bakery-300	one	first	reason	253202
+now	2	bakery-300	one	first	end	18662
+now	2	bakery-300	one	first	display	27
+now	2	bakery-300	one	first	sum	2539484
+now	2	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+now	3	bakery-300	one	first	syntax	441729
+now	3	bakery-300	one	first	request	3793
+now	3	bakery-300	one	first	evidence	1017540
+now	3	bakery-300	one	first	check	1362300
+now	3	bakery-300	one	first	reason	356039
+now	3	bakery-300	one	first	end	23386
+now	3	bakery-300	one	first	display	53
+now	3	bakery-300	one	first	sum	3204843
+now	3	bakery-300	one	first	whole	2577775
+now	3	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+now	3	bakery-300	one	right	syntax	344858
+now	3	bakery-300	one	right	request	560
+now	3	bakery-300	one	right	evidence	661488
+now	3	bakery-300	one	right	check	2613317
+now	3	bakery-300	one	right	theorem_	1043339
+now	3	bakery-300	one	right	end	15640
+now	3	bakery-300	one	right	display	1220059
+now	3	bakery-300	one	right	sum	5899264
+now	3	bakery-300	one	right	whole	5832107
+now	3	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	3	bakery-300	one	first	syntax	334389
+quick	3	bakery-300	one	first	request	961
+quick	3	bakery-300	one	first	evidence	633564
+quick	3	bakery-300	one	first	check	1296406
+quick	3	bakery-300	one	first	reason	270677
+quick	3	bakery-300	one	first	words	728
+quick	3	bakery-300	one	first	end	16506
+quick	3	bakery-300	one	first	display	52
+quick	3	bakery-300	one	first	sum	2553286
+quick	3	bakery-300	one	first	whole	2459322
+quick	3	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	3	bakery-300	one	right	syntax	331664
+quick	3	bakery-300	one	right	request	572
+quick	3	bakery-300	one	right	evidence	642137
+quick	3	bakery-300	one	right	check	2528862
+quick	3	bakery-300	one	right	theorem_	972646
+quick	3	bakery-300	one	right	end	14699
+quick	3	bakery-300	one	right	display	1202056
+quick	3	bakery-300	one	right	sum	5692638
+quick	3	bakery-300	one	right	whole	6071835
+quick	3	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	3	bakery-300	one	first	syntax	362525
+again	3	bakery-300	one	first	request	1065
+again	3	bakery-300	one	first	evidence	684932
+again	3	bakery-300	one	first	check	1351700
+again	3	bakery-300	one	first	reason	220992
+again	3	bakery-300	one	first	end	18802
+again	3	bakery-300	one	first	display	73
+again	3	bakery-300	one	first	sum	2640094
+again	3	bakery-300	one	first	whole	2521233
+again	3	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	3	bakery-300	one	right	syntax	348120
+again	3	bakery-300	one	right	request	481
+again	3	bakery-300	one	right	evidence	657937
+again	3	bakery-300	one	right	check	2569743
+again	3	bakery-300	one	right	theorem_	1018855
+again	3	bakery-300	one	right	end	15194
+again	3	bakery-300	one	right	display	1185474
+again	3	bakery-300	one	right	sum	5795808
+again	3	bakery-300	one	right	whole	5849687
+again	3	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	4	bakery-300	one	right	whole	5656011
+quick	4	bakery-300	one	right	syntax	331140
+quick	4	bakery-300	one	right	request	676
+quick	4	bakery-300	one	right	evidence	644555
+quick	4	bakery-300	one	right	check	2547884
+quick	4	bakery-300	one	right	theorem_	995145
+quick	4	bakery-300	one	right	end	16516
+quick	4	bakery-300	one	right	display	1208240
+quick	4	bakery-300	one	right	sum	5744160
+quick	4	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	4	bakery-300	one	first	whole	2552877
+quick	4	bakery-300	one	first	syntax	342743
+quick	4	bakery-300	one	first	request	558
+quick	4	bakery-300	one	first	evidence	641264
+quick	4	bakery-300	one	first	check	1258084
+quick	4	bakery-300	one	first	reason	245845
+quick	4	bakery-300	one	first	words	129
+quick	4	bakery-300	one	first	end	17463
+quick	4	bakery-300	one	first	display	24
+quick	4	bakery-300	one	first	sum	2506113
+quick	4	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+now	4	bakery-300	one	right	whole	5928765
+now	4	bakery-300	one	right	syntax	377551
+now	4	bakery-300	one	right	request	2069
+now	4	bakery-300	one	right	evidence	648050
+now	4	bakery-300	one	right	check	2643756
+now	4	bakery-300	one	right	theorem_	1062968
+now	4	bakery-300	one	right	end	16354
+now	4	bakery-300	one	right	display	1223557
+now	4	bakery-300	one	right	sum	5974307
+now	4	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	4	bakery-300	one	first	whole	2529364
+now	4	bakery-300	one	first	syntax	344689
+now	4	bakery-300	one	first	request	558
+now	4	bakery-300	one	first	evidence	618596
+now	4	bakery-300	one	first	check	1301319
+now	4	bakery-300	one	first	reason	228415
+now	4	bakery-300	one	first	end	19444
+now	4	bakery-300	one	first	display	89
+now	4	bakery-300	one	first	sum	2513112
+now	4	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	4	bakery-300	one	right	whole	5546217
+again	4	bakery-300	one	right	syntax	320743
+again	4	bakery-300	one	right	request	715
+again	4	bakery-300	one	right	evidence	618053
+again	4	bakery-300	one	right	check	2473181
+again	4	bakery-300	one	right	theorem_	953719
+again	4	bakery-300	one	right	end	13581
+again	4	bakery-300	one	right	display	1129843
+again	4	bakery-300	one	right	sum	5509838
+again	4	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	4	bakery-300	one	first	whole	2435254
+again	4	bakery-300	one	first	syntax	346289
+again	4	bakery-300	one	first	request	617
+again	4	bakery-300	one	first	evidence	620811
+again	4	bakery-300	one	first	check	1228016
+again	4	bakery-300	one	first	reason	221822
+again	4	bakery-300	one	first	end	18735
+again	4	bakery-300	one	first	display	26
+again	4	bakery-300	one	first	sum	2436319
+again	4	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	5	bakery-300	one	first	syntax	301507
+again	5	bakery-300	one	first	request	1052
+again	5	bakery-300	one	first	evidence	624433
+again	5	bakery-300	one	first	check	1149819
+again	5	bakery-300	one	first	reason	228815
+again	5	bakery-300	one	first	end	18564
+again	5	bakery-300	one	first	display	47
+again	5	bakery-300	one	first	sum	2324240
+again	5	bakery-300	one	first	whole	2352013
+again	5	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	5	bakery-300	one	right	syntax	340512
+again	5	bakery-300	one	right	request	464
+again	5	bakery-300	one	right	evidence	660799
+again	5	bakery-300	one	right	check	2535862
+again	5	bakery-300	one	right	theorem_	989513
+again	5	bakery-300	one	right	end	15386
+again	5	bakery-300	one	right	display	1188570
+again	5	bakery-300	one	right	sum	5731109
+again	5	bakery-300	one	right	whole	5669161
+again	5	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	5	bakery-300	one	first	syntax	330564
+now	5	bakery-300	one	first	request	4102
+now	5	bakery-300	one	first	evidence	623969
+now	5	bakery-300	one	first	check	1270143
+now	5	bakery-300	one	first	reason	246490
+now	5	bakery-300	one	first	end	19453
+now	5	bakery-300	one	first	display	58
+now	5	bakery-300	one	first	sum	2494783
+now	5	bakery-300	one	first	whole	2396016
+now	5	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+now	5	bakery-300	one	right	syntax	334960
+now	5	bakery-300	one	right	request	469
+now	5	bakery-300	one	right	evidence	632092
+now	5	bakery-300	one	right	check	2501026
+now	5	bakery-300	one	right	theorem_	987148
+now	5	bakery-300	one	right	end	16331
+now	5	bakery-300	one	right	display	1223640
+now	5	bakery-300	one	right	sum	5695669
+now	5	bakery-300	one	right	whole	5685757
+now	5	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	5	bakery-300	one	first	syntax	314225
+quick	5	bakery-300	one	first	request	1136
+quick	5	bakery-300	one	first	evidence	621503
+quick	5	bakery-300	one	first	check	1191424
+quick	5	bakery-300	one	first	reason	251809
+quick	5	bakery-300	one	first	words	896
+quick	5	bakery-300	one	first	end	18847
+quick	5	bakery-300	one	first	display	115
+quick	5	bakery-300	one	first	sum	2399958
+quick	5	bakery-300	one	first	whole	2357946
+quick	5	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	5	bakery-300	one	right	syntax	324682
+quick	5	bakery-300	one	right	request	498
+quick	5	bakery-300	one	right	evidence	622919
+quick	5	bakery-300	one	right	check	2431978
+quick	5	bakery-300	one	right	theorem_	923588
+quick	5	bakery-300	one	right	end	13864
+quick	5	bakery-300	one	right	display	1160503
+quick	5	bakery-300	one	right	sum	5478037
+quick	5	bakery-300	one	right	whole	5608240
+quick	5	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	6	bakery-300	one	right	whole	5399064
+now	6	bakery-300	one	right	syntax	327436
+now	6	bakery-300	one	right	request	718
+now	6	bakery-300	one	right	evidence	658437
+now	6	bakery-300	one	right	check	2487421
+now	6	bakery-300	one	right	theorem_	955514
+now	6	bakery-300	one	right	end	13693
+now	6	bakery-300	one	right	display	1135261
+now	6	bakery-300	one	right	sum	5578484
+now	6	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	6	bakery-300	one	first	whole	2447264
+now	6	bakery-300	one	first	syntax	323515
+now	6	bakery-300	one	first	request	730
+now	6	bakery-300	one	first	evidence	632426
+now	6	bakery-300	one	first	check	1247301
+now	6	bakery-300	one	first	reason	232750
+now	6	bakery-300	one	first	end	18477
+now	6	bakery-300	one	first	display	25
+now	6	bakery-300	one	first	sum	2455227
+now	6	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	6	bakery-300	one	right	whole	5362217
+again	6	bakery-300	one	right	syntax	298601
+again	6	bakery-300	one	right	request	707
+again	6	bakery-300	one	right	evidence	606990
+again	6	bakery-300	one	right	check	2384190
+again	6	bakery-300	one	right	theorem_	912759
+again	6	bakery-300	one	right	end	13610
+again	6	bakery-300	one	right	display	1113737
+again	6	bakery-300	one	right	sum	5330597
+again	6	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	6	bakery-300	one	first	whole	2380929
+again	6	bakery-300	one	first	syntax	326166
+again	6	bakery-300	one	first	request	560
+again	6	bakery-300	one	first	evidence	606909
+again	6	bakery-300	one	first	check	1164788
+again	6	bakery-300	one	first	reason	229035
+again	6	bakery-300	one	first	end	20482
+again	6	bakery-300	one	first	display	30
+again	6	bakery-300	one	first	sum	2347973
+again	6	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+quick	6	bakery-300	one	right	whole	5240883
+quick	6	bakery-300	one	right	syntax	302445
+quick	6	bakery-300	one	right	request	701
+quick	6	bakery-300	one	right	evidence	601099
+quick	6	bakery-300	one	right	check	2380555
+quick	6	bakery-300	one	right	theorem_	945337
+quick	6	bakery-300	one	right	end	14866
+quick	6	bakery-300	one	right	display	1146642
+quick	6	bakery-300	one	right	sum	5391647
+quick	6	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	6	bakery-300	one	first	whole	2454889
+quick	6	bakery-300	one	first	syntax	315326
+quick	6	bakery-300	one	first	request	610
+quick	6	bakery-300	one	first	evidence	624422
+quick	6	bakery-300	one	first	check	1171348
+quick	6	bakery-300	one	first	reason	240300
+quick	6	bakery-300	one	first	words	113
+quick	6	bakery-300	one	first	end	15255
+quick	6	bakery-300	one	first	display	24
+quick	6	bakery-300	one	first	sum	2367402
+quick	6	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	7	bakery-300	one	first	syntax	299077
+quick	7	bakery-300	one	first	request	1040
+quick	7	bakery-300	one	first	evidence	623600
+quick	7	bakery-300	one	first	check	1206239
+quick	7	bakery-300	one	first	reason	250311
+quick	7	bakery-300	one	first	words	410
+quick	7	bakery-300	one	first	end	18705
+quick	7	bakery-300	one	first	display	66
+quick	7	bakery-300	one	first	sum	2399452
+quick	7	bakery-300	one	first	whole	2363526
+quick	7	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	7	bakery-300	one	right	syntax	327295
+quick	7	bakery-300	one	right	request	494
+quick	7	bakery-300	one	right	evidence	622402
+quick	7	bakery-300	one	right	check	2454243
+quick	7	bakery-300	one	right	theorem_	942309
+quick	7	bakery-300	one	right	end	14066
+quick	7	bakery-300	one	right	display	1140275
+quick	7	bakery-300	one	right	sum	5501086
+quick	7	bakery-300	one	right	whole	5500779
+quick	7	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	7	bakery-300	one	first	syntax	338755
+again	7	bakery-300	one	first	request	4540
+again	7	bakery-300	one	first	evidence	610393
+again	7	bakery-300	one	first	check	1249522
+again	7	bakery-300	one	first	reason	218438
+again	7	bakery-300	one	first	end	18568
+again	7	bakery-300	one	first	display	56
+again	7	bakery-300	one	first	sum	2440276
+again	7	bakery-300	one	first	whole	2361320
+again	7	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	7	bakery-300	one	right	syntax	312173
+again	7	bakery-300	one	right	request	464
+again	7	bakery-300	one	right	evidence	626200
+again	7	bakery-300	one	right	check	2546671
+again	7	bakery-300	one	right	theorem_	1012721
+again	7	bakery-300	one	right	end	16433
+again	7	bakery-300	one	right	display	1153930
+again	7	bakery-300	one	right	sum	5668595
+again	7	bakery-300	one	right	whole	5701659
+again	7	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	7	bakery-300	one	first	syntax	356623
+now	7	bakery-300	one	first	request	1099
+now	7	bakery-300	one	first	evidence	636499
+now	7	bakery-300	one	first	check	1344951
+now	7	bakery-300	one	first	reason	203271
+now	7	bakery-300	one	first	end	18380
+now	7	bakery-300	one	first	display	50
+now	7	bakery-300	one	first	sum	2560878
+now	7	bakery-300	one	first	whole	2474694
+now	7	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+now	7	bakery-300	one	right	syntax	344211
+now	7	bakery-300	one	right	request	964
+now	7	bakery-300	one	right	evidence	614447
+now	7	bakery-300	one	right	check	2650084
+now	7	bakery-300	one	right	theorem_	1082785
+now	7	bakery-300	one	right	end	23719
+now	7	bakery-300	one	right	display	1218768
+now	7	bakery-300	one	right	sum	5934982
+now	7	bakery-300	one	right	whole	5955668
+now	7	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	8	bakery-300	one	right	whole	6024844
+again	8	bakery-300	one	right	syntax	364711
+again	8	bakery-300	one	right	request	2269
+again	8	bakery-300	one	right	evidence	638136
+again	8	bakery-300	one	right	check	2649332
+again	8	bakery-300	one	right	theorem_	1056386
+again	8	bakery-300	one	right	end	17301
+again	8	bakery-300	one	right	display	1205451
+again	8	bakery-300	one	right	sum	5933590
+again	8	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	8	bakery-300	one	first	whole	2569898
+again	8	bakery-300	one	first	syntax	365204
+again	8	bakery-300	one	first	request	565
+again	8	bakery-300	one	first	evidence	672260
+again	8	bakery-300	one	first	check	1392215
+again	8	bakery-300	one	first	reason	245910
+again	8	bakery-300	one	first	end	20005
+again	8	bakery-300	one	first	display	55
+again	8	bakery-300	one	first	sum	2696217
+again	8	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+quick	8	bakery-300	one	right	whole	6352283
+quick	8	bakery-300	one	right	syntax	345891
+quick	8	bakery-300	one	right	request	765
+quick	8	bakery-300	one	right	evidence	681139
+quick	8	bakery-300	one	right	check	2761136
+quick	8	bakery-300	one	right	theorem_	1116695
+quick	8	bakery-300	one	right	end	17717
+quick	8	bakery-300	one	right	display	1267818
+quick	8	bakery-300	one	right	sum	6191164
+quick	8	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	8	bakery-300	one	first	whole	2720564
+quick	8	bakery-300	one	first	syntax	381024
+quick	8	bakery-300	one	first	request	503
+quick	8	bakery-300	one	first	evidence	694891
+quick	8	bakery-300	one	first	check	1359679
+quick	8	bakery-300	one	first	reason	260974
+quick	8	bakery-300	one	first	words	139
+quick	8	bakery-300	one	first	end	17777
+quick	8	bakery-300	one	first	display	125
+quick	8	bakery-300	one	first	sum	2715116
+quick	8	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+now	8	bakery-300	one	right	whole	6730297
+now	8	bakery-300	one	right	syntax	578295
+now	8	bakery-300	one	right	request	1913
+now	8	bakery-300	one	right	evidence	860042
+now	8	bakery-300	one	right	check	2770584
+now	8	bakery-300	one	right	theorem_	1151781
+now	8	bakery-300	one	right	end	17551
+now	8	bakery-300	one	right	display	1265711
+now	8	bakery-300	one	right	sum	6645880
+now	8	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	8	bakery-300	one	first	whole	2727606
+now	8	bakery-300	one	first	syntax	369585
+now	8	bakery-300	one	first	request	539
+now	8	bakery-300	one	first	evidence	686197
+now	8	bakery-300	one	first	check	1367803
+now	8	bakery-300	one	first	reason	244130
+now	8	bakery-300	one	first	end	20208
+now	8	bakery-300	one	first	display	26
+now	8	bakery-300	one	first	sum	2688492
+now	8	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+now	9	bakery-300	one	first	syntax	462862
+now	9	bakery-300	one	first	request	1254
+now	9	bakery-300	one	first	evidence	895266
+now	9	bakery-300	one	first	check	1495861
+now	9	bakery-300	one	first	reason	267367
+now	9	bakery-300	one	first	end	22513
+now	9	bakery-300	one	first	display	55
+now	9	bakery-300	one	first	sum	3145180
+now	9	bakery-300	one	first	whole	2716408
+now	9	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+now	9	bakery-300	one	right	syntax	387978
+now	9	bakery-300	one	right	request	759
+now	9	bakery-300	one	right	evidence	711400
+now	9	bakery-300	one	right	check	2734276
+now	9	bakery-300	one	right	theorem_	1119564
+now	9	bakery-300	one	right	end	19570
+now	9	bakery-300	one	right	display	1252836
+now	9	bakery-300	one	right	sum	6226387
+now	9	bakery-300	one	right	whole	6086320
+now	9	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	9	bakery-300	one	first	syntax	368041
+quick	9	bakery-300	one	first	request	5453
+quick	9	bakery-300	one	first	evidence	658156
+quick	9	bakery-300	one	first	check	1375912
+quick	9	bakery-300	one	first	reason	262227
+quick	9	bakery-300	one	first	words	1207
+quick	9	bakery-300	one	first	end	20219
+quick	9	bakery-300	one	first	display	64
+quick	9	bakery-300	one	first	sum	2691283
+quick	9	bakery-300	one	first	whole	2672038
+quick	9	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	9	bakery-300	one	right	syntax	489394
+quick	9	bakery-300	one	right	request	631
+quick	9	bakery-300	one	right	evidence	1124809
+quick	9	bakery-300	one	right	check	3552232
+quick	9	bakery-300	one	right	theorem_	1141126
+quick	9	bakery-300	one	right	end	18965
+quick	9	bakery-300	one	right	display	1271940
+quick	9	bakery-300	one	right	sum	7599101
+quick	9	bakery-300	one	right	whole	8067091
+quick	9	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	9	bakery-300	one	first	syntax	360220
+again	9	bakery-300	one	first	request	4071
+again	9	bakery-300	one	first	evidence	793288
+again	9	bakery-300	one	first	check	1334631
+again	9	bakery-300	one	first	reason	426877
+again	9	bakery-300	one	first	end	21323
+again	9	bakery-300	one	first	display	95
+again	9	bakery-300	one	first	sum	2940509
+again	9	bakery-300	one	first	whole	2622722
+again	9	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	9	bakery-300	one	right	syntax	346284
+again	9	bakery-300	one	right	request	501
+again	9	bakery-300	one	right	evidence	649100
+again	9	bakery-300	one	right	check	2667171
+again	9	bakery-300	one	right	theorem_	1117015
+again	9	bakery-300	one	right	end	18777
+again	9	bakery-300	one	right	display	1247327
+again	9	bakery-300	one	right	sum	6046177
+again	9	bakery-300	one	right	whole	6111580
+again	9	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	10	bakery-300	one	right	whole	6076450
+quick	10	bakery-300	one	right	syntax	558479
+quick	10	bakery-300	one	right	request	2317
+quick	10	bakery-300	one	right	evidence	1112485
+quick	10	bakery-300	one	right	check	3295733
+quick	10	bakery-300	one	right	theorem_	1102051
+quick	10	bakery-300	one	right	end	16586
+quick	10	bakery-300	one	right	display	1248796
+quick	10	bakery-300	one	right	sum	7336449
+quick	10	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	10	bakery-300	one	first	whole	2616342
+quick	10	bakery-300	one	first	syntax	412552
+quick	10	bakery-300	one	first	request	582
+quick	10	bakery-300	one	first	evidence	1152066
+quick	10	bakery-300	one	first	check	1867706
+quick	10	bakery-300	one	first	reason	287692
+quick	10	bakery-300	one	first	words	200
+quick	10	bakery-300	one	first	end	22275
+quick	10	bakery-300	one	first	display	37
+quick	10	bakery-300	one	first	sum	3743114
+quick	10	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+now	10	bakery-300	one	right	whole	7284921
+now	10	bakery-300	one	right	syntax	386433
+now	10	bakery-300	one	right	request	1432
+now	10	bakery-300	one	right	evidence	712815
+now	10	bakery-300	one	right	check	2871424
+now	10	bakery-300	one	right	theorem_	1180564
+now	10	bakery-300	one	right	end	23022
+now	10	bakery-300	one	right	display	1311834
+now	10	bakery-300	one	right	sum	6487527
+now	10	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	10	bakery-300	one	first	whole	3062602
+now	10	bakery-300	one	first	syntax	362107
+now	10	bakery-300	one	first	request	576
+now	10	bakery-300	one	first	evidence	769639
+now	10	bakery-300	one	first	check	1512296
+now	10	bakery-300	one	first	reason	260417
+now	10	bakery-300	one	first	end	23376
+now	10	bakery-300	one	first	display	46
+now	10	bakery-300	one	first	sum	2928459
+now	10	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	10	bakery-300	one	right	whole	7278935
+again	10	bakery-300	one	right	syntax	529454
+again	10	bakery-300	one	right	request	936
+again	10	bakery-300	one	right	evidence	1139604
+again	10	bakery-300	one	right	check	3896946
+again	10	bakery-300	one	right	theorem_	1658115
+again	10	bakery-300	one	right	end	26266
+again	10	bakery-300	one	right	display	1595981
+again	10	bakery-300	one	right	sum	8847305
+again	10	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	10	bakery-300	one	first	whole	2656097
+again	10	bakery-300	one	first	syntax	382065
+again	10	bakery-300	one	first	request	730
+again	10	bakery-300	one	first	evidence	1214396
+again	10	bakery-300	one	first	check	1762022
+again	10	bakery-300	one	first	reason	258436
+again	10	bakery-300	one	first	end	32369
+again	10	bakery-300	one	first	display	38
+again	10	bakery-300	one	first	sum	3650059
+again	10	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	11	bakery-300	one	first	syntax	410049
+again	11	bakery-300	one	first	request	1062
+again	11	bakery-300	one	first	evidence	973321
+again	11	bakery-300	one	first	check	1915368
+again	11	bakery-300	one	first	reason	341293
+again	11	bakery-300	one	first	end	27814
+again	11	bakery-300	one	first	display	66
+again	11	bakery-300	one	first	sum	3668976
+again	11	bakery-300	one	first	whole	3363157
+again	11	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	11	bakery-300	one	right	syntax	372071
+again	11	bakery-300	one	right	request	676
+again	11	bakery-300	one	right	evidence	676871
+again	11	bakery-300	one	right	check	2841159
+again	11	bakery-300	one	right	theorem_	1103389
+again	11	bakery-300	one	right	end	17631
+again	11	bakery-300	one	right	display	1336562
+again	11	bakery-300	one	right	sum	6348362
+again	11	bakery-300	one	right	whole	6612077
+again	11	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	11	bakery-300	one	first	syntax	583824
+now	11	bakery-300	one	first	request	1387
+now	11	bakery-300	one	first	evidence	1178969
+now	11	bakery-300	one	first	check	1920312
+now	11	bakery-300	one	first	reason	374274
+now	11	bakery-300	one	first	end	31813
+now	11	bakery-300	one	first	display	72
+now	11	bakery-300	one	first	sum	4090654
+now	11	bakery-300	one	first	whole	3348893
+now	11	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+now	11	bakery-300	one	right	syntax	354076
+now	11	bakery-300	one	right	request	630
+now	11	bakery-300	one	right	evidence	679548
+now	11	bakery-300	one	right	check	2809130
+now	11	bakery-300	one	right	theorem_	1119766
+now	11	bakery-300	one	right	end	17126
+now	11	bakery-300	one	right	display	1265173
+now	11	bakery-300	one	right	sum	6245453
+now	11	bakery-300	one	right	whole	6178439
+now	11	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	11	bakery-300	one	first	syntax	350526
+quick	11	bakery-300	one	first	request	4358
+quick	11	bakery-300	one	first	evidence	744811
+quick	11	bakery-300	one	first	check	1437082
+quick	11	bakery-300	one	first	reason	266506
+quick	11	bakery-300	one	first	words	171
+quick	11	bakery-300	one	first	end	17130
+quick	11	bakery-300	one	first	display	58
+quick	11	bakery-300	one	first	sum	2820645
+quick	11	bakery-300	one	first	whole	2532227
+quick	11	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	11	bakery-300	one	right	syntax	335716
+quick	11	bakery-300	one	right	request	534
+quick	11	bakery-300	one	right	evidence	689326
+quick	11	bakery-300	one	right	check	2544474
+quick	11	bakery-300	one	right	theorem_	1161741
+quick	11	bakery-300	one	right	end	17516
+quick	11	bakery-300	one	right	display	1240733
+quick	11	bakery-300	one	right	sum	5990042
+quick	11	bakery-300	one	right	whole	6071184
+quick	11	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	12	bakery-300	one	right	whole	8104527
+now	12	bakery-300	one	right	syntax	377076
+now	12	bakery-300	one	right	request	2098
+now	12	bakery-300	one	right	evidence	663298
+now	12	bakery-300	one	right	check	2650338
+now	12	bakery-300	one	right	theorem_	1336635
+now	12	bakery-300	one	right	end	24289
+now	12	bakery-300	one	right	display	1557389
+now	12	bakery-300	one	right	sum	6611126
+now	12	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+now	12	bakery-300	one	first	whole	2890707
+now	12	bakery-300	one	first	syntax	476755
+now	12	bakery-300	one	first	request	723
+now	12	bakery-300	one	first	evidence	981766
+now	12	bakery-300	one	first	check	1292132
+now	12	bakery-300	one	first	reason	240896
+now	12	bakery-300	one	first	end	19347
+now	12	bakery-300	one	first	display	52
+now	12	bakery-300	one	first	sum	3011673
+now	12	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+again	12	bakery-300	one	right	whole	5956312
+again	12	bakery-300	one	right	syntax	413892
+again	12	bakery-300	one	right	request	3112
+again	12	bakery-300	one	right	evidence	706266
+again	12	bakery-300	one	right	check	2644332
+again	12	bakery-300	one	right	theorem_	1165085
+again	12	bakery-300	one	right	end	15353
+again	12	bakery-300	one	right	display	1605435
+again	12	bakery-300	one	right	sum	6553480
+again	12	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+again	12	bakery-300	one	first	whole	3777316
+again	12	bakery-300	one	first	syntax	518381
+again	12	bakery-300	one	first	request	579
+again	12	bakery-300	one	first	evidence	1050828
+again	12	bakery-300	one	first	check	1805952
+again	12	bakery-300	one	first	reason	242376
+again	12	bakery-300	one	first	end	19803
+again	12	bakery-300	one	first	display	38
+again	12	bakery-300	one	first	sum	3637960
+again	12	bakery-300	one	first	said	[#: this evidence is refused, but the reason can't be read:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnos
+quick	12	bakery-300	one	right	whole	8392739
+quick	12	bakery-300	one	right	syntax	540776
+quick	12	bakery-300	one	right	request	1494
+quick	12	bakery-300	one	right	evidence	1158548
+quick	12	bakery-300	one	right	check	2934767
+quick	12	bakery-300	one	right	theorem_	964158
+quick	12	bakery-300	one	right	end	14051
+quick	12	bakery-300	one	right	display	1203669
+quick	12	bakery-300	one	right	sum	6817466
+quick	12	bakery-300	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	12	bakery-300	one	first	whole	2468546
+quick	12	bakery-300	one	first	syntax	327850
+quick	12	bakery-300	one	first	request	466
+quick	12	bakery-300	one	first	evidence	639390
+quick	12	bakery-300	one	first	check	1185497
+quick	12	bakery-300	one	first	reason	246180
+quick	12	bakery-300	one	first	words	132
+quick	12	bakery-300	one	first	end	15925
+quick	12	bakery-300	one	first	display	21
+quick	12	bakery-300	one	first	sum	2415465
+quick	12	bakery-300	one	first	said	[#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

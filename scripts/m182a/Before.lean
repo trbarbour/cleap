@@ -71,7 +71,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
   let (p, claim) ← match ← stage .request (problem a) with
     | .ok (.plain p claim) => pure (p, claim)
-    | .ok (.choice t k m ws) => return .choice (← search watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
+    | .ok (.choice t k m ws _) => return .choice (← search watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
     | .error w => ended .request w
   let ((found, barriers), spent) ← stage .search do
     let r := look p.names.length p.rows lim ()

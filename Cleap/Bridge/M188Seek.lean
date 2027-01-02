@@ -19,7 +19,6 @@ open Cleap.Bridge.M171Change (today?)
 open Cleap.Bridge.M180Nearest
 open Cleap.Bridge.M180Seek (Sought Way Changed seek)
 open Cleap.Bridge.NegFind
-open Cleap.Bridge.NegFind.Change (withLine)
 open Cleap.Bridge.NegShow (Asked Claim)
 
 /-- What is asked for: the request, its numbers, the requested value and its number, and the query with the guard for it. -/
@@ -96,11 +95,11 @@ def replyText (a : Asked) (name : String) (i : Nat) (r : Reply) (lim : M92Joint.
   let unread := s!"{name}: how it has to change isn't read for this query"
   let said : MetaM String := match r with
     | .direct (.no _ _ none _) => return ((← M171Seek.change a i lim).map fun (c, _) => c.text name).getD unread
-    | .choice (.no _) => return ((← M180Seek.change a i lim).map (·.text name)).getD unread
-    | .direct (.no _ _ (some _) _) | .choice (.excluded ..) => do
+    | .choice (.no _) | .cases _ (.no _) => return ((← M180Seek.change a i lim).map (·.text name)).getD unread
+    | .direct (.no _ _ (some _) _) | .choice (.excluded ..) | .cases _ (.excluded ..) => do
       let some w ← Wanted.of a | return unread
       return ((← change w i lim).map (line name w.m)).getD unread
-    | .direct (.yes ..) | .choice (.yes ..) => return s!"{name}: no change is needed"
+    | .direct (.yes ..) | .choice (.yes ..) | .cases _ (.yes ..) => return s!"{name}: no change is needed"
     | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"
   return withLine r.text (← said)
 

@@ -128,7 +128,7 @@ def search (p : Policy) (note : Note) (watch : Watch) (q : Question MetaM) (lim 
 /-- `NegFind.answer` for a query with a choice. Any other request isn't one for this step. -/
 def answer (p : Policy) (note : Note) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Reply := do
   match ← within (fun r => return ⟨.spent r, .request, []⟩) (do watch .request; problem a) with
-  | .ok (.choice t k m ws) => return .choice (← search p note watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
+  | .ok (.choice t k m ws _) => return .choice (← search p note watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
   | .ok (.plain ..) => throwError "a query without a choice"
   | .error w => throwThe First ⟨w, .request, []⟩
 

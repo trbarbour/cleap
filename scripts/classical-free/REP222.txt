@@ -1,0 +1,7 @@
+# Step REP222 (doc/TASK-LEAN-AFTER-1702.md): long absent lists with few common fields.
+Cleap/Bridge/REP222Many.lean
+Cleap/Tests/REP222Check.lean
+Cleap/Tests/REP222Group.lean
+Cleap/Tests/REP222LessonsA.lean
+Cleap/Tests/REP222LessonsB.lean
+Cleap/Tests/REP222LessonsC.lean

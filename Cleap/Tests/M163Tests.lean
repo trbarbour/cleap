@@ -20,7 +20,7 @@ namespace Cleap.Tests.M163Tests
 
 open Lean Meta Elab
 open Cleap.Bridge.NegFind (Direct Target)
-open Cleap.Tests.M154Tests (replied runE runH runS runC runM)
+open Cleap.Tests.M154Tests (replied runE runH runS runC)
 
 /-- Whether the kernel accepts `d` as an answer to `e`. -/
 def verdict (e : Term) (d : Direct) : TermElabM String := do
@@ -32,15 +32,15 @@ def verdict (e : Term) (d : Direct) : TermElabM String := do
 
 /-! ## Step M154's requests have the same replies, word for word
 
-The one with a choice has an answer since step M178A (`M178Tests`), and step M154's variant has none. -/
+The one with a choice has an answer since step M178A (`M178Tests`), and step M154's variant has none. The one with a `match` has one since step M226A. -/
 
-/-- info: 10 replies, the same as step M154's -/
+/-- info: 9 replies, the same as step M154's -/
 #guard_msgs in
 run_elab do
   let es := #[← `(Cleap.Tests.M143Tests.three.replyAny (Request.any (Cleap.Tests.M143Tests.three.input 2)) Cleap.Tests.M143Tests.run3),
     ← `(M154Tests.early.replyAny (Request.any (M154Tests.early.input 5)) runE), ← `(M154Tests.early.replyAny (Request.any (M154Tests.early.input 2)) runE), ← `(M154Tests.early.replyAny (Request.any (.bot : Cleap.Source.Val .nat)) runE),
     ← `(M154Tests.hidden.replyAny (Request.any (M154Tests.hidden.input 3 11)) runH), ← `(M154Tests.hidden.replyAny (Request.any (M154Tests.hidden.input 3 10)) runH), ← `(M154Tests.same.replyAny (Request.any (M154Tests.same.input 3)) runS),
-    ← `(M154Tests.same.replyAny (Request.any (M154Tests.same.input 5)) runS), ← `(M154Tests.mixed.replyAny (Request.any (M154Tests.mixed.input 2)) runM),
+    ← `(M154Tests.same.replyAny (Request.any (M154Tests.same.input 5)) runS),
     ← `(M154Tests.early.reply (Request.value (M154Tests.early.input 5) (.ofNat 9)) runE)]
   for e in es do
     let old ← replied e

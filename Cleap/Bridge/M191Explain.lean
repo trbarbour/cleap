@@ -1,12 +1,12 @@
 import Cleap.Bridge.M178Find
 import Cleap.Bridge.M184Explain
-import Cleap.Bridge.M218Joint
+import Cleap.Bridge.M227Three
 
 /-!
-# Cleap.Bridge.M191Explain: how much a table's evidence excludes for a query with a choice, in words (steps M191, M191A, M201A, M214A and M218A)
+# Cleap.Bridge.M191Explain: how much a table's evidence excludes for a query with a choice, in words (steps M191, M191A, M201A, M214A, M218A and M227A)
 
 doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md, doc/reports/REPORT-M191A.md. `#logic_neg_show (explaining)` says this where the table's evidence has a part for each alternative, and step M184's explanation elsewhere. Where step M184 has only a reason, a query without a choice is read here too, as a query with one alternative. The evidence for each alternative is taken out of the table's answer and made into a tree (`M191Parts.adaptPart`). Lean's kernel computes `explainPieces` or `explainNone` **on the query itself**, so also the list of alternatives. Then it is said
-what the query excludes, and what each alternative does. If the result of an alternative is a **sum**, such as `x + x`, the evidence about its value is read with a coefficient for each unknown (`M201Sum.sumTree`, step M201; doc/reports/REPORT-M201.md, doc/reports/REPORT-M201A.md). If that finds nothing, a guard that the evidence names is added to one side of the value, such as `k ≤ a + b` for the result `a + b` (`M218Joint.jointTree`, step M218; doc/reports/REPORT-M218A.md). Nothing is searched for, and if one alternative's evidence can't be read, nothing is said of the query.
+what the query excludes, and what each alternative does. If the result of an alternative is a **sum**, such as `x + x`, the evidence about its value is read with a coefficient for each unknown (`M201Sum.sumTree`, step M201; doc/reports/REPORT-M201.md, doc/reports/REPORT-M201A.md). If that finds nothing, a guard that the evidence names is added to one side of the value, such as `k ≤ a + b` for the result `a + b` (`M218Joint.jointTree`, step M218; doc/reports/REPORT-M218A.md), and then two such guards together (`M227Three.pairTree`, step M227; doc/reports/REPORT-M227A.md). Nothing is searched for, and if one alternative's evidence can't be read, nothing is said of the query.
 
 **Guards have the numbers of their own alternative**, as in the table's reply above, and beside them their places in the query where these are others.
 -/
@@ -100,7 +100,7 @@ def Read.plain (rows : Nat × List Con × List Con) (c : LineCert) : Read :=
 /-- **Where that isn't read and the result is a sum**, by its coefficients. Evidence that is about the guards alone keeps its own reason if this doesn't read it either. -/
 def Read.orSum (r : Read) (rows : Nat × List Con × List Con) (c : LineCert) : Read :=
   let (n, gs, vs) := rows
-  match M218Joint.tree n gs vs c, c with
+  match M227Three.tree n gs vs c, c with
   | .ok t, _ => { r with unknowns := n, rows := gs, tree := .ok (.sum t) }
   | .error _, .guardsClash .. | .error _, .guardsCycle .. | .error _, .guardsTree _ => r
   | .error _, _ => { r with tree := .error sumReason }

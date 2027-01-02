@@ -1,5 +1,20 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1702
+
+[Review](REVIEW-LEAN-AFTER-1702.md) · [23 briefs](TASK-LEAN-AFTER-1702.md#dispatch) · [Main through #1761](https://github.com/trbarbour/cleap/tree/ab819a023895d5cc5451345a831ba019b23b910b)
+
+All 21 previous briefs have reports. LU14, M224–232 and REP213–225 start independently on #1761. Reserve LU14 for usability. Prioritise M224–225, M228–229, REP213–214, REP217–218 and REP221. Claude checks local ownership, schedules and integrates. Preserve [#1762](https://github.com/trbarbour/cleap/pull/1762) and check unpublished work before assigning.
+
+- **First use.** [Getting started](GETTING-STARTED.md) · [Enough or nearest](../scripts/lu13/NEAREST.md) · [Answers](../scripts/lu13/ANSWERS.md). Use separate lines for evidence (#1747). A first human trial remains open.
+- **Tim's decisions landed.** #1700 mixed confirmation, #1752 whole-sum explanations on request, #1755 cheaper second reading and #1759 up to two parts for a late check. Retain all four. Keep the 100 ms rule. M215's 300 days repeated at +86 ms. Ten exams with a wrong last line remain open (+219 ms). No new exceptions.
+- **Advice.** M219 needs a graph experiment. Defer a table-free public request. Keep M221 resumption out of production. M220A can still cost a table answer. M222 needs enough steps handed over. M223's conservative size estimate misses a fourth-round success.
+- **Seven fields.** Still **6,400–6,427**. REP202 closed the twelve. The [eight-class replay](NOTE-LEAN-1702-EIGHT.md) with REP196/204 and REP208 gives experimental support for a lower bound of 6,401. Do not raise the bound until coverage and exclusions are proved. Vary all word orders before quotienting. G needs a full-permutation completion check even after every face agrees.
+- **Other proofs.** REP210 counts generated text by position. REP211 needs path rules for drawn pairs. REP212 realises balance but distinguishes its two pieces. Keep nine tests conditional.
+- **Integration.** Follow rule 5 and stagger large certificates ([§3.33](integration/merge-log.md)). Keep the weekly second kernel with its owner. No Lean PR pending at inspection.
+
+Earlier dispatches and pending decisions below are historical.
+
 ## Current checkpoint after #1635
 
 1 January 2027 · [Review](REVIEW-LEAN-AFTER-1635.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1635.md#dispatch) · [Main through #1699](https://github.com/trbarbour/cleap/tree/ee6f58ca95016c5ff6ebb078d4919f7ee78657e3)

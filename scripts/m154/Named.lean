@@ -28,7 +28,7 @@ def replied (x : MetaM M144Stops.Reply) : MetaM Json := do
   let r ← fresh 1 x
   let rest : List (String × Json) := match r with
     | .done (.direct d) => [("direct", direct d)]
-    | .done (.choice _) => [("why", "choice")]
+    | .done (.choice _) | .done (.cases ..) => [("why", "choice")]
     | .done (.table w _ t) => [("why", reprStr w), ("table", toJson (recorded t))]
     | .both f s => [("why", reprStr f.why), ("table", toJson ("limit", s.limit.text))]
   return .mkObj (("text", toJson r.text) :: rest)

@@ -1,0 +1,541 @@
+family,cap,credit,policy,families,ordinary,direct,constructed,evicted,retained,hits,new_direct,pairs,triples
+"the 3,000 held-out families",0,10,N,3000,29709,2,0,0,0,0,2,2,0
+"the 3,000 held-out families",0,10,B,3000,29709,2,26890,3421,23469,2,0,0,0
+"the 3,000 held-out families",0,10,U,3000,29709,2,26890,0,26890,2,0,0,0
+"the 3,000 held-out families",0,20,N,3000,53967,686,0,0,0,0,686,501,104
+"the 3,000 held-out families",0,20,B,3000,53967,686,43267,19484,23783,313,373,188,104
+"the 3,000 held-out families",0,20,U,3000,53967,686,43267,0,43267,469,217,32,104
+"the 3,000 held-out families",0,40,N,3000,77274,10341,0,0,0,0,10341,5670,2171
+"the 3,000 held-out families",0,40,B,3000,77274,10341,49908,26125,23783,2223,8118,3447,2171
+"the 3,000 held-out families",0,40,U,3000,77274,10341,49908,0,49908,5073,5268,597,2171
+"the 3,000 held-out families",0,80,N,3000,84147,43173,0,0,0,0,43173,18355,10104
+"the 3,000 held-out families",0,80,B,3000,84147,43173,49908,26125,23783,6329,36844,12026,10104
+"the 3,000 held-out families",0,80,U,3000,84147,43173,49908,0,49908,16202,26971,2153,10104
+"the 3,000 held-out families",0,1000000,N,3000,84209,72058,0,0,0,0,72058,27879,17357
+"the 3,000 held-out families",0,1000000,B,3000,84209,72058,49908,26125,23783,10044,62014,17835,17357
+"the 3,000 held-out families",0,1000000,U,3000,84209,72058,49908,0,49908,24646,47412,3233,17357
+"the 3,000 held-out families",1,10,N,3000,29709,2,0,0,0,0,2,2,0
+"the 3,000 held-out families",1,10,B,3000,29709,2,26890,3421,23469,2,0,0,0
+"the 3,000 held-out families",1,10,U,3000,29709,2,26890,0,26890,2,0,0,0
+"the 3,000 held-out families",1,20,N,3000,53967,659,0,0,0,0,659,478,100
+"the 3,000 held-out families",1,20,B,3000,53967,659,43267,19484,23783,298,361,180,100
+"the 3,000 held-out families",1,20,U,3000,53967,659,43267,0,43267,446,213,32,100
+"the 3,000 held-out families",1,40,N,3000,77274,9918,0,0,0,0,9918,5445,2073
+"the 3,000 held-out families",1,40,B,3000,77274,9918,49908,26125,23783,2143,7775,3302,2073
+"the 3,000 held-out families",1,40,U,3000,77274,9918,49908,0,49908,4870,5048,575,2073
+"the 3,000 held-out families",1,80,N,3000,84147,40964,0,0,0,0,40964,17435,9539
+"the 3,000 held-out families",1,80,B,3000,84147,40964,49908,26125,23783,6040,34924,11395,9539
+"the 3,000 held-out families",1,80,U,3000,84147,40964,49908,0,49908,15364,25600,2071,9539
+"the 3,000 held-out families",1,1000000,N,3000,84209,68077,0,0,0,0,68077,26339,16347
+"the 3,000 held-out families",1,1000000,B,3000,84209,68077,49908,26125,23783,9528,58549,16811,16347
+"the 3,000 held-out families",1,1000000,U,3000,84209,68077,49908,0,49908,23249,44828,3090,16347
+"as before, unfiltered",0,10,N,300,2824,0,0,0,0,0,0,0,0
+"as before, unfiltered",0,10,B,300,2824,0,2392,241,2151,0,0,0,0
+"as before, unfiltered",0,10,U,300,2824,0,2392,0,2392,0,0,0,0
+"as before, unfiltered",0,20,N,300,4696,100,0,0,0,0,100,66,18
+"as before, unfiltered",0,20,B,300,4696,100,3562,1374,2188,46,54,20,18
+"as before, unfiltered",0,20,U,300,4696,100,3562,0,3562,62,38,4,18
+"as before, unfiltered",0,40,N,300,6184,897,0,0,0,0,897,489,182
+"as before, unfiltered",0,40,B,300,6184,897,4045,1857,2188,218,679,271,182
+"as before, unfiltered",0,40,U,300,6184,897,4045,0,4045,434,463,55,182
+"as before, unfiltered",0,80,N,300,6648,2892,0,0,0,0,2892,1278,656
+"as before, unfiltered",0,80,B,300,6648,2892,4045,1857,2188,489,2403,789,656
+"as before, unfiltered",0,80,U,300,6648,2892,4045,0,4045,1130,1762,148,656
+"as before, unfiltered",0,1000000,N,300,6668,4754,0,0,0,0,4754,1849,1118
+"as before, unfiltered",0,1000000,B,300,6668,4754,4045,1857,2188,701,4053,1148,1118
+"as before, unfiltered",0,1000000,U,300,6668,4754,4045,0,4045,1630,3124,219,1118
+"as before, unfiltered",1,10,N,300,2824,0,0,0,0,0,0,0,0
+"as before, unfiltered",1,10,B,300,2824,0,2392,241,2151,0,0,0,0
+"as before, unfiltered",1,10,U,300,2824,0,2392,0,2392,0,0,0,0
+"as before, unfiltered",1,20,N,300,4696,100,0,0,0,0,100,66,18
+"as before, unfiltered",1,20,B,300,4696,100,3562,1374,2188,46,54,20,18
+"as before, unfiltered",1,20,U,300,4696,100,3562,0,3562,62,38,4,18
+"as before, unfiltered",1,40,N,300,6184,892,0,0,0,0,892,485,182
+"as before, unfiltered",1,40,B,300,6184,892,4045,1857,2188,218,674,267,182
+"as before, unfiltered",1,40,U,300,6184,892,4045,0,4045,430,462,55,182
+"as before, unfiltered",1,80,N,300,6648,2721,0,0,0,0,2721,1211,608
+"as before, unfiltered",1,80,B,300,6648,2721,4045,1857,2188,477,2244,734,608
+"as before, unfiltered",1,80,U,300,6648,2721,4045,0,4045,1068,1653,143,608
+"as before, unfiltered",1,1000000,N,300,6668,4461,0,0,0,0,4461,1733,1045
+"as before, unfiltered",1,1000000,B,300,6668,4461,4045,1857,2188,671,3790,1062,1045
+"as before, unfiltered",1,1000000,U,300,6668,4461,4045,0,4045,1520,2941,213,1045
+low overlap,0,10,N,300,2924,0,0,0,0,0,0,0,0
+low overlap,0,10,B,300,2924,0,1761,37,1724,0,0,0,0
+low overlap,0,10,U,300,2924,0,1761,0,1761,0,0,0,0
+low overlap,0,20,N,300,5342,0,0,0,0,0,0,0,0
+low overlap,0,20,B,300,5342,0,3002,912,2090,0,0,0,0
+low overlap,0,20,U,300,5342,0,3002,0,3002,0,0,0,0
+low overlap,0,40,N,300,8723,144,0,0,0,0,144,86,29
+low overlap,0,40,B,300,8723,144,4368,2255,2113,37,107,49,29
+low overlap,0,40,U,300,8723,144,4368,0,4368,63,81,23,29
+low overlap,0,80,N,300,11846,1656,0,0,0,0,1656,931,299
+low overlap,0,80,B,300,11846,1656,4984,2871,2113,182,1474,749,299
+low overlap,0,80,U,300,11846,1656,4984,0,4984,551,1105,380,299
+low overlap,0,1000000,N,300,12811,11794,0,0,0,0,11794,5265,2437
+low overlap,0,1000000,B,300,12811,11794,5005,2892,2113,875,10919,4390,2437
+low overlap,0,1000000,U,300,12811,11794,5005,0,5005,3108,8686,2157,2437
+low overlap,1,10,N,300,2924,0,0,0,0,0,0,0,0
+low overlap,1,10,B,300,2924,0,1761,37,1724,0,0,0,0
+low overlap,1,10,U,300,2924,0,1761,0,1761,0,0,0,0
+low overlap,1,20,N,300,5342,0,0,0,0,0,0,0,0
+low overlap,1,20,B,300,5342,0,3002,912,2090,0,0,0,0
+low overlap,1,20,U,300,5342,0,3002,0,3002,0,0,0,0
+low overlap,1,40,N,300,8723,144,0,0,0,0,144,86,29
+low overlap,1,40,B,300,8723,144,4368,2255,2113,37,107,49,29
+low overlap,1,40,U,300,8723,144,4368,0,4368,63,81,23,29
+low overlap,1,80,N,300,11846,1656,0,0,0,0,1656,931,299
+low overlap,1,80,B,300,11846,1656,4984,2871,2113,182,1474,749,299
+low overlap,1,80,U,300,11846,1656,4984,0,4984,551,1105,380,299
+low overlap,1,1000000,N,300,12811,11794,0,0,0,0,11794,5265,2437
+low overlap,1,1000000,B,300,12811,11794,5005,2892,2113,875,10919,4390,2437
+low overlap,1,1000000,U,300,12811,11794,5005,0,5005,3108,8686,2157,2437
+containment,0,10,N,300,2785,0,0,0,0,0,0,0,0
+containment,0,10,B,300,2785,0,2653,408,2245,0,0,0,0
+containment,0,10,U,300,2785,0,2653,0,2653,0,0,0,0
+containment,0,20,N,300,4544,0,0,0,0,0,0,0,0
+containment,0,20,B,300,4544,0,4247,1984,2263,0,0,0,0
+containment,0,20,U,300,4544,0,4247,0,4247,0,0,0,0
+containment,0,40,N,300,5554,0,0,0,0,0,0,0,0
+containment,0,40,B,300,5554,0,5106,2843,2263,0,0,0,0
+containment,0,40,U,300,5554,0,5106,0,5106,0,0,0,0
+containment,0,80,N,300,5636,0,0,0,0,0,0,0,0
+containment,0,80,B,300,5636,0,5167,2904,2263,0,0,0,0
+containment,0,80,U,300,5636,0,5167,0,5167,0,0,0,0
+containment,0,1000000,N,300,5636,0,0,0,0,0,0,0,0
+containment,0,1000000,B,300,5636,0,5167,2904,2263,0,0,0,0
+containment,0,1000000,U,300,5636,0,5167,0,5167,0,0,0,0
+containment,1,10,N,300,2785,0,0,0,0,0,0,0,0
+containment,1,10,B,300,2785,0,2653,408,2245,0,0,0,0
+containment,1,10,U,300,2785,0,2653,0,2653,0,0,0,0
+containment,1,20,N,300,4544,0,0,0,0,0,0,0,0
+containment,1,20,B,300,4544,0,4247,1984,2263,0,0,0,0
+containment,1,20,U,300,4544,0,4247,0,4247,0,0,0,0
+containment,1,40,N,300,5554,0,0,0,0,0,0,0,0
+containment,1,40,B,300,5554,0,5106,2843,2263,0,0,0,0
+containment,1,40,U,300,5554,0,5106,0,5106,0,0,0,0
+containment,1,80,N,300,5636,0,0,0,0,0,0,0,0
+containment,1,80,B,300,5636,0,5167,2904,2263,0,0,0,0
+containment,1,80,U,300,5636,0,5167,0,5167,0,0,0,0
+containment,1,1000000,N,300,5636,0,0,0,0,0,0,0,0
+containment,1,1000000,B,300,5636,0,5167,2904,2263,0,0,0,0
+containment,1,1000000,U,300,5636,0,5167,0,5167,0,0,0,0
+repeated images,0,10,N,300,2777,0,0,0,0,0,0,0,0
+repeated images,0,10,B,300,2777,0,2412,333,2079,0,0,0,0
+repeated images,0,10,U,300,2777,0,2412,0,2412,0,0,0,0
+repeated images,0,20,N,300,4862,0,0,0,0,0,0,0,0
+repeated images,0,20,B,300,4862,0,4245,2028,2217,0,0,0,0
+repeated images,0,20,U,300,4862,0,4245,0,4245,0,0,0,0
+repeated images,0,40,N,300,7363,23,0,0,0,0,23,22,1
+repeated images,0,40,B,300,7363,23,6176,3959,2217,7,16,15,1
+repeated images,0,40,U,300,7363,23,6176,0,6176,19,4,3,1
+repeated images,0,80,N,300,8358,108,0,0,0,0,108,88,5
+repeated images,0,80,B,300,8358,108,6833,4616,2217,19,89,69,5
+repeated images,0,80,U,300,8358,108,6833,0,6833,82,26,6,5
+repeated images,0,1000000,N,300,8362,142,0,0,0,0,142,107,5
+repeated images,0,1000000,B,300,8362,142,6833,4616,2217,27,115,80,5
+repeated images,0,1000000,U,300,8362,142,6833,0,6833,98,44,9,5
+repeated images,1,10,N,300,2777,0,0,0,0,0,0,0,0
+repeated images,1,10,B,300,2777,0,2412,333,2079,0,0,0,0
+repeated images,1,10,U,300,2777,0,2412,0,2412,0,0,0,0
+repeated images,1,20,N,300,4862,0,0,0,0,0,0,0,0
+repeated images,1,20,B,300,4862,0,4245,2028,2217,0,0,0,0
+repeated images,1,20,U,300,4862,0,4245,0,4245,0,0,0,0
+repeated images,1,40,N,300,7363,23,0,0,0,0,23,22,1
+repeated images,1,40,B,300,7363,23,6176,3959,2217,7,16,15,1
+repeated images,1,40,U,300,7363,23,6176,0,6176,19,4,3,1
+repeated images,1,80,N,300,8358,108,0,0,0,0,108,88,5
+repeated images,1,80,B,300,8358,108,6833,4616,2217,19,89,69,5
+repeated images,1,80,U,300,8358,108,6833,0,6833,82,26,6,5
+repeated images,1,1000000,N,300,8362,142,0,0,0,0,142,107,5
+repeated images,1,1000000,B,300,8362,142,6833,4616,2217,27,115,80,5
+repeated images,1,1000000,U,300,8362,142,6833,0,6833,98,44,9,5
+large hidden chains,0,10,N,300,2944,0,0,0,0,0,0,0,0
+large hidden chains,0,10,B,300,2944,0,2410,197,2213,0,0,0,0
+large hidden chains,0,10,U,300,2944,0,2410,0,2410,0,0,0,0
+large hidden chains,0,20,N,300,5174,45,0,0,0,0,45,38,5
+large hidden chains,0,20,B,300,5174,45,3793,1519,2274,22,23,16,5
+large hidden chains,0,20,U,300,5174,45,3793,0,3793,34,11,4,5
+large hidden chains,0,40,N,300,7660,726,0,0,0,0,726,421,172
+large hidden chains,0,40,B,300,7660,726,4514,2240,2274,171,555,250,172
+large hidden chains,0,40,U,300,7660,726,4514,0,4514,360,366,61,172
+large hidden chains,0,80,N,300,8614,4267,0,0,0,0,4267,1865,1071
+large hidden chains,0,80,B,300,8614,4267,4514,2240,2274,560,3707,1305,1071
+large hidden chains,0,80,U,300,8614,4267,4514,0,4514,1535,2732,330,1071
+large hidden chains,0,1000000,N,300,8617,8108,0,0,0,0,8108,3166,2050
+large hidden chains,0,1000000,B,300,8617,8108,4514,2240,2274,1040,7068,2126,2050
+large hidden chains,0,1000000,U,300,8617,8108,4514,0,4514,2633,5475,533,2050
+large hidden chains,1,10,N,300,2944,0,0,0,0,0,0,0,0
+large hidden chains,1,10,B,300,2944,0,2410,197,2213,0,0,0,0
+large hidden chains,1,10,U,300,2944,0,2410,0,2410,0,0,0,0
+large hidden chains,1,20,N,300,5174,40,0,0,0,0,40,34,4
+large hidden chains,1,20,B,300,5174,40,3793,1519,2274,19,21,15,4
+large hidden chains,1,20,U,300,5174,40,3793,0,3793,31,9,3,4
+large hidden chains,1,40,N,300,7660,700,0,0,0,0,700,405,165
+large hidden chains,1,40,B,300,7660,700,4514,2240,2274,160,540,245,165
+large hidden chains,1,40,U,300,7660,700,4514,0,4514,348,352,57,165
+large hidden chains,1,80,N,300,8614,4086,0,0,0,0,4086,1778,1036
+large hidden chains,1,80,B,300,8614,4086,4514,2240,2274,538,3548,1240,1036
+large hidden chains,1,80,U,300,8614,4086,4514,0,4514,1465,2621,313,1036
+large hidden chains,1,1000000,N,300,8617,7632,0,0,0,0,7632,2992,1920
+large hidden chains,1,1000000,B,300,8617,7632,4514,2240,2274,986,6646,2006,1920
+large hidden chains,1,1000000,U,300,8617,7632,4514,0,4514,2486,5146,506,1920
+separate regions in sight,0,10,N,300,2929,0,0,0,0,0,0,0,0
+separate regions in sight,0,10,B,300,2929,0,2666,348,2318,0,0,0,0
+separate regions in sight,0,10,U,300,2929,0,2666,0,2666,0,0,0,0
+separate regions in sight,0,20,N,300,5551,5,0,0,0,0,5,5,0
+separate regions in sight,0,20,B,300,5551,5,4878,2537,2341,3,2,2,0
+separate regions in sight,0,20,U,300,5551,5,4878,0,4878,5,0,0,0
+separate regions in sight,0,40,N,300,9665,110,0,0,0,0,110,63,27
+separate regions in sight,0,40,B,300,9665,110,7839,5498,2341,18,92,45,27
+separate regions in sight,0,40,U,300,9665,110,7839,0,7839,60,50,3,27
+separate regions in sight,0,80,N,300,13126,549,0,0,0,0,549,308,136
+separate regions in sight,0,80,B,300,13126,549,9650,7309,2341,60,489,248,136
+separate regions in sight,0,80,U,300,13126,549,9650,0,9650,286,263,22,136
+separate regions in sight,0,1000000,N,300,13345,1049,0,0,0,0,1049,562,277
+separate regions in sight,0,1000000,B,300,13345,1049,9672,7331,2341,86,963,476,277
+separate regions in sight,0,1000000,U,300,13345,1049,9672,0,9672,526,523,36,277
+separate regions in sight,1,10,N,300,2929,0,0,0,0,0,0,0,0
+separate regions in sight,1,10,B,300,2929,0,2666,348,2318,0,0,0,0
+separate regions in sight,1,10,U,300,2929,0,2666,0,2666,0,0,0,0
+separate regions in sight,1,20,N,300,5551,5,0,0,0,0,5,5,0
+separate regions in sight,1,20,B,300,5551,5,4878,2537,2341,3,2,2,0
+separate regions in sight,1,20,U,300,5551,5,4878,0,4878,5,0,0,0
+separate regions in sight,1,40,N,300,9665,110,0,0,0,0,110,63,27
+separate regions in sight,1,40,B,300,9665,110,7839,5498,2341,18,92,45,27
+separate regions in sight,1,40,U,300,9665,110,7839,0,7839,60,50,3,27
+separate regions in sight,1,80,N,300,13126,549,0,0,0,0,549,308,136
+separate regions in sight,1,80,B,300,13126,549,9650,7309,2341,60,489,248,136
+separate regions in sight,1,80,U,300,13126,549,9650,0,9650,286,263,22,136
+separate regions in sight,1,1000000,N,300,13345,1049,0,0,0,0,1049,562,277
+separate regions in sight,1,1000000,B,300,13345,1049,9672,7331,2341,86,963,476,277
+separate regions in sight,1,1000000,U,300,13345,1049,9672,0,9672,526,523,36,277
+separate regions behind hidden names,0,10,N,300,2993,0,0,0,0,0,0,0,0
+separate regions behind hidden names,0,10,B,300,2993,0,315,0,315,0,0,0,0
+separate regions behind hidden names,0,10,U,300,2993,0,315,0,315,0,0,0,0
+separate regions behind hidden names,0,20,N,300,5953,0,0,0,0,0,0,0,0
+separate regions behind hidden names,0,20,B,300,5953,0,599,2,597,0,0,0,0
+separate regions behind hidden names,0,20,U,300,5953,0,599,0,599,0,0,0,0
+separate regions behind hidden names,0,40,N,300,11714,0,0,0,0,0,0,0,0
+separate regions behind hidden names,0,40,B,300,11714,0,1149,32,1117,0,0,0,0
+separate regions behind hidden names,0,40,U,300,11714,0,1149,0,1149,0,0,0,0
+separate regions behind hidden names,0,80,N,300,22677,0,0,0,0,0,0,0,0
+separate regions behind hidden names,0,80,B,300,22677,0,2106,306,1800,0,0,0,0
+separate regions behind hidden names,0,80,U,300,22677,0,2106,0,2106,0,0,0,0
+separate regions behind hidden names,0,1000000,N,300,164639,867,0,0,0,0,867,485,235
+separate regions behind hidden names,0,1000000,B,300,164639,867,9282,6935,2347,41,826,444,235
+separate regions behind hidden names,0,1000000,U,300,164639,867,9282,0,9282,448,419,37,235
+separate regions behind hidden names,1,10,N,300,2993,0,0,0,0,0,0,0,0
+separate regions behind hidden names,1,10,B,300,2993,0,315,0,315,0,0,0,0
+separate regions behind hidden names,1,10,U,300,2993,0,315,0,315,0,0,0,0
+separate regions behind hidden names,1,20,N,300,5953,0,0,0,0,0,0,0,0
+separate regions behind hidden names,1,20,B,300,5953,0,599,2,597,0,0,0,0
+separate regions behind hidden names,1,20,U,300,5953,0,599,0,599,0,0,0,0
+separate regions behind hidden names,1,40,N,300,11714,0,0,0,0,0,0,0,0
+separate regions behind hidden names,1,40,B,300,11714,0,1149,32,1117,0,0,0,0
+separate regions behind hidden names,1,40,U,300,11714,0,1149,0,1149,0,0,0,0
+separate regions behind hidden names,1,80,N,300,22677,0,0,0,0,0,0,0,0
+separate regions behind hidden names,1,80,B,300,22677,0,2106,306,1800,0,0,0,0
+separate regions behind hidden names,1,80,U,300,22677,0,2106,0,2106,0,0,0,0
+separate regions behind hidden names,1,1000000,N,300,164639,867,0,0,0,0,867,485,235
+separate regions behind hidden names,1,1000000,B,300,164639,867,9282,6935,2347,41,826,444,235
+separate regions behind hidden names,1,1000000,U,300,164639,867,9282,0,9282,448,419,37,235
+family 311,0,10,N,1,10,0,0,0,0,0,0,0,0
+family 311,0,10,B,1,10,0,9,1,8,0,0,0,0
+family 311,0,10,U,1,10,0,9,0,9,0,0,0,0
+family 311,0,20,N,1,20,0,0,0,0,0,0,0,0
+family 311,0,20,B,1,20,0,18,10,8,0,0,0,0
+family 311,0,20,U,1,20,0,18,0,18,0,0,0,0
+family 311,0,40,N,1,40,0,0,0,0,0,0,0,0
+family 311,0,40,B,1,40,0,22,14,8,0,0,0,0
+family 311,0,40,U,1,40,0,22,0,22,0,0,0,0
+family 311,0,80,N,1,50,30,0,0,0,0,30,9,10
+family 311,0,80,B,1,50,30,22,14,8,1,29,8,10
+family 311,0,80,U,1,50,30,22,0,22,8,22,1,10
+family 311,0,1000000,N,1,50,63,0,0,0,0,63,23,20
+family 311,0,1000000,B,1,50,63,22,14,8,6,57,17,20
+family 311,0,1000000,U,1,50,63,22,0,22,20,43,3,20
+family 311,1,10,N,1,10,0,0,0,0,0,0,0,0
+family 311,1,10,B,1,10,0,9,1,8,0,0,0,0
+family 311,1,10,U,1,10,0,9,0,9,0,0,0,0
+family 311,1,20,N,1,20,0,0,0,0,0,0,0,0
+family 311,1,20,B,1,20,0,18,10,8,0,0,0,0
+family 311,1,20,U,1,20,0,18,0,18,0,0,0,0
+family 311,1,40,N,1,40,0,0,0,0,0,0,0,0
+family 311,1,40,B,1,40,0,22,14,8,0,0,0,0
+family 311,1,40,U,1,40,0,22,0,22,0,0,0,0
+family 311,1,80,N,1,50,30,0,0,0,0,30,9,10
+family 311,1,80,B,1,50,30,22,14,8,1,29,8,10
+family 311,1,80,U,1,50,30,22,0,22,8,22,1,10
+family 311,1,1000000,N,1,50,63,0,0,0,0,63,23,20
+family 311,1,1000000,B,1,50,63,22,14,8,6,57,17,20
+family 311,1,1000000,U,1,50,63,22,0,22,20,43,3,20
+the ordinary limits meet: 24 blocks in 16 regions,0,10,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,10,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,10,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,20,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,20,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,20,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,40,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,40,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,40,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,80,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,80,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,80,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,1000000,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,1000000,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,0,1000000,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,10,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,10,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,10,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,20,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,20,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,20,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,40,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,40,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,40,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,80,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,80,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,80,U,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,1000000,N,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,1000000,B,1,0,0,0,0,0,0,0,0,0
+the ordinary limits meet: 24 blocks in 16 regions,1,1000000,U,1,0,0,0,0,0,0,0,0,0
+12 rings,0,10,N,1,10,0,0,0,0,0,0,0,0
+12 rings,0,10,B,1,10,0,10,2,8,0,0,0,0
+12 rings,0,10,U,1,10,0,10,0,10,0,0,0,0
+12 rings,0,20,N,1,20,0,0,0,0,0,0,0,0
+12 rings,0,20,B,1,20,0,20,12,8,0,0,0,0
+12 rings,0,20,U,1,20,0,20,0,20,0,0,0,0
+12 rings,0,40,N,1,40,0,0,0,0,0,0,0,0
+12 rings,0,40,B,1,40,0,40,32,8,0,0,0,0
+12 rings,0,40,U,1,40,0,40,0,40,0,0,0,0
+12 rings,0,80,N,1,80,0,0,0,0,0,0,0,0
+12 rings,0,80,B,1,80,0,72,64,8,0,0,0,0
+12 rings,0,80,U,1,80,0,72,0,72,0,0,0,0
+12 rings,0,1000000,N,1,120,132,0,0,0,0,132,72,48
+12 rings,0,1000000,B,1,120,132,72,64,8,8,124,64,48
+12 rings,0,1000000,U,1,120,132,72,0,72,72,60,0,48
+12 rings,1,10,N,1,10,0,0,0,0,0,0,0,0
+12 rings,1,10,B,1,10,0,10,2,8,0,0,0,0
+12 rings,1,10,U,1,10,0,10,0,10,0,0,0,0
+12 rings,1,20,N,1,20,0,0,0,0,0,0,0,0
+12 rings,1,20,B,1,20,0,20,12,8,0,0,0,0
+12 rings,1,20,U,1,20,0,20,0,20,0,0,0,0
+12 rings,1,40,N,1,40,0,0,0,0,0,0,0,0
+12 rings,1,40,B,1,40,0,40,32,8,0,0,0,0
+12 rings,1,40,U,1,40,0,40,0,40,0,0,0,0
+12 rings,1,80,N,1,80,0,0,0,0,0,0,0,0
+12 rings,1,80,B,1,80,0,72,64,8,0,0,0,0
+12 rings,1,80,U,1,80,0,72,0,72,0,0,0,0
+12 rings,1,1000000,N,1,120,132,0,0,0,0,132,72,48
+12 rings,1,1000000,B,1,120,132,72,64,8,8,124,64,48
+12 rings,1,1000000,U,1,120,132,72,0,72,72,60,0,48
+12 fives in which four share something,0,10,N,1,10,0,0,0,0,0,0,0,0
+12 fives in which four share something,0,10,B,1,10,0,8,0,8,0,0,0,0
+12 fives in which four share something,0,10,U,1,10,0,8,0,8,0,0,0,0
+12 fives in which four share something,0,20,N,1,20,0,0,0,0,0,0,0,0
+12 fives in which four share something,0,20,B,1,20,0,16,8,8,0,0,0,0
+12 fives in which four share something,0,20,U,1,20,0,16,0,16,0,0,0,0
+12 fives in which four share something,0,40,N,1,40,0,0,0,0,0,0,0,0
+12 fives in which four share something,0,40,B,1,40,0,33,25,8,0,0,0,0
+12 fives in which four share something,0,40,U,1,40,0,33,0,33,0,0,0,0
+12 fives in which four share something,0,80,N,1,80,0,0,0,0,0,0,0,0
+12 fives in which four share something,0,80,B,1,80,0,68,60,8,0,0,0,0
+12 fives in which four share something,0,80,U,1,80,0,68,0,68,0,0,0,0
+12 fives in which four share something,0,1000000,N,1,144,144,0,0,0,0,144,120,24
+12 fives in which four share something,0,1000000,B,1,144,144,108,100,8,8,136,112,24
+12 fives in which four share something,0,1000000,U,1,144,144,108,0,108,108,36,12,24
+12 fives in which four share something,1,10,N,1,10,0,0,0,0,0,0,0,0
+12 fives in which four share something,1,10,B,1,10,0,8,0,8,0,0,0,0
+12 fives in which four share something,1,10,U,1,10,0,8,0,8,0,0,0,0
+12 fives in which four share something,1,20,N,1,20,0,0,0,0,0,0,0,0
+12 fives in which four share something,1,20,B,1,20,0,16,8,8,0,0,0,0
+12 fives in which four share something,1,20,U,1,20,0,16,0,16,0,0,0,0
+12 fives in which four share something,1,40,N,1,40,0,0,0,0,0,0,0,0
+12 fives in which four share something,1,40,B,1,40,0,33,25,8,0,0,0,0
+12 fives in which four share something,1,40,U,1,40,0,33,0,33,0,0,0,0
+12 fives in which four share something,1,80,N,1,80,0,0,0,0,0,0,0,0
+12 fives in which four share something,1,80,B,1,80,0,68,60,8,0,0,0,0
+12 fives in which four share something,1,80,U,1,80,0,68,0,68,0,0,0,0
+12 fives in which four share something,1,1000000,N,1,144,144,0,0,0,0,144,120,24
+12 fives in which four share something,1,1000000,B,1,144,144,108,100,8,8,136,112,24
+12 fives in which four share something,1,1000000,U,1,144,144,108,0,108,108,36,12,24
+16 fours with a common triple,0,10,N,1,10,0,0,0,0,0,0,0,0
+16 fours with a common triple,0,10,B,1,10,0,10,2,8,0,0,0,0
+16 fours with a common triple,0,10,U,1,10,0,10,0,10,0,0,0,0
+16 fours with a common triple,0,20,N,1,20,0,0,0,0,0,0,0,0
+16 fours with a common triple,0,20,B,1,20,0,20,12,8,0,0,0,0
+16 fours with a common triple,0,20,U,1,20,0,20,0,20,0,0,0,0
+16 fours with a common triple,0,40,N,1,40,0,0,0,0,0,0,0,0
+16 fours with a common triple,0,40,B,1,40,0,40,32,8,0,0,0,0
+16 fours with a common triple,0,40,U,1,40,0,40,0,40,0,0,0,0
+16 fours with a common triple,0,80,N,1,80,0,0,0,0,0,0,0,0
+16 fours with a common triple,0,80,B,1,80,0,51,43,8,0,0,0,0
+16 fours with a common triple,0,80,U,1,80,0,51,0,51,0,0,0,0
+16 fours with a common triple,0,1000000,N,1,100,236,0,0,0,0,236,51,49
+16 fours with a common triple,0,1000000,B,1,100,236,51,43,8,8,228,43,49
+16 fours with a common triple,0,1000000,U,1,100,236,51,0,51,51,185,0,49
+16 fours with a common triple,1,10,N,1,10,0,0,0,0,0,0,0,0
+16 fours with a common triple,1,10,B,1,10,0,10,2,8,0,0,0,0
+16 fours with a common triple,1,10,U,1,10,0,10,0,10,0,0,0,0
+16 fours with a common triple,1,20,N,1,20,0,0,0,0,0,0,0,0
+16 fours with a common triple,1,20,B,1,20,0,20,12,8,0,0,0,0
+16 fours with a common triple,1,20,U,1,20,0,20,0,20,0,0,0,0
+16 fours with a common triple,1,40,N,1,40,0,0,0,0,0,0,0,0
+16 fours with a common triple,1,40,B,1,40,0,40,32,8,0,0,0,0
+16 fours with a common triple,1,40,U,1,40,0,40,0,40,0,0,0,0
+16 fours with a common triple,1,80,N,1,80,0,0,0,0,0,0,0,0
+16 fours with a common triple,1,80,B,1,80,0,51,43,8,0,0,0,0
+16 fours with a common triple,1,80,U,1,80,0,51,0,51,0,0,0,0
+16 fours with a common triple,1,1000000,N,1,100,236,0,0,0,0,236,51,49
+16 fours with a common triple,1,1000000,B,1,100,236,51,43,8,8,228,43,49
+16 fours with a common triple,1,1000000,U,1,100,236,51,0,51,51,185,0,49
+the same with long hidden names,0,10,N,1,10,0,0,0,0,0,0,0,0
+the same with long hidden names,0,10,B,1,10,0,10,2,8,0,0,0,0
+the same with long hidden names,0,10,U,1,10,0,10,0,10,0,0,0,0
+the same with long hidden names,0,20,N,1,20,0,0,0,0,0,0,0,0
+the same with long hidden names,0,20,B,1,20,0,19,11,8,0,0,0,0
+the same with long hidden names,0,20,U,1,20,0,19,0,19,0,0,0,0
+the same with long hidden names,0,40,N,1,40,0,0,0,0,0,0,0,0
+the same with long hidden names,0,40,B,1,40,0,21,13,8,0,0,0,0
+the same with long hidden names,0,40,U,1,40,0,21,0,21,0,0,0,0
+the same with long hidden names,0,80,N,1,80,0,0,0,0,0,0,0,0
+the same with long hidden names,0,80,B,1,80,0,26,18,8,0,0,0,0
+the same with long hidden names,0,80,U,1,80,0,26,0,26,0,0,0,0
+the same with long hidden names,0,1000000,N,1,220,236,0,0,0,0,236,171,49
+the same with long hidden names,0,1000000,B,1,220,236,51,43,8,8,228,163,49
+the same with long hidden names,0,1000000,U,1,220,236,51,0,51,51,185,120,49
+the same with long hidden names,1,10,N,1,10,0,0,0,0,0,0,0,0
+the same with long hidden names,1,10,B,1,10,0,10,2,8,0,0,0,0
+the same with long hidden names,1,10,U,1,10,0,10,0,10,0,0,0,0
+the same with long hidden names,1,20,N,1,20,0,0,0,0,0,0,0,0
+the same with long hidden names,1,20,B,1,20,0,19,11,8,0,0,0,0
+the same with long hidden names,1,20,U,1,20,0,19,0,19,0,0,0,0
+the same with long hidden names,1,40,N,1,40,0,0,0,0,0,0,0,0
+the same with long hidden names,1,40,B,1,40,0,21,13,8,0,0,0,0
+the same with long hidden names,1,40,U,1,40,0,21,0,21,0,0,0,0
+the same with long hidden names,1,80,N,1,80,0,0,0,0,0,0,0,0
+the same with long hidden names,1,80,B,1,80,0,26,18,8,0,0,0,0
+the same with long hidden names,1,80,U,1,80,0,26,0,26,0,0,0,0
+the same with long hidden names,1,1000000,N,1,220,236,0,0,0,0,236,171,49
+the same with long hidden names,1,1000000,B,1,220,236,51,43,8,8,228,163,49
+the same with long hidden names,1,1000000,U,1,220,236,51,0,51,51,185,120,49
+9 blocks that all share something,0,10,N,1,10,0,0,0,0,0,0,0,0
+9 blocks that all share something,0,10,B,1,10,0,10,2,8,0,0,0,0
+9 blocks that all share something,0,10,U,1,10,0,10,0,10,0,0,0,0
+9 blocks that all share something,0,20,N,1,20,0,0,0,0,0,0,0,0
+9 blocks that all share something,0,20,B,1,20,0,20,12,8,0,0,0,0
+9 blocks that all share something,0,20,U,1,20,0,20,0,20,0,0,0,0
+9 blocks that all share something,0,40,N,1,40,0,0,0,0,0,0,0,0
+9 blocks that all share something,0,40,B,1,40,0,36,28,8,0,0,0,0
+9 blocks that all share something,0,40,U,1,40,0,36,0,36,0,0,0,0
+9 blocks that all share something,0,80,N,1,80,0,0,0,0,0,0,0,0
+9 blocks that all share something,0,80,B,1,80,0,36,28,8,0,0,0,0
+9 blocks that all share something,0,80,U,1,80,0,36,0,36,0,0,0,0
+9 blocks that all share something,0,1000000,N,1,120,502,0,0,0,0,502,36,84
+9 blocks that all share something,0,1000000,B,1,120,502,36,28,8,8,494,28,84
+9 blocks that all share something,0,1000000,U,1,120,502,36,0,36,36,466,0,84
+9 blocks that all share something,1,10,N,1,10,0,0,0,0,0,0,0,0
+9 blocks that all share something,1,10,B,1,10,0,10,2,8,0,0,0,0
+9 blocks that all share something,1,10,U,1,10,0,10,0,10,0,0,0,0
+9 blocks that all share something,1,20,N,1,20,0,0,0,0,0,0,0,0
+9 blocks that all share something,1,20,B,1,20,0,20,12,8,0,0,0,0
+9 blocks that all share something,1,20,U,1,20,0,20,0,20,0,0,0,0
+9 blocks that all share something,1,40,N,1,40,0,0,0,0,0,0,0,0
+9 blocks that all share something,1,40,B,1,40,0,36,28,8,0,0,0,0
+9 blocks that all share something,1,40,U,1,40,0,36,0,36,0,0,0,0
+9 blocks that all share something,1,80,N,1,80,0,0,0,0,0,0,0,0
+9 blocks that all share something,1,80,B,1,80,0,36,28,8,0,0,0,0
+9 blocks that all share something,1,80,U,1,80,0,36,0,36,0,0,0,0
+9 blocks that all share something,1,1000000,N,1,120,502,0,0,0,0,502,36,84
+9 blocks that all share something,1,1000000,B,1,120,502,36,28,8,8,494,28,84
+9 blocks that all share something,1,1000000,U,1,120,502,36,0,36,36,466,0,84
+12 rings behind long hidden names,0,10,N,1,10,0,0,0,0,0,0,0,0
+12 rings behind long hidden names,0,10,B,1,10,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,0,10,U,1,10,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,0,20,N,1,20,0,0,0,0,0,0,0,0
+12 rings behind long hidden names,0,20,B,1,20,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,0,20,U,1,20,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,0,40,N,1,40,0,0,0,0,0,0,0,0
+12 rings behind long hidden names,0,40,B,1,40,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,0,40,U,1,40,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,0,80,N,1,80,0,0,0,0,0,0,0,0
+12 rings behind long hidden names,0,80,B,1,80,0,5,0,5,0,0,0,0
+12 rings behind long hidden names,0,80,U,1,80,0,5,0,5,0,0,0,0
+12 rings behind long hidden names,0,1000000,N,1,1176,132,0,0,0,0,132,72,48
+12 rings behind long hidden names,0,1000000,B,1,1176,132,72,64,8,8,124,64,48
+12 rings behind long hidden names,0,1000000,U,1,1176,132,72,0,72,72,60,0,48
+12 rings behind long hidden names,1,10,N,1,10,0,0,0,0,0,0,0,0
+12 rings behind long hidden names,1,10,B,1,10,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,1,10,U,1,10,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,1,20,N,1,20,0,0,0,0,0,0,0,0
+12 rings behind long hidden names,1,20,B,1,20,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,1,20,U,1,20,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,1,40,N,1,40,0,0,0,0,0,0,0,0
+12 rings behind long hidden names,1,40,B,1,40,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,1,40,U,1,40,0,3,0,3,0,0,0,0
+12 rings behind long hidden names,1,80,N,1,80,0,0,0,0,0,0,0,0
+12 rings behind long hidden names,1,80,B,1,80,0,5,0,5,0,0,0,0
+12 rings behind long hidden names,1,80,U,1,80,0,5,0,5,0,0,0,0
+12 rings behind long hidden names,1,1000000,N,1,1176,132,0,0,0,0,132,72,48
+12 rings behind long hidden names,1,1000000,B,1,1176,132,72,64,8,8,124,64,48
+12 rings behind long hidden names,1,1000000,U,1,1176,132,72,0,72,72,60,0,48
+11 blocks that all share something,0,10,N,1,10,0,0,0,0,0,0,0,0
+11 blocks that all share something,0,10,B,1,10,0,10,2,8,0,0,0,0
+11 blocks that all share something,0,10,U,1,10,0,10,0,10,0,0,0,0
+11 blocks that all share something,0,20,N,1,20,0,0,0,0,0,0,0,0
+11 blocks that all share something,0,20,B,1,20,0,20,12,8,0,0,0,0
+11 blocks that all share something,0,20,U,1,20,0,20,0,20,0,0,0,0
+11 blocks that all share something,0,40,N,1,40,0,0,0,0,0,0,0,0
+11 blocks that all share something,0,40,B,1,40,0,40,32,8,0,0,0,0
+11 blocks that all share something,0,40,U,1,40,0,40,0,40,0,0,0,0
+11 blocks that all share something,0,80,N,1,80,0,0,0,0,0,0,0,0
+11 blocks that all share something,0,80,B,1,80,0,55,47,8,0,0,0,0
+11 blocks that all share something,0,80,U,1,80,0,55,0,55,0,0,0,0
+11 blocks that all share something,0,1000000,N,1,220,2036,0,0,0,0,2036,55,165
+11 blocks that all share something,0,1000000,B,1,220,2036,55,47,8,8,2028,47,165
+11 blocks that all share something,0,1000000,U,1,220,2036,55,0,55,55,1981,0,165
+11 blocks that all share something,1,10,N,1,10,0,0,0,0,0,0,0,0
+11 blocks that all share something,1,10,B,1,10,0,10,2,8,0,0,0,0
+11 blocks that all share something,1,10,U,1,10,0,10,0,10,0,0,0,0
+11 blocks that all share something,1,20,N,1,20,0,0,0,0,0,0,0,0
+11 blocks that all share something,1,20,B,1,20,0,20,12,8,0,0,0,0
+11 blocks that all share something,1,20,U,1,20,0,20,0,20,0,0,0,0
+11 blocks that all share something,1,40,N,1,40,0,0,0,0,0,0,0,0
+11 blocks that all share something,1,40,B,1,40,0,40,32,8,0,0,0,0
+11 blocks that all share something,1,40,U,1,40,0,40,0,40,0,0,0,0
+11 blocks that all share something,1,80,N,1,80,0,0,0,0,0,0,0,0
+11 blocks that all share something,1,80,B,1,80,0,55,47,8,0,0,0,0
+11 blocks that all share something,1,80,U,1,80,0,55,0,55,0,0,0,0
+11 blocks that all share something,1,1000000,N,1,220,2036,0,0,0,0,2036,55,165
+11 blocks that all share something,1,1000000,B,1,220,2036,55,47,8,8,2028,47,165
+11 blocks that all share something,1,1000000,U,1,220,2036,55,0,55,55,1981,0,165
+15 blocks that all share something,0,10,N,1,10,0,0,0,0,0,0,0,0
+15 blocks that all share something,0,10,B,1,10,0,10,2,8,0,0,0,0
+15 blocks that all share something,0,10,U,1,10,0,10,0,10,0,0,0,0
+15 blocks that all share something,0,20,N,1,20,0,0,0,0,0,0,0,0
+15 blocks that all share something,0,20,B,1,20,0,20,12,8,0,0,0,0
+15 blocks that all share something,0,20,U,1,20,0,20,0,20,0,0,0,0
+15 blocks that all share something,0,40,N,1,40,0,0,0,0,0,0,0,0
+15 blocks that all share something,0,40,B,1,40,0,40,32,8,0,0,0,0
+15 blocks that all share something,0,40,U,1,40,0,40,0,40,0,0,0,0
+15 blocks that all share something,0,80,N,1,80,0,0,0,0,0,0,0,0
+15 blocks that all share something,0,80,B,1,80,0,80,72,8,0,0,0,0
+15 blocks that all share something,0,80,U,1,80,0,80,0,80,0,0,0,0
+15 blocks that all share something,0,1000000,N,1,560,32752,0,0,0,0,32752,105,455
+15 blocks that all share something,0,1000000,B,1,560,32752,105,97,8,8,32744,97,455
+15 blocks that all share something,0,1000000,U,1,560,32752,105,0,105,105,32647,0,455
+15 blocks that all share something,1,10,N,1,10,0,0,0,0,0,0,0,0
+15 blocks that all share something,1,10,B,1,10,0,10,2,8,0,0,0,0
+15 blocks that all share something,1,10,U,1,10,0,10,0,10,0,0,0,0
+15 blocks that all share something,1,20,N,1,20,0,0,0,0,0,0,0,0
+15 blocks that all share something,1,20,B,1,20,0,20,12,8,0,0,0,0
+15 blocks that all share something,1,20,U,1,20,0,20,0,20,0,0,0,0
+15 blocks that all share something,1,40,N,1,40,0,0,0,0,0,0,0,0
+15 blocks that all share something,1,40,B,1,40,0,40,32,8,0,0,0,0
+15 blocks that all share something,1,40,U,1,40,0,40,0,40,0,0,0,0
+15 blocks that all share something,1,80,N,1,80,0,0,0,0,0,0,0,0
+15 blocks that all share something,1,80,B,1,80,0,80,72,8,0,0,0,0
+15 blocks that all share something,1,80,U,1,80,0,80,0,80,0,0,0,0
+15 blocks that all share something,1,1000000,N,1,560,32752,0,0,0,0,32752,105,455
+15 blocks that all share something,1,1000000,B,1,560,32752,105,97,8,8,32744,97,455
+15 blocks that all share something,1,1000000,U,1,560,32752,105,0,105,105,32647,0,455
