@@ -1,0 +1,83 @@
+compared: 32653 texts. CA34T's reader and CA36N's strict one, each with the decoder as it was and with the faster one. What the lenient one says, and if only it takes the text
+kind | texts | taken by both | other form | no place | malformed | other version | other plan | other run
+as CA34T writes it | 750 | 750 | 0 | 0 | 0 | 0 | 0 | 0
+says the same in another order, or with more places | 2484 | 110 | 2023 | 351 | 0 | 0 | 0 | 0
+another text: cut off, changed or another caller's | 11784 | 1017 | 848 | 1848 | 5014 | 760 | 779 | 1518
+a needless 0 in the first number | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+a needless 0 in the last number | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+needless 0s in any number | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+a number left out, and its end kept | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+the last end left out | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+one end more | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+the size of the plan too large | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+the size of the plan huge | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+the size of the plan too small | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+the version huge | 750 | 0 | 0 | 0 | 0 | 750 | 0 | 0
+any number huge | 750 | 0 | 0 | 80 | 649 | 5 | 0 | 16
+the last number huge | 750 | 0 | 0 | 694 | 56 | 0 | 0 | 0
+the last number huge, and a needless 0 in any | 750 | 0 | 0 | 0 | 750 | 0 | 0 | 0
+all small texts | 7885 | 121 | 3158 | 4606 | 0 | 0 | 0 | 0
+all | 32653 | 1998 | 6029 | 7579 | 13219 | 1515 | 779 | 1534
+refused: 5 malformed requests
+what one request enters: digits written, symbols looked at for the spelling, and numbers compared
+request | symbols | reply | way | digits | spelling | numbers compared
+0 places, each once | 93942 | taken | lenient: as it was | 94586 | 0 | 0
+0 places, each once | 93942 | taken | lenient: faster | 47293 | 93943 | 46648
+0 places, each once | 93942 | taken | strict: as it was | 94586 | 0 | 0
+0 places, each once | 93942 | taken | strict: faster | 47293 | 93943 | 46648
+1 places, each once | 94921 | taken | lenient: as it was | 95079 | 0 | 0
+1 places, each once | 94921 | taken | lenient: faster | 47293 | 94922 | 46648
+1 places, each once | 94921 | taken | strict: as it was | 95079 | 0 | 0
+1 places, each once | 94921 | taken | strict: faster | 47293 | 94922 | 46648
+16 places, each once | 109615 | taken | lenient: as it was | 102483 | 0 | 0
+16 places, each once | 109615 | taken | lenient: faster | 47293 | 109616 | 46648
+16 places, each once | 109615 | taken | strict: as it was | 102483 | 0 | 0
+16 places, each once | 109615 | taken | strict: faster | 47293 | 109616 | 46648
+256 places, each once | 344974 | taken | lenient: as it was | 221202 | 0 | 0
+256 places, each once | 344974 | taken | lenient: faster | 47293 | 344975 | 46648
+256 places, each once | 344974 | taken | strict: as it was | 221202 | 0 | 0
+256 places, each once | 344974 | taken | strict: faster | 47293 | 344975 | 46648
+1024 places, each once | 1098409 | taken | lenient: as it was | 601389 | 0 | 0
+1024 places, each once | 1098409 | taken | lenient: faster | 47293 | 1098410 | 46648
+1024 places, each once | 1098409 | taken | strict: as it was | 601389 | 0 | 0
+1024 places, each once | 1098409 | taken | strict: faster | 47293 | 1098410 | 46648
+64 places, each 64 times | 168186 | taken | lenient: as it was | 133694 | 0 | 0
+64 places, each 64 times | 168186 | taken | lenient: faster | 47293 | 168187 | 46648
+64 places, each 64 times | 168186 | taken | strict: as it was | 133694 | 0 | 0
+64 places, each 64 times | 168186 | taken | strict: faster | 47293 | 168187 | 46648
+1024 places, each 8 times | 1126500 | taken | lenient: as it was | 622312 | 0 | 0
+1024 places, each 8 times | 1126500 | taken | lenient: faster | 47293 | 1126501 | 46648
+1024 places, each 8 times | 1126500 | taken | strict: as it was | 622312 | 0 | 0
+1024 places, each 8 times | 1126500 | taken | strict: faster | 47293 | 1126501 | 46648
+1024 places, and at last a reference to no place | 1098414 | no place 1024 | lenient: as it was | 601393 | 0 | 0
+1024 places, and at last a reference to no place | 1098414 | no place 1024 | lenient: faster | 47293 | 1098415 | 46648
+1024 places, and at last a reference to no place | 1098414 | no place 1024 | strict: as it was | 601393 | 0 | 0
+1024 places, and at last a reference to no place | 1098414 | no place 1024 | strict: faster | 47293 | 1098415 | 46648
+the same 1024, a needless 0 in the first number | 1098410 | malformed | lenient: as it was | 47294 | 0 | 0
+the same 1024, a needless 0 in the first number | 1098410 | malformed | lenient: faster | 47293 | 2 | 0
+the same 1024, a needless 0 in the first number | 1098410 | malformed | strict: as it was | 47294 | 0 | 0
+the same 1024, a needless 0 in the first number | 1098410 | malformed | strict: faster | 47293 | 2 | 0
+the same 1024, a needless 0 in the last number | 1098410 | malformed | lenient: as it was | 601389 | 0 | 0
+the same 1024, a needless 0 in the last number | 1098410 | malformed | lenient: faster | 47293 | 1098406 | 0
+the same 1024, a needless 0 in the last number | 1098410 | malformed | strict: as it was | 601389 | 0 | 0
+the same 1024, a needless 0 in the last number | 1098410 | malformed | strict: faster | 47293 | 1098406 | 0
+the same 1024, the last end left out | 1098408 | malformed | lenient: as it was | 47293 | 0 | 0
+the same 1024, the last end left out | 1098408 | malformed | lenient: faster | 47293 | 0 | 0
+the same 1024, the last end left out | 1098408 | malformed | strict: as it was | 47293 | 0 | 0
+the same 1024, the last end left out | 1098408 | malformed | strict: faster | 47293 | 0 | 0
+the same 1024, the size of the plan too large | 1098409 | malformed | lenient: as it was | 47297 | 0 | 0
+the same 1024, the size of the plan too large | 1098409 | malformed | lenient: faster | 47293 | 1098410 | 2
+the same 1024, the size of the plan too large | 1098409 | malformed | strict: as it was | 47297 | 0 | 0
+the same 1024, the size of the plan too large | 1098409 | malformed | strict: faster | 47293 | 1098410 | 2
+the same 1024, the size of the plan too small | 1098407 | malformed | lenient: as it was | 47293 | 0 | 0
+the same 1024, the size of the plan too small | 1098407 | malformed | lenient: faster | 47293 | 0 | 0
+the same 1024, the size of the plan too small | 1098407 | malformed | strict: as it was | 47293 | 0 | 0
+the same 1024, the size of the plan too small | 1098407 | malformed | strict: faster | 47293 | 0 | 0
+the same 1024, another version | 1098409 | other version | lenient: as it was | 601389 | 0 | 0
+the same 1024, another version | 1098409 | other version | lenient: faster | 47293 | 1098410 | 46648
+the same 1024, another version | 1098409 | other version | strict: as it was | 601389 | 0 | 0
+the same 1024, another version | 1098409 | other version | strict: faster | 47293 | 1098410 | 46648
+the same 1024, a version of 2,000 digits | 1100408 | other version | lenient: as it was | 603388 | 0 | 0
+the same 1024, a version of 2,000 digits | 1100408 | other version | lenient: faster | 47293 | 1100409 | 46648
+the same 1024, a version of 2,000 digits | 1100408 | other version | strict: as it was | 603388 | 0 | 0
+the same 1024, a version of 2,000 digits | 1100408 | other version | strict: faster | 47293 | 1100409 | 46648

@@ -1,9 +1,9 @@
 import Cleap.Bridge.M201Sum
 
 /-!
-# Cleap.Bridge.M218Joint: a guard about a whole sum against the requested value (step M218, an experiment)
+# Cleap.Bridge.M218Joint: a guard about a whole sum against the requested value (steps M218 and M218A)
 
-doc/TASK-LEAN-AFTER-1635.md M218; doc/reports/REPORT-M218.md. `k ≤ a + b` excludes every result of `a + b` below `k`, but it says nothing of `a` alone: 0 is allowed for each. Steps M191 and M201 raise one unknown at a time, so they don't read it.
+doc/TASK-LEAN-AFTER-1635.md M218; doc/reports/REPORT-M218.md, doc/reports/REPORT-M218A.md. `k ≤ a + b` excludes every result of `a + b` below `k`, but it says nothing of `a` alone: 0 is allowed for each. Steps M191 and M201 raise one unknown at a time, so they don't read it.
 Here the guard that the table's evidence names is added to one side of the value's equation, each with a multiplier.
 
 * `weights`: the pairs of multipliers that are tried. Either part alone, and for each unknown the pair that cancels it.
@@ -11,7 +11,7 @@ Here the guard that the table's evidence names is added to one side of the value
 * `jointTree`: the tree of evidence about a value, with one leaf. Only guards that the evidence names are tried (`cited`). `joint_found`: it finds one wherever a named guard and one side of the value are enough.
 * `whole_sum`: what such a guard means, for any coefficients. `r·R ≥ k` with `k > r·m` leaves no result up to `m`.
 
-**Nothing here is trusted but step M201's check** (`M201Sum.explainPieces`), which adds the rows again. No command uses this.
+**Nothing here is trusted but step M201's check** (`M201Sum.explainPieces`), which adds the rows again. `#logic_neg_show (explaining)` asks `tree` for each result that is a sum (`M191Explain.Read.orSum`).
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)

@@ -1,0 +1,890 @@
+round,request,way,elapsed ms,allocated bytes
+1,"1024 places, each once",lenient: as it was,950.944,1479595080
+1,"stage: the decoder as it was, 256 places, each once",two passes,176.961,388018984
+1,"stage: read as numbers, 64 places, each 64 times",two passes,103.754,141746416
+1,"stage: numbers compared, 1024 places, each once",two passes,555.471,1025374408
+1,"stage: the spelling, 1024 places, each once",one pass,466.903,705475344
+1,"1 places, each once",strict: faster,81.666,212082800
+1,"1024 places, and at last a reference to no place",strict: faster,481.087,1017675376
+1,"256 places, each once",strict: as it was,281.687,532603040
+1,"stage: read as numbers, 256 places, each once",one pass,169.266,201199552
+1,"stage: put as numbers, 64 places, each 64 times",two passes,151.996,229728144
+1,"the same 1024, a version of 2,000 digits",lenient: as it was,501.271,1045678904
+1,"the same 1024, a version of 2,000 digits",strict: faster,487.322,964422152
+1,"stage: the text, 1024 places, each once",one pass,307.605,412304352
+1,"the same 1024, the size of the plan too large",strict: faster,412.021,612944992
+1,"stage: put as numbers, 1024 places, each once",two passes,597.723,1048955640
+1,"1024 places, each 8 times",lenient: faster,1137.452,1690669856
+1,"16 places, each once",strict: faster,97.369,230255312
+1,"stage: the text, 256 places, each once",two passes,120.477,196954304
+1,"0 places, each once",strict: as it was,80.575,217234944
+1,"stage: the text, 64 places, each 64 times",two passes,97.829,138095808
+1,"the same 1024, the size of the plan too small",lenient: as it was,381.890,376538904
+1,"the same 1024, another version",strict: as it was,764.442,1038553360
+1,"stage: put as numbers, 256 places, each once",one pass,239.846,383078432
+1,"stage: and the header, 64 places, each 64 times",one pass,109.917,282781120
+1,"stage: the spelling, 1024 places, each once",two passes,474.560,714036864
+1,start and stop,-,5.047,72832
+1,"stage: written again, 1024 places, each once",one pass,646.980,1142381936
+1,"stage: the decoder as it was, 64 places, each 64 times",two passes,143.016,230987800
+1,"the same 1024, a needless 0 in the first number",lenient: faster,383.115,612940376
+1,"stage: compared, 1024 places, each once",two passes,677.234,1128258896
+1,"1024 places, and at last a reference to no place",lenient: as it was,634.477,1092418984
+1,"stage: the spelling, 256 places, each once",one pass,155.918,277952488
+1,"256 places, each once",lenient: as it was,362.575,532071848
+1,"the same 1024, a needless 0 in the last number",strict: faster,386.281,612940392
+1,"stage: numbers compared, 64 places, each 64 times",two passes,97.691,225936096
+1,"0 places, each once",lenient: faster,116.195,210662896
+1,"stage: the faster decoder, 1024 places, each once",one pass,517.217,970500936
+1,"stage: compared, 64 places, each 64 times",two passes,150.204,242074568
+1,"stage: compared, 256 places, each once",one pass,306.814,410754472
+1,"0 places, each once",lenient: as it was,79.853,217234896
+1,"stage: compared, 64 places, each 64 times",one pass,106.111,242074568
+1,"1024 places, each 8 times",strict: as it was,1032.186,1773251560
+1,"the same 1024, another version",lenient: faster,490.428,961938496
+1,"stage: written again, 1024 places, each once",two passes,710.679,1178175504
+1,"stage: written again, 256 places, each once",one pass,236.720,415178184
+1,"1024 places, each 8 times",strict: faster,1003.854,1693246808
+1,"the same 1024, another version",strict: faster,634.650,961938528
+1,"stage: and the header, 64 places, each 64 times",two passes,137.897,284144960
+1,"stage: compared, 256 places, each once",two passes,227.025,410754472
+1,"stage: and the header, 1024 places, each once",two passes,713.049,1108834040
+1,"the same 1024, the last end left out",strict: faster,384.221,612824664
+1,"stage: the faster decoder, 1024 places, each once",two passes,493.127,979062456
+1,"stage: the faster decoder, 256 places, each once",one pass,194.454,361250768
+1,"the same 1024, a version of 2,000 digits",lenient: faster,473.638,964422120
+1,"the same 1024, a needless 0 in the last number",lenient: as it was,490.492,1038553104
+1,"stage: compared, 1024 places, each once",one pass,630.485,1128258896
+1,"the same 1024, another version",lenient: as it was,537.835,1038553328
+1,"stage: the value, 64 places, each 64 times",two passes,82.756,178938984
+1,"64 places, each 64 times",strict: as it was,204.209,377778336
+1,"stage: the faster decoder, 64 places, each 64 times",one pass,112.083,217463824
+1,"stage: the spelling, 64 places, each 64 times",one pass,86.432,177575160
+1,"the same 1024, the last end left out",lenient: faster,397.633,612824648
+1,"stage: read as numbers, 256 places, each once",two passes,135.137,204192720
+1,"stage: the text, 1024 places, each once",two passes,372.907,448097920
+1,"stage: the spelling, 64 places, each 64 times",two passes,88.703,178939000
+1,"stage: put as numbers, 256 places, each once",two passes,271.976,386071600
+1,"stage: and the header, 256 places, each once",one pass,198.702,438476000
+1,"stage: the value, 256 places, each once",one pass,168.745,277952472
+1,"stage: the value, 1024 places, each once",two passes,466.271,714036848
+1,"1024 places, each once",strict: as it was,1332.454,1482172016
+1,"1024 places, each once",lenient: faster,1020.945,1402980248
+1,"stage: the faster decoder, 256 places, each once",two passes,181.898,363950912
+1,"1024 places, and at last a reference to no place",strict: as it was,501.712,1094290840
+1,"stage: the value, 64 places, each 64 times",one pass,86.909,177575144
+1,"1024 places, each 8 times",lenient: as it was,963.362,1770674608
+1,"stage: the text, 64 places, each 64 times",one pass,72.031,132619536
+1,"stage: the decoder as it was, 256 places, each once",one pass,176.569,385318840
+1,"1024 places, and at last a reference to no place",lenient: faster,499.252,1015803520
+1,"stage: the value, 256 places, each once",two passes,168.874,280652712
+1,"the same 1024, the size of the plan too large",strict: as it was,420.473,612945816
+1,"the same 1024, the size of the plan too small",strict: faster,291.406,376538752
+1,"stage: written again, 64 places, each 64 times",one pass,112.249,244073448
+1,"the same 1024, a version of 2,000 digits",strict: as it was,657.376,1045678936
+1,"16 places, each once",strict: as it was,98.543,237918048
+1,"stage: written again, 256 places, each once",two passes,247.527,426399416
+1,"the same 1024, a needless 0 in the first number",strict: as it was,457.381,612941312
+1,"stage: the spelling, 256 places, each once",two passes,176.669,280652728
+1,"1 places, each once",lenient: as it was,81.939,218722840
+1,"stage: and the header, 256 places, each once",two passes,213.801,441176144
+1,"stage: the text, 256 places, each once",one pass,117.174,185732976
+1,"1 places, each once",lenient: faster,107.198,212082632
+1,"16 places, each once",lenient: faster,129.287,230236592
+1,"the same 1024, a needless 0 in the first number",lenient: as it was,389.374,612941296
+1,"the same 1024, the size of the plan too large",lenient: faster,397.310,612944976
+1,"stage: the decoder as it was, 1024 places, each once",one pass,732.200,1047115360
+1,"stage: numbers compared, 256 places, each once",one pass,197.429,378458112
+1,"the same 1024, the size of the plan too small",strict: as it was,288.111,376538920
+1,"stage: numbers compared, 1024 places, each once",one pass,577.276,1025374672
+1,"stage: read as numbers, 1024 places, each once",two passes,375.161,471117048
+1,"stage: the value, 1024 places, each once",one pass,471.505,705475328
+1,"16 places, each once",lenient: as it was,93.668,237899328
+1,"64 places, each 64 times",lenient: faster,198.146,365515264
+1,"stage: put as numbers, 1024 places, each once",one pass,643.106,1039431912
+1,"stage: numbers compared, 256 places, each once",two passes,199.105,378458112
+1,"stage: read as numbers, 64 places, each 64 times",one pass,99.081,140248256
+1,"stage: the decoder as it was, 64 places, each 64 times",one pass,99.313,229623960
+1,"1024 places, each once",strict: faster,933.632,1405557184
+1,"the same 1024, a needless 0 in the last number",strict: as it was,492.000,1038553120
+1,"64 places, each 64 times",strict: faster,199.859,365617792
+1,"256 places, each once",strict: faster,280.572,508534560
+1,"1 places, each once",strict: as it was,82.190,218723008
+1,"stage: and the header, 1024 places, each once",one pass,513.665,1100272520
+1,"64 places, each 64 times",lenient: as it was,183.274,377675808
+1,"stage: written again, 64 places, each 64 times",two passes,122.011,249549816
+1,"stage: put as numbers, 64 places, each 64 times",one pass,100.154,228229888
+1,"256 places, each once",lenient: faster,282.697,508003368
+1,"stage: the decoder as it was, 1024 places, each once",two passes,509.364,1055676880
+1,"the same 1024, a needless 0 in the first number",strict: faster,373.092,612940392
+1,"the same 1024, the last end left out",strict: as it was,489.446,612824832
+1,"stage: numbers compared, 64 places, each 64 times",one pass,98.564,225936096
+1,"the same 1024, the size of the plan too large",lenient: as it was,533.098,612945800
+1,"0 places, each once",strict: faster,102.479,210662944
+1,"the same 1024, the size of the plan too small",lenient: faster,294.812,376538736
+1,"the same 1024, the last end left out",lenient: as it was,368.922,612824816
+1,"stage: read as numbers, 1024 places, each once",one pass,365.738,461593320
+1,"the same 1024, a needless 0 in the last number",lenient: faster,570.023,612940376
+1,"stage: the faster decoder, 64 places, each 64 times",two passes,102.009,218827664
+2,"stage: put as numbers, 64 places, each 64 times",two passes,141.303,229728144
+2,"stage: the value, 64 places, each 64 times",two passes,86.870,178938984
+2,"stage: put as numbers, 64 places, each 64 times",one pass,118.171,228229888
+2,"stage: read as numbers, 64 places, each 64 times",two passes,90.055,141746416
+2,"1 places, each once",strict: as it was,93.298,218723008
+2,"16 places, each once",strict: as it was,134.993,237918048
+2,"16 places, each once",lenient: faster,121.313,230236592
+2,"the same 1024, the size of the plan too large",lenient: faster,416.338,612944976
+2,"stage: the text, 64 places, each 64 times",two passes,84.479,138095808
+2,"64 places, each 64 times",lenient: as it was,148.769,377675808
+2,"stage: the decoder as it was, 1024 places, each once",two passes,504.394,1055676880
+2,"stage: the faster decoder, 1024 places, each once",one pass,483.260,970500936
+2,"stage: read as numbers, 1024 places, each once",one pass,353.347,461593320
+2,"stage: the value, 64 places, each 64 times",one pass,97.336,177575144
+2,"the same 1024, a needless 0 in the last number",strict: as it was,511.840,1038553120
+2,"1024 places, and at last a reference to no place",strict: faster,571.926,1017675640
+2,"stage: put as numbers, 256 places, each once",one pass,257.869,383078432
+2,"1024 places, each 8 times",strict: as it was,953.633,1773251560
+2,"stage: the faster decoder, 64 places, each 64 times",one pass,95.577,217463824
+2,"0 places, each once",strict: faster,84.736,210662944
+2,"stage: and the header, 256 places, each once",two passes,264.702,441176144
+2,"stage: the value, 1024 places, each once",one pass,502.122,705475328
+2,"1024 places, each once",strict: faster,997.036,1405557184
+2,"the same 1024, another version",strict: as it was,502.984,1038553360
+2,"stage: the faster decoder, 256 places, each once",one pass,169.560,361250768
+2,"the same 1024, the size of the plan too small",lenient: faster,313.212,376538736
+2,"stage: compared, 1024 places, each once",two passes,676.600,1128258896
+2,"stage: the value, 256 places, each once",one pass,159.971,277952472
+2,"the same 1024, the size of the plan too large",strict: as it was,444.024,612945816
+2,"stage: compared, 256 places, each once",one pass,215.508,410754472
+2,"the same 1024, another version",strict: faster,479.496,961938528
+2,"stage: read as numbers, 256 places, each once",two passes,176.319,204192720
+2,"the same 1024, a needless 0 in the first number",lenient: faster,403.302,612940376
+2,"stage: read as numbers, 64 places, each 64 times",one pass,72.762,140248256
+2,"0 places, each once",strict: as it was,78.600,217234944
+2,"stage: the spelling, 64 places, each 64 times",one pass,86.832,177575160
+2,"the same 1024, a version of 2,000 digits",strict: as it was,678.501,1045678936
+2,"the same 1024, a needless 0 in the last number",strict: faster,384.006,612940392
+2,"the same 1024, the size of the plan too large",strict: faster,434.475,612944992
+2,"the same 1024, another version",lenient: faster,484.529,961938496
+2,"stage: written again, 256 places, each once",one pass,211.584,415178184
+2,"stage: and the header, 64 places, each 64 times",one pass,117.665,282781120
+2,"stage: the decoder as it was, 256 places, each once",one pass,191.962,385318840
+2,"64 places, each 64 times",lenient: faster,186.053,365515264
+2,"1024 places, and at last a reference to no place",lenient: faster,494.117,1015803520
+2,"1024 places, and at last a reference to no place",lenient: as it was,542.991,1092418984
+2,"stage: put as numbers, 1024 places, each once",two passes,757.523,1048955640
+2,"stage: the text, 1024 places, each once",one pass,420.726,412304352
+2,"the same 1024, the last end left out",lenient: as it was,366.430,612824816
+2,"stage: numbers compared, 256 places, each once",one pass,194.237,378458112
+2,"1024 places, each once",lenient: as it was,949.326,1479595080
+2,"stage: put as numbers, 1024 places, each once",one pass,784.080,1039431912
+2,"stage: the spelling, 256 places, each once",one pass,154.735,277952488
+2,"stage: compared, 1024 places, each once",one pass,723.523,1128258896
+2,"stage: and the header, 64 places, each 64 times",two passes,110.540,284144960
+2,"stage: the text, 1024 places, each once",two passes,365.755,448097920
+2,"64 places, each 64 times",strict: as it was,180.323,377778336
+2,"the same 1024, a version of 2,000 digits",lenient: as it was,533.811,1045678904
+2,"the same 1024, another version",lenient: as it was,479.191,1038553328
+2,"stage: read as numbers, 1024 places, each once",two passes,373.690,471117048
+2,"stage: and the header, 256 places, each once",one pass,188.374,438476000
+2,"the same 1024, the size of the plan too large",lenient: as it was,513.479,612945800
+2,"stage: the value, 256 places, each once",two passes,171.774,280652712
+2,"stage: the spelling, 1024 places, each once",one pass,468.627,705475344
+2,"stage: the spelling, 64 places, each 64 times",two passes,135.648,178939000
+2,"stage: the text, 256 places, each once",one pass,200.486,185732976
+2,"stage: the value, 1024 places, each once",two passes,466.538,714036848
+2,"1024 places, each 8 times",lenient: as it was,949.074,1770674608
+2,"stage: the decoder as it was, 256 places, each once",two passes,186.437,388018984
+2,"stage: the spelling, 1024 places, each once",two passes,495.615,714036864
+2,"stage: numbers compared, 1024 places, each once",two passes,551.485,1025374408
+2,"stage: put as numbers, 256 places, each once",two passes,201.673,386071600
+2,"the same 1024, a needless 0 in the first number",lenient: as it was,500.902,612941296
+2,"256 places, each once",strict: as it was,316.585,532603040
+2,"1024 places, and at last a reference to no place",strict: as it was,496.805,1094290840
+2,"stage: the spelling, 256 places, each once",two passes,166.539,280652728
+2,"the same 1024, the size of the plan too small",strict: faster,279.476,376538752
+2,"stage: written again, 64 places, each 64 times",one pass,105.381,244073448
+2,"the same 1024, the size of the plan too small",lenient: as it was,284.437,376538904
+2,"stage: numbers compared, 64 places, each 64 times",one pass,137.879,225936096
+2,"the same 1024, the last end left out",lenient: faster,534.785,612824648
+2,"stage: and the header, 1024 places, each once",two passes,523.083,1108834040
+2,"the same 1024, a version of 2,000 digits",lenient: faster,562.089,964422120
+2,"stage: read as numbers, 256 places, each once",one pass,130.562,201199552
+2,"the same 1024, a needless 0 in the first number",strict: faster,387.428,612940392
+2,"the same 1024, a needless 0 in the first number",strict: as it was,369.546,612941312
+2,"the same 1024, the last end left out",strict: faster,387.411,612824664
+2,"stage: numbers compared, 1024 places, each once",one pass,561.019,1025374408
+2,"256 places, each once",lenient: faster,291.495,508003368
+2,"stage: the faster decoder, 1024 places, each once",two passes,689.618,979062456
+2,"stage: the text, 256 places, each once",two passes,163.223,196954304
+2,"the same 1024, the size of the plan too small",strict: as it was,319.710,376538920
+2,"stage: the faster decoder, 256 places, each once",two passes,185.873,363950912
+2,"1024 places, each once",strict: as it was,946.816,1482172016
+2,"stage: the text, 64 places, each 64 times",one pass,93.107,132619536
+2,"1024 places, each 8 times",lenient: faster,920.943,1690669856
+2,"16 places, each once",lenient: as it was,92.897,237899328
+2,"stage: compared, 256 places, each once",two passes,207.941,410754472
+2,"1 places, each once",lenient: faster,79.031,212082632
+2,"stage: written again, 256 places, each once",two passes,226.926,426399416
+2,"256 places, each once",strict: faster,294.400,508534560
+2,"stage: numbers compared, 64 places, each 64 times",two passes,104.923,225936096
+2,"stage: compared, 64 places, each 64 times",two passes,145.470,242074568
+2,"the same 1024, a version of 2,000 digits",strict: faster,715.476,964422152
+2,"0 places, each once",lenient: faster,79.951,210662896
+2,"stage: and the header, 1024 places, each once",one pass,512.218,1100272520
+2,start and stop,-,3.705,72832
+2,"1024 places, each 8 times",strict: faster,943.075,1693246808
+2,"stage: numbers compared, 256 places, each once",two passes,183.227,378458112
+2,"0 places, each once",lenient: as it was,105.623,217234896
+2,"stage: the decoder as it was, 64 places, each 64 times",one pass,121.290,229623960
+2,"1 places, each once",strict: faster,81.820,212082800
+2,"stage: the decoder as it was, 64 places, each 64 times",two passes,105.927,230987800
+2,"1024 places, each once",lenient: faster,940.644,1402980248
+2,"64 places, each 64 times",strict: faster,175.985,365617792
+2,"stage: written again, 64 places, each 64 times",two passes,150.851,249549816
+2,"stage: compared, 64 places, each 64 times",one pass,113.766,242074568
+2,"the same 1024, the last end left out",strict: as it was,378.901,612824832
+2,"stage: the decoder as it was, 1024 places, each once",one pass,496.817,1047115360
+2,"256 places, each once",lenient: as it was,295.914,532071848
+2,"stage: written again, 1024 places, each once",one pass,637.342,1142381936
+2,"stage: written again, 1024 places, each once",two passes,920.385,1178175504
+2,"the same 1024, a needless 0 in the last number",lenient: as it was,475.143,1038553104
+2,"stage: the faster decoder, 64 places, each 64 times",two passes,132.215,218827664
+2,"the same 1024, a needless 0 in the last number",lenient: faster,384.943,612940376
+2,"16 places, each once",strict: faster,88.090,230255312
+2,"1 places, each once",lenient: as it was,84.999,218722840
+3,"1024 places, and at last a reference to no place",lenient: faster,492.595,1015803520
+3,"stage: the spelling, 256 places, each once",one pass,267.339,277952488
+3,"stage: compared, 256 places, each once",one pass,208.045,410754472
+3,"256 places, each once",strict: faster,279.895,508534560
+3,"the same 1024, the size of the plan too large",strict: as it was,361.089,612945816
+3,"stage: and the header, 64 places, each 64 times",one pass,109.544,282781120
+3,"stage: put as numbers, 256 places, each once",one pass,195.617,383078432
+3,"the same 1024, a version of 2,000 digits",strict: faster,478.909,964422152
+3,"stage: numbers compared, 256 places, each once",two passes,197.097,378458112
+3,"stage: and the header, 256 places, each once",two passes,186.414,441176144
+3,"1 places, each once",strict: faster,81.134,212082800
+3,"stage: the spelling, 64 places, each 64 times",two passes,87.355,178939000
+3,"0 places, each once",lenient: as it was,78.849,217234896
+3,"stage: read as numbers, 64 places, each 64 times",one pass,74.585,140248256
+3,"stage: the spelling, 64 places, each 64 times",one pass,82.855,177575160
+3,"the same 1024, a needless 0 in the first number",lenient: as it was,363.101,612941296
+3,"stage: compared, 256 places, each once",two passes,203.938,410754472
+3,"1024 places, and at last a reference to no place",lenient: as it was,480.498,1092418984
+3,"64 places, each 64 times",strict: faster,165.715,365617792
+3,"stage: compared, 1024 places, each once",one pass,634.102,1128258896
+3,"stage: written again, 64 places, each 64 times",two passes,162.260,249549816
+3,"stage: numbers compared, 64 places, each 64 times",two passes,94.454,225936096
+3,"stage: the value, 64 places, each 64 times",two passes,91.166,178938984
+3,"stage: the text, 64 places, each 64 times",two passes,70.931,138095808
+3,"the same 1024, the size of the plan too small",lenient: faster,283.162,376538736
+3,"stage: the faster decoder, 256 places, each once",one pass,169.200,361250768
+3,"1024 places, each once",strict: as it was,897.990,1482172016
+3,"stage: the value, 64 places, each 64 times",one pass,83.212,177575144
+3,"stage: numbers compared, 1024 places, each once",one pass,545.033,1025374408
+3,"stage: put as numbers, 1024 places, each once",two passes,587.500,1048955640
+3,"stage: the value, 256 places, each once",two passes,148.195,280652712
+3,"the same 1024, the size of the plan too small",lenient: as it was,276.127,376538904
+3,"stage: the decoder as it was, 1024 places, each once",two passes,487.035,1055676880
+3,"stage: compared, 64 places, each 64 times",two passes,111.513,242074568
+3,"stage: read as numbers, 1024 places, each once",one pass,350.110,461593320
+3,"stage: the decoder as it was, 64 places, each 64 times",two passes,138.701,230987800
+3,"1024 places, each once",strict: faster,887.803,1405557184
+3,"stage: the faster decoder, 64 places, each 64 times",one pass,87.521,217463824
+3,"1 places, each once",lenient: as it was,78.790,218722840
+3,"the same 1024, a needless 0 in the last number",lenient: faster,454.575,612940376
+3,"0 places, each once",strict: as it was,113.797,217234944
+3,"the same 1024, a needless 0 in the first number",lenient: faster,374.057,612940376
+3,"stage: the faster decoder, 1024 places, each once",one pass,464.606,970500936
+3,"stage: the spelling, 256 places, each once",two passes,156.958,280652728
+3,"stage: and the header, 1024 places, each once",one pass,509.872,1100272520
+3,"the same 1024, another version",lenient: faster,471.924,961938496
+3,"stage: numbers compared, 1024 places, each once",two passes,586.939,1025374408
+3,"stage: and the header, 256 places, each once",one pass,273.824,438476000
+3,"the same 1024, another version",strict: faster,546.553,961938528
+3,"1024 places, each once",lenient: as it was,924.390,1479595080
+3,"the same 1024, the size of the plan too large",lenient: faster,374.935,612944976
+3,"16 places, each once",strict: faster,91.357,230255312
+3,"0 places, each once",strict: faster,78.240,210662944
+3,"stage: the decoder as it was, 64 places, each 64 times",one pass,105.958,229623960
+3,"stage: read as numbers, 256 places, each once",one pass,131.801,201199552
+3,"1024 places, each 8 times",strict: as it was,953.571,1773251560
+3,"stage: written again, 64 places, each 64 times",one pass,113.671,244073448
+3,"the same 1024, another version",strict: as it was,472.148,1038553360
+3,"stage: the value, 1024 places, each once",one pass,451.058,705475328
+3,"the same 1024, another version",lenient: as it was,489.111,1038553328
+3,"stage: read as numbers, 256 places, each once",two passes,126.827,204192720
+3,"stage: the faster decoder, 256 places, each once",two passes,169.221,363950912
+3,"the same 1024, the last end left out",strict: faster,367.552,612824664
+3,"the same 1024, the size of the plan too small",strict: faster,343.494,376538752
+3,"the same 1024, a needless 0 in the last number",lenient: as it was,464.099,1038553104
+3,"256 places, each once",lenient: faster,286.874,508003368
+3,"the same 1024, a version of 2,000 digits",lenient: as it was,476.183,1045678904
+3,"64 places, each 64 times",lenient: as it was,137.994,377675808
+3,"the same 1024, the last end left out",strict: as it was,375.853,612824832
+3,"stage: the decoder as it was, 1024 places, each once",one pass,513.092,1047115360
+3,"stage: the spelling, 1024 places, each once",two passes,467.744,714036864
+3,"stage: numbers compared, 256 places, each once",one pass,184.511,378458112
+3,"stage: written again, 256 places, each once",two passes,213.740,426399416
+3,"the same 1024, the last end left out",lenient: faster,373.425,612824648
+3,"stage: and the header, 1024 places, each once",two passes,521.674,1108834040
+3,"16 places, each once",lenient: faster,87.759,230236592
+3,"stage: the decoder as it was, 256 places, each once",two passes,174.321,388018984
+3,"stage: written again, 1024 places, each once",two passes,690.826,1178175504
+3,"stage: compared, 1024 places, each once",two passes,639.228,1128258896
+3,"the same 1024, a needless 0 in the first number",strict: faster,359.824,612940392
+3,"stage: put as numbers, 64 places, each 64 times",two passes,102.219,229728144
+3,"1 places, each once",lenient: faster,83.157,212082632
+3,"the same 1024, the last end left out",lenient: as it was,356.804,612824816
+3,"256 places, each once",lenient: as it was,377.535,532071848
+3,"the same 1024, a needless 0 in the last number",strict: faster,529.331,612940392
+3,"stage: the text, 1024 places, each once",one pass,387.284,412304352
+3,"stage: the text, 64 places, each 64 times",one pass,70.315,132619536
+3,"1024 places, each once",lenient: faster,897.411,1402980248
+3,"1 places, each once",strict: as it was,82.573,218723008
+3,"stage: put as numbers, 64 places, each 64 times",one pass,99.579,228229888
+3,"stage: the faster decoder, 64 places, each 64 times",two passes,94.893,218827664
+3,"stage: and the header, 64 places, each 64 times",two passes,124.441,284144960
+3,"stage: the value, 1024 places, each once",two passes,458.017,714036848
+3,"64 places, each 64 times",lenient: faster,212.199,365515264
+3,"stage: the text, 256 places, each once",two passes,123.309,196954304
+3,"1024 places, each 8 times",lenient: faster,926.480,1690669856
+3,"1024 places, each 8 times",strict: faster,990.115,1693246808
+3,"1024 places, and at last a reference to no place",strict: faster,469.187,1017675376
+3,start and stop,-,5.330,72832
+3,"16 places, each once",lenient: as it was,89.003,237899328
+3,"the same 1024, a version of 2,000 digits",lenient: faster,484.833,964422120
+3,"stage: read as numbers, 64 places, each 64 times",two passes,85.119,141746416
+3,"1024 places, and at last a reference to no place",strict: as it was,484.696,1094290840
+3,"stage: read as numbers, 1024 places, each once",two passes,356.723,471117048
+3,"stage: the text, 1024 places, each once",two passes,344.634,448097920
+3,"stage: the spelling, 1024 places, each once",one pass,486.045,705475344
+3,"the same 1024, a version of 2,000 digits",strict: as it was,516.634,1045678936
+3,"stage: the faster decoder, 1024 places, each once",two passes,495.929,979062456
+3,"stage: written again, 1024 places, each once",one pass,626.229,1142381936
+3,"the same 1024, the size of the plan too small",strict: as it was,373.810,376538920
+3,"stage: compared, 64 places, each 64 times",one pass,118.657,242074568
+3,"stage: put as numbers, 256 places, each once",two passes,190.949,386071600
+3,"the same 1024, a needless 0 in the first number",strict: as it was,467.561,612941312
+3,"stage: put as numbers, 1024 places, each once",one pass,637.766,1039431912
+3,"stage: the text, 256 places, each once",one pass,121.627,185732976
+3,"stage: the value, 256 places, each once",one pass,145.946,277952472
+3,"16 places, each once",strict: as it was,90.522,237918048
+3,"stage: the decoder as it was, 256 places, each once",one pass,178.721,385318840
+3,"stage: numbers compared, 64 places, each 64 times",one pass,100.893,225936096
+3,"the same 1024, a needless 0 in the last number",strict: as it was,480.615,1038553120
+3,"stage: written again, 256 places, each once",one pass,292.551,415178184
+3,"64 places, each 64 times",strict: as it was,167.837,377778336
+3,"0 places, each once",lenient: faster,111.490,210662896
+3,"1024 places, each 8 times",lenient: as it was,941.502,1770674608
+3,"256 places, each once",strict: as it was,280.618,532603040
+3,"the same 1024, the size of the plan too large",strict: faster,387.037,612944992
+3,"the same 1024, the size of the plan too large",lenient: as it was,355.125,612945800
+4,"1024 places, and at last a reference to no place",lenient: faster,517.601,1015803520
+4,"the same 1024, a needless 0 in the last number",lenient: faster,376.507,612940376
+4,"256 places, each once",lenient: as it was,276.242,532071848
+4,"stage: compared, 1024 places, each once",two passes,636.682,1128258896
+4,"the same 1024, the size of the plan too small",lenient: faster,278.199,376538736
+4,"stage: the text, 256 places, each once",one pass,114.763,185732976
+4,"1024 places, each once",strict: as it was,893.822,1482172016
+4,"16 places, each once",strict: as it was,89.462,237918048
+4,"1 places, each once",strict: faster,78.521,212082800
+4,"0 places, each once",lenient: faster,97.140,210662896
+4,"the same 1024, the size of the plan too small",strict: as it was,293.513,376538920
+4,"stage: compared, 256 places, each once",two passes,233.381,410754472
+4,"the same 1024, a needless 0 in the last number",lenient: as it was,605.153,1038553104
+4,"stage: numbers compared, 1024 places, each once",two passes,559.808,1025374408
+4,"stage: the spelling, 1024 places, each once",one pass,451.914,705475344
+4,"1 places, each once",strict: as it was,78.755,218723008
+4,"1024 places, each 8 times",strict: faster,966.332,1693246808
+4,"stage: the value, 256 places, each once",two passes,154.674,280652712
+4,"stage: written again, 256 places, each once",two passes,214.544,426399416
+4,"the same 1024, the size of the plan too large",lenient: faster,372.561,612944976
+4,"the same 1024, a needless 0 in the first number",strict: as it was,365.218,612941312
+4,"stage: put as numbers, 1024 places, each once",one pass,565.229,1039431912
+4,"64 places, each 64 times",lenient: faster,147.832,365515264
+4,"stage: numbers compared, 64 places, each 64 times",two passes,113.206,225936096
+4,"the same 1024, a needless 0 in the first number",lenient: as it was,396.992,612941296
+4,"1024 places, each 8 times",strict: as it was,947.416,1773251560
+4,"0 places, each once",strict: as it was,76.004,217234944
+4,"stage: the faster decoder, 256 places, each once",two passes,172.263,363950912
+4,"stage: compared, 64 places, each 64 times",one pass,107.686,242074568
+4,"the same 1024, a needless 0 in the first number",lenient: faster,367.415,612940376
+4,"64 places, each 64 times",strict: faster,139.888,365617792
+4,"64 places, each 64 times",lenient: as it was,144.877,377675808
+4,"the same 1024, a needless 0 in the last number",strict: as it was,519.857,1038553120
+4,"stage: compared, 64 places, each 64 times",two passes,158.057,242074568
+4,"stage: numbers compared, 256 places, each once",two passes,193.420,378458112
+4,"the same 1024, the size of the plan too large",strict: as it was,409.235,612945816
+4,"stage: the spelling, 64 places, each 64 times",one pass,118.213,177575160
+4,"stage: put as numbers, 256 places, each once",one pass,190.485,383078432
+4,"the same 1024, the last end left out",strict: as it was,358.411,612824832
+4,"stage: read as numbers, 1024 places, each once",one pass,355.662,461593320
+4,"the same 1024, the size of the plan too small",lenient: as it was,381.207,376538904
+4,"stage: read as numbers, 256 places, each once",two passes,129.274,204192720
+4,"1024 places, and at last a reference to no place",strict: as it was,492.364,1094290840
+4,"stage: the faster decoder, 1024 places, each once",two passes,484.743,979062456
+4,"stage: the text, 1024 places, each once",two passes,358.821,448097920
+4,"the same 1024, a version of 2,000 digits",strict: faster,474.032,964422152
+4,"stage: the text, 64 places, each 64 times",two passes,95.613,138095808
+4,"stage: written again, 1024 places, each once",two passes,643.222,1178175504
+4,"stage: the decoder as it was, 64 places, each 64 times",one pass,92.203,229623960
+4,"stage: the faster decoder, 64 places, each 64 times",one pass,103.190,217463824
+4,start and stop,-,3.819,72832
+4,"stage: the decoder as it was, 1024 places, each once",one pass,494.268,1047115360
+4,"stage: and the header, 256 places, each once",one pass,184.722,438476000
+4,"stage: the decoder as it was, 1024 places, each once",two passes,504.998,1055676880
+4,"stage: the value, 256 places, each once",one pass,152.780,277952472
+4,"stage: and the header, 1024 places, each once",two passes,511.326,1108834040
+4,"the same 1024, the size of the plan too small",strict: faster,277.577,376538752
+4,"the same 1024, another version",lenient: faster,480.126,961938496
+4,"the same 1024, a needless 0 in the first number",strict: faster,369.992,612940392
+4,"the same 1024, another version",strict: as it was,479.117,1038553360
+4,"the same 1024, a version of 2,000 digits",lenient: as it was,500.390,1045678904
+4,"1024 places, each once",strict: faster,907.021,1405557184
+4,"1024 places, and at last a reference to no place",lenient: as it was,484.409,1092418984
+4,"stage: and the header, 256 places, each once",two passes,215.327,441176144
+4,"256 places, each once",strict: faster,352.722,508534560
+4,"stage: put as numbers, 256 places, each once",two passes,197.046,386071600
+4,"stage: the decoder as it was, 64 places, each 64 times",two passes,101.319,230987800
+4,"stage: and the header, 64 places, each 64 times",one pass,118.469,282781120
+4,"1 places, each once",lenient: as it was,78.519,218722840
+4,"the same 1024, a version of 2,000 digits",strict: as it was,497.623,1045678936
+4,"stage: the value, 1024 places, each once",one pass,443.094,705475328
+4,"the same 1024, a needless 0 in the last number",strict: faster,372.721,612940392
+4,"1024 places, each once",lenient: as it was,896.280,1479595080
+4,"stage: the spelling, 1024 places, each once",two passes,461.052,714036864
+4,"stage: written again, 64 places, each 64 times",two passes,120.405,249549816
+4,"the same 1024, the last end left out",lenient: as it was,381.359,612824816
+4,"stage: the faster decoder, 64 places, each 64 times",two passes,123.523,218827664
+4,"the same 1024, the last end left out",strict: faster,381.545,612824664
+4,"stage: and the header, 1024 places, each once",one pass,531.060,1100272520
+4,"16 places, each once",lenient: as it was,92.221,237899328
+4,"stage: the value, 1024 places, each once",two passes,466.454,714036848
+4,"16 places, each once",strict: faster,92.431,230255312
+4,"0 places, each once",strict: faster,111.265,210662944
+4,"1024 places, each 8 times",lenient: faster,934.354,1690669856
+4,"the same 1024, the size of the plan too large",lenient: as it was,383.148,612945800
+4,"stage: written again, 256 places, each once",one pass,206.713,415178184
+4,"stage: the faster decoder, 256 places, each once",one pass,166.807,361250768
+4,"stage: the value, 64 places, each 64 times",two passes,83.703,178938984
+4,"stage: compared, 256 places, each once",one pass,202.988,410754472
+4,"stage: numbers compared, 256 places, each once",one pass,179.524,378458112
+4,"stage: the text, 1024 places, each once",one pass,303.636,412304352
+4,"stage: numbers compared, 1024 places, each once",one pass,539.991,1025374408
+4,"stage: the decoder as it was, 256 places, each once",two passes,178.325,388018984
+4,"the same 1024, the last end left out",lenient: faster,391.089,612824648
+4,"stage: put as numbers, 64 places, each 64 times",one pass,98.973,228229888
+4,"1 places, each once",lenient: faster,104.153,212082632
+4,"stage: read as numbers, 64 places, each 64 times",one pass,83.968,140248256
+4,"0 places, each once",lenient: as it was,82.279,217234896
+4,"stage: read as numbers, 64 places, each 64 times",two passes,75.366,141746416
+4,"stage: written again, 64 places, each 64 times",one pass,109.666,244073448
+4,"stage: and the header, 64 places, each 64 times",two passes,106.924,284144960
+4,"stage: the decoder as it was, 256 places, each once",one pass,169.999,385318840
+4,"1024 places, each once",lenient: faster,909.030,1402980248
+4,"stage: the spelling, 64 places, each 64 times",two passes,94.283,178939000
+4,"stage: numbers compared, 64 places, each 64 times",one pass,101.419,225936096
+4,"stage: put as numbers, 1024 places, each once",two passes,584.755,1048955640
+4,"16 places, each once",lenient: faster,84.234,230236592
+4,"the same 1024, a version of 2,000 digits",lenient: faster,478.082,964422120
+4,"stage: compared, 1024 places, each once",one pass,625.637,1128258896
+4,"256 places, each once",lenient: faster,279.873,508003368
+4,"stage: the spelling, 256 places, each once",two passes,159.153,280652728
+4,"the same 1024, another version",strict: faster,457.142,961938528
+4,"64 places, each 64 times",strict: as it was,132.862,377778336
+4,"stage: the spelling, 256 places, each once",one pass,153.885,277952488
+4,"256 places, each once",strict: as it was,299.782,532603040
+4,"stage: read as numbers, 1024 places, each once",two passes,370.000,471117048
+4,"1024 places, and at last a reference to no place",strict: faster,471.479,1017675376
+4,"stage: written again, 1024 places, each once",one pass,732.591,1142382200
+4,"stage: the text, 256 places, each once",two passes,123.215,196954304
+4,"1024 places, each 8 times",lenient: as it was,937.859,1770674608
+4,"stage: the value, 64 places, each 64 times",one pass,83.613,177575144
+4,"stage: the text, 64 places, each 64 times",one pass,69.347,132619536
+4,"the same 1024, another version",lenient: as it was,480.465,1038553328
+4,"the same 1024, the size of the plan too large",strict: faster,374.973,612944992
+4,"stage: read as numbers, 256 places, each once",one pass,121.782,201199552
+4,"stage: put as numbers, 64 places, each 64 times",two passes,97.992,229728144
+4,"stage: the faster decoder, 1024 places, each once",one pass,480.902,970500936
+5,"stage: numbers compared, 256 places, each once",one pass,186.175,378458112
+5,"1024 places, and at last a reference to no place",strict: faster,478.001,1017675376
+5,"stage: the decoder as it was, 1024 places, each once",two passes,483.390,1055676880
+5,"the same 1024, the size of the plan too large",lenient: as it was,357.325,612945800
+5,"stage: numbers compared, 1024 places, each once",one pass,570.445,1025374408
+5,"stage: the value, 1024 places, each once",two passes,454.388,714036848
+5,"stage: the spelling, 64 places, each 64 times",two passes,85.866,178939000
+5,"stage: read as numbers, 64 places, each 64 times",one pass,73.962,140248256
+5,"stage: numbers compared, 64 places, each 64 times",two passes,136.415,225936096
+5,"stage: the text, 1024 places, each once",one pass,312.820,412304352
+5,"stage: written again, 256 places, each once",one pass,203.107,415178184
+5,"0 places, each once",strict: as it was,84.223,217234944
+5,"stage: the spelling, 64 places, each 64 times",one pass,86.564,177575160
+5,"the same 1024, a version of 2,000 digits",strict: as it was,488.036,1045678936
+5,"stage: put as numbers, 1024 places, each once",one pass,534.651,1039431912
+5,"1024 places, and at last a reference to no place",strict: as it was,491.268,1094290840
+5,"stage: and the header, 64 places, each 64 times",one pass,107.348,282781120
+5,"1 places, each once",lenient: faster,84.982,212082632
+5,"1024 places, each once",strict: faster,894.210,1405557184
+5,"256 places, each once",lenient: faster,280.014,508003368
+5,"the same 1024, the size of the plan too large",strict: as it was,363.555,612945816
+5,"the same 1024, a version of 2,000 digits",strict: faster,495.081,964422152
+5,"stage: written again, 64 places, each 64 times",one pass,109.056,244073448
+5,"the same 1024, the size of the plan too large",strict: faster,367.228,612944992
+5,"stage: compared, 256 places, each once",one pass,203.401,410754472
+5,"256 places, each once",lenient: as it was,281.978,532071848
+5,"stage: and the header, 256 places, each once",one pass,179.198,438476000
+5,"stage: the faster decoder, 1024 places, each once",two passes,565.848,979062456
+5,"0 places, each once",lenient: as it was,84.452,217234896
+5,"stage: the decoder as it was, 1024 places, each once",one pass,492.513,1047115360
+5,"1024 places, each 8 times",strict: as it was,1343.357,1773251560
+5,"the same 1024, the size of the plan too small",strict: faster,289.486,376538752
+5,"the same 1024, a needless 0 in the first number",strict: as it was,359.002,612941312
+5,"64 places, each 64 times",strict: as it was,143.694,377778336
+5,"the same 1024, the size of the plan too small",lenient: as it was,277.799,376538904
+5,"stage: read as numbers, 64 places, each 64 times",two passes,73.001,141746416
+5,"16 places, each once",lenient: as it was,105.282,237899328
+5,"1024 places, each once",lenient: as it was,901.115,1479595080
+5,"stage: the faster decoder, 64 places, each 64 times",two passes,98.396,218827664
+5,"stage: put as numbers, 64 places, each 64 times",one pass,100.361,228229888
+5,"the same 1024, another version",strict: faster,477.316,961938528
+5,"256 places, each once",strict: faster,273.275,508534560
+5,"stage: read as numbers, 1024 places, each once",one pass,352.867,461593320
+5,start and stop,-,5.329,72832
+5,"stage: the value, 64 places, each 64 times",two passes,81.944,178938984
+5,"1024 places, each 8 times",lenient: faster,920.974,1690669856
+5,"stage: and the header, 1024 places, each once",two passes,532.607,1108834040
+5,"64 places, each 64 times",lenient: as it was,167.093,377675808
+5,"stage: the value, 1024 places, each once",one pass,446.688,705475328
+5,"the same 1024, a needless 0 in the last number",lenient: as it was,494.130,1038553104
+5,"the same 1024, a needless 0 in the last number",strict: faster,420.578,612940392
+5,"1024 places, each 8 times",lenient: as it was,1035.994,1770674608
+5,"stage: numbers compared, 1024 places, each once",two passes,596.091,1025374408
+5,"stage: the faster decoder, 256 places, each once",one pass,171.241,361250768
+5,"stage: the spelling, 1024 places, each once",one pass,479.394,705475344
+5,"stage: the spelling, 256 places, each once",one pass,154.078,277952752
+5,"stage: compared, 1024 places, each once",two passes,652.052,1128258896
+5,"the same 1024, a needless 0 in the last number",lenient: faster,562.277,612940376
+5,"0 places, each once",lenient: faster,93.919,210662896
+5,"the same 1024, the size of the plan too large",lenient: faster,379.221,612944976
+5,"the same 1024, another version",lenient: as it was,516.528,1038553328
+5,"stage: put as numbers, 256 places, each once",two passes,271.884,386071600
+5,"1024 places, each once",lenient: faster,914.189,1402980248
+5,"the same 1024, a needless 0 in the first number",lenient: as it was,503.533,612941296
+5,"0 places, each once",strict: faster,109.780,210662944
+5,"stage: the value, 256 places, each once",one pass,153.490,277952472
+5,"1024 places, each once",strict: as it was,933.855,1482172016
+5,"stage: and the header, 1024 places, each once",one pass,651.627,1100272520
+5,"stage: and the header, 256 places, each once",two passes,214.288,441176144
+5,"stage: put as numbers, 256 places, each once",one pass,208.278,383078432
+5,"stage: the faster decoder, 256 places, each once",two passes,181.094,363950912
+5,"the same 1024, a version of 2,000 digits",lenient: faster,666.466,964422120
+5,"the same 1024, the last end left out",strict: as it was,383.270,612824832
+5,"stage: numbers compared, 64 places, each 64 times",one pass,101.607,225936096
+5,"stage: the text, 256 places, each once",one pass,182.464,185732976
+5,"stage: the text, 256 places, each once",two passes,143.510,196954304
+5,"stage: the text, 64 places, each 64 times",one pass,74.610,132619536
+5,"64 places, each 64 times",lenient: faster,141.191,365515264
+5,"the same 1024, the size of the plan too small",lenient: faster,284.317,376538736
+5,"1024 places, and at last a reference to no place",lenient: faster,515.605,1015803520
+5,"the same 1024, the last end left out",strict: faster,382.811,612824664
+5,"stage: compared, 1024 places, each once",one pass,671.782,1128258896
+5,"16 places, each once",strict: as it was,134.528,237918048
+5,"stage: the text, 64 places, each 64 times",two passes,86.299,138095808
+5,"the same 1024, another version",lenient: faster,484.155,961938496
+5,"stage: the decoder as it was, 64 places, each 64 times",two passes,97.569,230987800
+5,"stage: the decoder as it was, 64 places, each 64 times",one pass,107.272,229623960
+5,"stage: the text, 1024 places, each once",two passes,457.542,448097920
+5,"stage: the spelling, 1024 places, each once",two passes,492.798,714036864
+5,"stage: compared, 256 places, each once",two passes,287.033,410754472
+5,"stage: the decoder as it was, 256 places, each once",one pass,248.746,385318840
+5,"the same 1024, another version",strict: as it was,480.652,1038553360
+5,"stage: put as numbers, 1024 places, each once",two passes,594.402,1048955640
+5,"stage: the decoder as it was, 256 places, each once",two passes,188.401,388018984
+5,"64 places, each 64 times",strict: faster,149.798,365617792
+5,"stage: read as numbers, 1024 places, each once",two passes,509.337,471117048
+5,"stage: compared, 64 places, each 64 times",two passes,110.893,242074568
+5,"stage: and the header, 64 places, each 64 times",two passes,161.569,284144960
+5,"the same 1024, a version of 2,000 digits",lenient: as it was,492.182,1045678904
+5,"1 places, each once",lenient: as it was,81.877,218722840
+5,"stage: the faster decoder, 1024 places, each once",one pass,489.972,970500936
+5,"stage: the value, 64 places, each 64 times",one pass,84.901,177575144
+5,"stage: the spelling, 256 places, each once",two passes,195.393,280652728
+5,"1 places, each once",strict: as it was,79.201,218723008
+5,"the same 1024, the last end left out",lenient: faster,368.204,612824648
+5,"the same 1024, the last end left out",lenient: as it was,350.638,612824816
+5,"the same 1024, a needless 0 in the last number",strict: as it was,539.523,1038553120
+5,"stage: compared, 64 places, each 64 times",one pass,115.491,242074568
+5,"stage: the value, 256 places, each once",two passes,151.524,280652712
+5,"1 places, each once",strict: faster,100.683,212082800
+5,"1024 places, each 8 times",strict: faster,919.996,1693246808
+5,"stage: the faster decoder, 64 places, each 64 times",one pass,96.524,217463824
+5,"stage: written again, 1024 places, each once",two passes,650.329,1178175504
+5,"the same 1024, a needless 0 in the first number",lenient: faster,359.833,612940376
+5,"16 places, each once",strict: faster,102.381,230255312
+5,"stage: numbers compared, 256 places, each once",two passes,182.669,378458112
+5,"the same 1024, the size of the plan too small",strict: as it was,272.413,376538920
+5,"stage: written again, 64 places, each 64 times",two passes,113.458,249549816
+5,"the same 1024, a needless 0 in the first number",strict: faster,366.739,612940392
+5,"1024 places, and at last a reference to no place",lenient: as it was,478.799,1092418984
+5,"stage: read as numbers, 256 places, each once",one pass,122.365,201199552
+5,"stage: written again, 256 places, each once",two passes,210.802,426399416
+5,"16 places, each once",lenient: faster,83.166,230236592
+5,"stage: put as numbers, 64 places, each 64 times",two passes,149.737,229728144
+5,"stage: read as numbers, 256 places, each once",two passes,146.204,204192720
+5,"stage: written again, 1024 places, each once",one pass,629.568,1142381936
+5,"256 places, each once",strict: as it was,280.255,532603040
+6,"stage: numbers compared, 1024 places, each once",one pass,546.934,1025374408
+6,"stage: and the header, 256 places, each once",one pass,185.996,438476000
+6,"stage: the text, 64 places, each 64 times",one pass,67.995,132619536
+6,"16 places, each once",lenient: faster,89.048,230236592
+6,"stage: the text, 256 places, each once",two passes,117.414,196954304
+6,"stage: the spelling, 1024 places, each once",one pass,456.110,705475344
+6,"the same 1024, a needless 0 in the first number",lenient: as it was,365.396,612941296
+6,"0 places, each once",strict: faster,75.965,210662944
+6,start and stop,-,5.307,72832
+6,"1024 places, each once",lenient: faster,872.935,1402980248
+6,"stage: the text, 1024 places, each once",two passes,349.371,448097920
+6,"stage: the spelling, 256 places, each once",one pass,163.464,277952488
+6,"the same 1024, a version of 2,000 digits",strict: faster,466.500,964422152
+6,"stage: put as numbers, 64 places, each 64 times",one pass,97.615,228229888
+6,"stage: the decoder as it was, 1024 places, each once",two passes,505.640,1055676880
+6,"the same 1024, the size of the plan too large",strict: as it was,352.288,612945816
+6,"the same 1024, a needless 0 in the last number",strict: faster,364.773,612940392
+6,"stage: the spelling, 1024 places, each once",two passes,567.921,714036864
+6,"0 places, each once",lenient: faster,78.145,210662896
+6,"the same 1024, a needless 0 in the first number",lenient: faster,370.464,612940376
+6,"stage: put as numbers, 64 places, each 64 times",two passes,101.465,229728144
+6,"stage: numbers compared, 1024 places, each once",two passes,548.669,1025374408
+6,"1024 places, each 8 times",lenient: as it was,940.207,1770674608
+6,"stage: the decoder as it was, 1024 places, each once",one pass,488.469,1047115360
+6,"the same 1024, the size of the plan too small",strict: faster,278.862,376538752
+6,"stage: written again, 256 places, each once",two passes,208.652,426399416
+6,"stage: compared, 256 places, each once",one pass,204.923,410754472
+6,"stage: the value, 1024 places, each once",one pass,444.257,705475328
+6,"16 places, each once",strict: faster,88.998,230255312
+6,"64 places, each 64 times",strict: faster,137.592,365617792
+6,"stage: the decoder as it was, 256 places, each once",two passes,179.981,388018984
+6,"stage: compared, 256 places, each once",two passes,205.082,410754472
+6,"stage: written again, 1024 places, each once",one pass,615.764,1142381936
+6,"stage: the faster decoder, 1024 places, each once",one pass,474.873,970500936
+6,"stage: the spelling, 64 places, each 64 times",two passes,97.993,178939000
+6,"stage: the decoder as it was, 64 places, each 64 times",two passes,95.404,230987800
+6,"stage: put as numbers, 256 places, each once",two passes,190.700,386071600
+6,"stage: put as numbers, 1024 places, each once",one pass,534.311,1039431912
+6,"16 places, each once",strict: as it was,108.026,237918048
+6,"the same 1024, another version",lenient: faster,459.780,961938496
+6,"the same 1024, the last end left out",lenient: faster,521.372,612824648
+6,"stage: the value, 1024 places, each once",two passes,508.382,714036848
+6,"the same 1024, the size of the plan too large",lenient: faster,444.043,612944976
+6,"stage: numbers compared, 64 places, each 64 times",two passes,123.112,225936360
+6,"1024 places, and at last a reference to no place",strict: faster,545.397,1017675376
+6,"the same 1024, another version",strict: faster,503.699,961938528
+6,"stage: the value, 64 places, each 64 times",one pass,93.334,177575144
+6,"stage: the faster decoder, 1024 places, each once",two passes,572.649,979062456
+6,"the same 1024, a needless 0 in the last number",lenient: as it was,489.767,1038553104
+6,"stage: numbers compared, 256 places, each once",two passes,183.146,378458112
+6,"1 places, each once",lenient: as it was,82.359,218722840
+6,"stage: the decoder as it was, 64 places, each 64 times",one pass,94.299,229623960
+6,"stage: numbers compared, 256 places, each once",one pass,181.191,378458112
+6,"stage: compared, 1024 places, each once",one pass,613.186,1128258896
+6,"stage: the text, 64 places, each 64 times",two passes,65.703,138095808
+6,"stage: compared, 64 places, each 64 times",one pass,98.996,242074568
+6,"stage: the value, 256 places, each once",one pass,139.981,277952472
+6,"stage: read as numbers, 256 places, each once",two passes,153.686,204192720
+6,"0 places, each once",strict: as it was,76.126,217234944
+6,"stage: the faster decoder, 64 places, each 64 times",one pass,89.399,217463824
+6,"1024 places, and at last a reference to no place",strict: as it was,483.927,1094290840
+6,"the same 1024, another version",strict: as it was,461.802,1038553360
+6,"the same 1024, a needless 0 in the last number",lenient: faster,358.260,612940376
+6,"the same 1024, the size of the plan too large",lenient: as it was,352.791,612945800
+6,"stage: written again, 1024 places, each once",two passes,651.066,1178175504
+6,"1 places, each once",strict: as it was,76.307,218723008
+6,"stage: the spelling, 256 places, each once",two passes,155.980,280652728
+6,"stage: the faster decoder, 256 places, each once",two passes,166.035,363950912
+6,"stage: the faster decoder, 256 places, each once",one pass,168.601,361250768
+6,"the same 1024, the last end left out",strict: as it was,361.064,612824832
+6,"stage: compared, 1024 places, each once",two passes,619.213,1128258896
+6,"stage: put as numbers, 256 places, each once",one pass,222.374,383078432
+6,"stage: the text, 256 places, each once",one pass,169.954,185732976
+6,"stage: put as numbers, 1024 places, each once",two passes,566.372,1048955640
+6,"stage: read as numbers, 1024 places, each once",two passes,357.828,471117048
+6,"1024 places, each once",lenient: as it was,895.944,1479595080
+6,"1024 places, each once",strict: as it was,906.278,1482172016
+6,"stage: written again, 256 places, each once",one pass,201.116,415178184
+6,"stage: and the header, 1024 places, each once",one pass,525.219,1100272520
+6,"stage: the decoder as it was, 256 places, each once",one pass,167.887,385318840
+6,"1024 places, and at last a reference to no place",lenient: faster,481.460,1015803520
+6,"256 places, each once",lenient: faster,264.692,508003368
+6,"1 places, each once",strict: faster,92.081,212082800
+6,"the same 1024, another version",lenient: as it was,516.372,1038553328
+6,"256 places, each once",lenient: as it was,318.595,532071848
+6,"the same 1024, a version of 2,000 digits",lenient: faster,466.052,964422120
+6,"stage: and the header, 64 places, each 64 times",two passes,110.580,284144960
+6,"the same 1024, the size of the plan too large",strict: faster,439.094,612944992
+6,"stage: numbers compared, 64 places, each 64 times",one pass,97.115,225936096
+6,"0 places, each once",lenient: as it was,79.991,217234896
+6,"64 places, each 64 times",lenient: as it was,141.138,377675808
+6,"the same 1024, a needless 0 in the first number",strict: as it was,348.507,612941312
+6,"the same 1024, the size of the plan too small",lenient: faster,279.926,376538736
+6,"64 places, each 64 times",strict: as it was,143.210,377778336
+6,"stage: written again, 64 places, each 64 times",one pass,107.648,244073448
+6,"the same 1024, a version of 2,000 digits",strict: as it was,514.974,1045678936
+6,"16 places, each once",lenient: as it was,89.316,237899328
+6,"stage: the spelling, 64 places, each 64 times",one pass,79.320,177575160
+6,"the same 1024, a needless 0 in the first number",strict: faster,369.744,612940392
+6,"256 places, each once",strict: as it was,280.141,532603040
+6,"stage: and the header, 1024 places, each once",two passes,497.137,1108834040
+6,"stage: compared, 64 places, each 64 times",two passes,112.250,242074568
+6,"stage: the text, 1024 places, each once",one pass,306.250,412304352
+6,"stage: read as numbers, 64 places, each 64 times",one pass,84.796,140248256
+6,"the same 1024, a needless 0 in the last number",strict: as it was,508.642,1038553120
+6,"stage: the faster decoder, 64 places, each 64 times",two passes,92.650,218827664
+6,"stage: read as numbers, 256 places, each once",one pass,130.127,201199552
+6,"stage: written again, 64 places, each 64 times",two passes,111.603,249549816
+6,"stage: read as numbers, 64 places, each 64 times",two passes,71.326,141746416
+6,"1024 places, each once",strict: faster,906.380,1405557184
+6,"the same 1024, the size of the plan too small",strict: as it was,272.445,376538920
+6,"64 places, each 64 times",lenient: faster,136.941,365515264
+6,"1024 places, each 8 times",strict: as it was,960.469,1773251560
+6,"1024 places, each 8 times",lenient: faster,920.781,1690669856
+6,"the same 1024, the last end left out",strict: faster,385.482,612824664
+6,"1 places, each once",lenient: faster,76.412,212082632
+6,"the same 1024, the last end left out",lenient: as it was,385.985,612824816
+6,"1024 places, and at last a reference to no place",lenient: as it was,488.855,1092418984
+6,"stage: read as numbers, 1024 places, each once",one pass,452.315,461593320
+6,"stage: the value, 256 places, each once",two passes,159.290,280652712
+6,"the same 1024, a version of 2,000 digits",lenient: as it was,472.785,1045678904
+6,"stage: and the header, 256 places, each once",two passes,177.316,441176144
+6,"stage: and the header, 64 places, each 64 times",one pass,123.027,282781120
+6,"1024 places, each 8 times",strict: faster,939.261,1693246808
+6,"256 places, each once",strict: faster,279.541,508534560
+6,"stage: the value, 64 places, each 64 times",two passes,82.475,178938984
+6,"the same 1024, the size of the plan too small",lenient: as it was,279.734,376538904
+7,"the same 1024, the last end left out",lenient: as it was,342.291,612824816
+7,"stage: put as numbers, 64 places, each 64 times",one pass,94.595,228229888
+7,"1024 places, each once",strict: as it was,910.117,1482172016
+7,"the same 1024, the size of the plan too small",lenient: faster,269.468,376538736
+7,"stage: the text, 1024 places, each once",one pass,299.257,412304352
+7,"1 places, each once",lenient: faster,78.298,212082632
+7,"16 places, each once",lenient: as it was,85.254,237899328
+7,"stage: the text, 64 places, each 64 times",one pass,72.134,132619536
+7,"stage: written again, 256 places, each once",two passes,209.772,426399416
+7,"16 places, each once",strict: faster,96.304,230255312
+7,"the same 1024, the size of the plan too large",lenient: faster,370.405,612944976
+7,"stage: and the header, 256 places, each once",two passes,189.000,441176144
+7,"1 places, each once",strict: as it was,83.262,218723008
+7,"stage: read as numbers, 256 places, each once",two passes,124.497,204192720
+7,"1024 places, each 8 times",strict: as it was,917.547,1773251560
+7,"0 places, each once",strict: faster,107.500,210662944
+7,"16 places, each once",strict: as it was,93.015,237918048
+7,"the same 1024, another version",strict: as it was,471.219,1038553360
+7,"the same 1024, another version",lenient: as it was,464.737,1038553328
+7,"1 places, each once",strict: faster,78.986,212082800
+7,"1024 places, and at last a reference to no place",lenient: faster,516.937,1015803520
+7,"stage: the value, 64 places, each 64 times",two passes,108.006,178938984
+7,"stage: compared, 256 places, each once",two passes,206.230,410754472
+7,"the same 1024, another version",lenient: faster,516.585,961938496
+7,"stage: compared, 64 places, each 64 times",two passes,111.638,242074568
+7,"stage: the decoder as it was, 256 places, each once",two passes,177.954,388018984
+7,"256 places, each once",strict: as it was,298.824,532603040
+7,"1024 places, each 8 times",strict: faster,920.544,1693246808
+7,"stage: numbers compared, 256 places, each once",two passes,180.986,378458112
+7,"stage: the spelling, 1024 places, each once",two passes,482.889,714036864
+7,"stage: the decoder as it was, 64 places, each 64 times",one pass,94.921,229623960
+7,"stage: numbers compared, 1024 places, each once",two passes,542.300,1025374408
+7,"stage: and the header, 256 places, each once",one pass,183.037,438476000
+7,"stage: and the header, 1024 places, each once",two passes,525.393,1108834040
+7,"stage: numbers compared, 64 places, each 64 times",one pass,98.032,225936096
+7,"stage: the faster decoder, 64 places, each 64 times",one pass,88.557,217463824
+7,"stage: put as numbers, 1024 places, each once",one pass,545.905,1039431912
+7,"1 places, each once",lenient: as it was,80.506,218722840
+7,"stage: the decoder as it was, 256 places, each once",one pass,165.652,385318840
+7,"1024 places, each once",lenient: as it was,901.055,1479595080
+7,"the same 1024, a needless 0 in the last number",lenient: as it was,523.991,1038553104
+7,"stage: read as numbers, 64 places, each 64 times",two passes,89.019,141746416
+7,"1024 places, each once",lenient: faster,1131.812,1402980248
+7,"stage: compared, 256 places, each once",one pass,203.298,410754472
+7,"stage: put as numbers, 1024 places, each once",two passes,563.754,1048955640
+7,"stage: the decoder as it was, 1024 places, each once",two passes,491.912,1055676880
+7,"the same 1024, a needless 0 in the last number",strict: as it was,513.992,1038553120
+7,"stage: the value, 1024 places, each once",two passes,459.888,714036848
+7,"64 places, each 64 times",strict: as it was,158.313,377778336
+7,"256 places, each once",lenient: as it was,276.609,532071848
+7,"stage: the decoder as it was, 1024 places, each once",one pass,485.926,1047115360
+7,"stage: the faster decoder, 256 places, each once",one pass,164.585,361250768
+7,"64 places, each 64 times",strict: faster,129.744,365617792
+7,"the same 1024, the size of the plan too large",strict: as it was,368.574,612945816
+7,"stage: and the header, 64 places, each 64 times",one pass,108.855,282781120
+7,"stage: the faster decoder, 1024 places, each once",two passes,476.985,979062456
+7,"stage: read as numbers, 64 places, each 64 times",one pass,90.937,140248256
+7,"stage: and the header, 1024 places, each once",one pass,488.522,1100272520
+7,"1024 places, each 8 times",lenient: faster,942.644,1690669856
+7,"stage: read as numbers, 256 places, each once",one pass,167.297,201199552
+7,"stage: the faster decoder, 1024 places, each once",one pass,513.203,970500936
+7,"the same 1024, a needless 0 in the last number",strict: faster,372.588,612940392
+7,"the same 1024, a version of 2,000 digits",strict: as it was,496.226,1045678936
+7,"the same 1024, a version of 2,000 digits",lenient: faster,471.120,964422120
+7,"stage: put as numbers, 256 places, each once",two passes,186.772,386071600
+7,"stage: numbers compared, 64 places, each 64 times",two passes,130.573,225936096
+7,"stage: the faster decoder, 256 places, each once",two passes,176.945,363950912
+7,"stage: compared, 1024 places, each once",two passes,617.894,1128258896
+7,"stage: the spelling, 64 places, each 64 times",one pass,91.224,177575160
+7,"the same 1024, the last end left out",strict: faster,403.477,612824928
+7,"the same 1024, the size of the plan too small",lenient: as it was,299.328,376538904
+7,"the same 1024, a version of 2,000 digits",strict: faster,488.490,964422152
+7,"stage: written again, 1024 places, each once",one pass,670.688,1142381936
+7,"the same 1024, a needless 0 in the first number",strict: faster,413.235,612940392
+7,"stage: the text, 256 places, each once",one pass,110.289,185732976
+7,"the same 1024, a needless 0 in the first number",lenient: as it was,362.117,612941296
+7,"1024 places, and at last a reference to no place",strict: as it was,596.172,1094290840
+7,"64 places, each 64 times",lenient: as it was,137.928,377675808
+7,"stage: the decoder as it was, 64 places, each 64 times",two passes,97.631,230987800
+7,"stage: written again, 1024 places, each once",two passes,649.849,1178175504
+7,"stage: the text, 1024 places, each once",two passes,388.061,448097920
+7,"the same 1024, a needless 0 in the last number",lenient: faster,475.001,612940376
+7,"stage: written again, 64 places, each 64 times",one pass,108.637,244073448
+7,"stage: put as numbers, 64 places, each 64 times",two passes,108.897,229728144
+7,"1024 places, and at last a reference to no place",strict: faster,482.838,1017675376
+7,"stage: and the header, 64 places, each 64 times",two passes,112.298,284144960
+7,"16 places, each once",lenient: faster,105.402,230236592
+7,"the same 1024, another version",strict: faster,467.310,961938528
+7,"stage: the spelling, 64 places, each 64 times",two passes,98.166,178939000
+7,"stage: compared, 64 places, each 64 times",one pass,129.800,242074568
+7,"stage: the faster decoder, 64 places, each 64 times",two passes,93.206,218827664
+7,"0 places, each once",lenient: faster,76.386,210662896
+7,"the same 1024, a version of 2,000 digits",lenient: as it was,483.541,1045678904
+7,"1024 places, each once",strict: faster,911.360,1405557184
+7,"stage: the spelling, 1024 places, each once",one pass,474.842,705475344
+7,"64 places, each 64 times",lenient: faster,136.248,365515264
+7,"the same 1024, the size of the plan too small",strict: faster,275.542,376538752
+7,"stage: the value, 64 places, each 64 times",one pass,86.881,177575144
+7,"the same 1024, the size of the plan too large",strict: faster,376.728,612944992
+7,"1024 places, each 8 times",lenient: as it was,954.111,1770674608
+7,"256 places, each once",lenient: faster,286.175,508003368
+7,"the same 1024, a needless 0 in the first number",strict: as it was,373.418,612941312
+7,"stage: written again, 64 places, each 64 times",two passes,109.564,249549816
+7,"stage: numbers compared, 256 places, each once",one pass,230.305,378458112
+7,"1024 places, and at last a reference to no place",lenient: as it was,487.927,1092418984
+7,"the same 1024, the last end left out",lenient: faster,406.644,612824648
+7,"stage: the spelling, 256 places, each once",two passes,158.443,280652728
+7,"0 places, each once",lenient: as it was,88.418,217234896
+7,"the same 1024, the size of the plan too large",lenient: as it was,366.128,612945800
+7,"stage: read as numbers, 1024 places, each once",one pass,469.293,461593320
+7,"stage: the spelling, 256 places, each once",one pass,217.471,277952488
+7,"stage: numbers compared, 1024 places, each once",one pass,617.854,1025374408
+7,"stage: the value, 1024 places, each once",one pass,734.739,705475328
+7,"stage: the value, 256 places, each once",one pass,151.481,277952472
+7,"stage: the value, 256 places, each once",two passes,157.019,280652712
+7,start and stop,-,4.472,72832
+7,"the same 1024, the last end left out",strict: as it was,490.465,612824832
+7,"stage: read as numbers, 1024 places, each once",two passes,420.106,471117048
+7,"the same 1024, the size of the plan too small",strict: as it was,292.421,376538920
+7,"stage: the text, 64 places, each 64 times",two passes,77.648,138095808
+7,"0 places, each once",strict: as it was,102.500,217234944
+7,"stage: written again, 256 places, each once",one pass,240.931,415178184
+7,"stage: put as numbers, 256 places, each once",one pass,197.851,383078432
+7,"stage: the text, 256 places, each once",two passes,125.160,196954304
+7,"256 places, each once",strict: faster,289.854,508534560
+7,"stage: compared, 1024 places, each once",one pass,652.800,1128258896
+7,"the same 1024, a needless 0 in the first number",lenient: faster,370.750,612940376

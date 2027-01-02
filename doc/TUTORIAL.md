@@ -205,13 +205,13 @@ checked by the kernel on the query itself
 - **For one requested value** the first line says one of three things: only this number is excluded, or every number up to it, or every number from it on. "This evidence says nothing about any other number" doesn't mean that the others are results.
 - **The cases cover all numbers**, and each needs only the guards that it names. A query without a name for an unknown calls it `unknown 1`.
 - **If the query has a choice**, each alternative has its own lines, and the first line says what they exclude together. Guards have the numbers of their alternative, as in the message above them, and beside them their numbers in the query: `by guard 1 (guard 2 of the query)`.
-- Not all evidence can be explained like this. Then one line says why, and the answer above it stays as certain as before. The expected messages have examples: [without a choice](../Cleap/Tests/M184Tests.lean), [with one](../Cleap/Tests/M191Tests.lean), and where the result is a sum, [without](../Cleap/Tests/M214Tests.lean) and [with a choice](../Cleap/Tests/M201Tests.lean).
+- Not all evidence can be explained like this. Then one line says why, and the answer above it stays as certain as before. The expected messages have examples: [without a choice](../Cleap/Tests/M184Tests.lean), [with one](../Cleap/Tests/M191Tests.lean), and where the result is a sum, [without](../Cleap/Tests/M214Tests.lean) and [with a choice](../Cleap/Tests/M201Tests.lean), and [where a guard is about the whole sum](../Cleap/Tests/M218Tests.lean), such as `k ≤ a + b`.
 - The file has to import `Cleap.Bridge.NegFind`, as yours does now.
 
 ## Where to go next
 
 - [A public pair](../Cleap/Bridge/G4Tutorial.lean) takes the same graph idea to a result with two fields.
 - [Recursion](../Cleap/Bridge/V5Client.lean) builds multiples of six and asks for the generated correctness claims. Start with the short [README version](../README.md#an-example).
-- [Supplied evidence](../Cleap/Bridge/M48ConfirmTests.lean) shows how `#logic_neg_confirm` checks a proposed derivation and names a theorem. Its negative tests deliberately exercise refusals.
+- [Supplied evidence](../Cleap/Bridge/M48ConfirmTests.lean) shows how `#logic_neg_confirm` checks a proposed derivation and names a theorem. Its negative tests deliberately exercise refusals. **Give each line of long evidence a line of its own in your file.** An editor then rechecks it sooner after an edit: 4.6 seconds in place of 7.4 in [the longest example measured](reports/REPORT-M216.md), a timetable with 13 exams. The reply is the same.
 
 Keep your scratch files for later or move them out of the checkout. They are personal experiments outside the project's registered regression tests.
