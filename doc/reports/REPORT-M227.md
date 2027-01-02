@@ -94,6 +94,8 @@ Otherwise nothing of this kind is left among the sums. The 259 other reasons in 
 
 `#logic_neg_show (explaining)` should use this. The gain is small, but it closes the gap for sums of two unknowns but for whole numbers, and the proof covers step M218's list as a special case. The change is one line and its import (`scripts/m227/adopt.patch`): `M191Explain.Read.orSum` asks `M227Three.tree`. It was tried: the tests of steps M184, M191, M201, M214, M218 and M227 pass but for two outputs, in M218 and M227, that show today's reason. It is a public command, so it is a question for Tim.
 
+**Since then**: see step M227A (`doc/reports/REPORT-M227A.md`). The patch, `M227Explain` and `#m227_show` are gone.
+
 ## 9. To repeat it
 
-`lake build Cleap.Tests.M227Tests` computes the explanations again. For the count: `lake build` in `scripts/m227`, then `python3 scripts/m227/run.py ask DIR` (12 minutes, four processes) and `time DIR` (2 minutes). `python3 scripts/m227/run.py tables scripts/m227/runs.jsonl scripts/m227/times.jsonl` judges the recorded answers and prints `summary.txt`.
+`lake build Cleap.Tests.M227Tests` computes the explanations again. For the count, at commit c7ee9aa79, which still has the private command: `lake build` in `scripts/m227`, then `python3 scripts/m227/run.py ask DIR` (12 minutes, four processes) and `time DIR` (2 minutes). `python3 scripts/m227/run.py tables scripts/m227/runs.jsonl scripts/m227/times.jsonl` judges the recorded answers and prints `summary.txt`.
