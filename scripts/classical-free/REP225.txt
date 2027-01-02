@@ -1,0 +1,3 @@
+# Step REP225 (doc/TASK-LEAN-AFTER-1702.md): two pieces that nine tests confuse, in the programs of step REP212, a study.
+Cleap/Bridge/REP225Two.lean
+Cleap/Tests/REP225Small.lean
