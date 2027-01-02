@@ -12,7 +12,7 @@ and a result that is there is thrown away.
 * `run_within`: **the bound for the whole fast way**, with every search, every check and all that they are over. `three_quarters`: where nothing is over, the fast way leaves the table a quarter of the whole limit, whatever is found.
 * `search`, `answer`, `respond`: a private copy of the command with the allowance as a parameter, and a note of what each part costs. With `left` it is meant to be the command before step M197A.
 
-`#logic_neg_find` has `share` since step M197A, by Tim's choice of 31 December 2026, in its own code (`M178Find.one`). Since step M212 this copy also makes the command's second reading (step M202A) and has its words, so with `share` it is meant to be the command. No command reads this module.
+`#logic_neg_find` had `share` from step M197A, by Tim's choice of 31 December 2026, and has `M220Spare.spare` since step M220A, in its own code (`M178Find.one`). Since step M212 this copy also makes the command's second reading (step M202A) and has its words, so with `M220Spare.spare` it is meant to be the command. No command reads this module.
 -/
 
 namespace Cleap.Bridge.M197Found
@@ -35,7 +35,7 @@ def Allowance : Type := (limit used all part gone : Nat) → Nat
 /-- What the search left of its part: the command's until step M197A. -/
 def left : Allowance := fun _ _ _ part gone => part - gone
 
-/-- **All that is left of the fast way, and never less than an equal part**: the command's since step M197A. -/
+/-- **All that is left of the fast way, and never less than an equal part**: the command's from step M197A until step M220A. -/
 def share : Allowance := fun limit used all _ _ => remaining limit used all 0
 
 /-- An allowance that also sees the alternatives of the round that come after this one, and what all pieces so far were over (step M220). -/

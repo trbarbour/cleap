@@ -156,8 +156,8 @@ def answer (q : Quick) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : Exc
     | .yes y => shown spent y
   trying (← IO.mkRef 0) (fun _ => q p.names.length p.rows) (shown false) search
 where
-  /-- `M178Find.one`, with the attempt. `late` gives the check of what the search finds a part of its own (step M197A). -/
-  one (used : IO.Ref Nat) (late : {α : Type} → MetaM α → MetaM α) (asked : Question MetaM) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
+  /-- `M178Find.one`, with the attempt. `late` gives the check of what the search finds a part of its own (steps M197A and M220A). -/
+  one (used over : IO.Ref Nat) (late : {α : Type} → MetaM α → MetaM α) (asked : Question MetaM) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
     let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, .check, []⟩) x
     let shown (y : List Nat) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
       let us := y.reverse
@@ -169,6 +169,7 @@ where
       let (found, barriers) ← within (fun r => return ⟨.spent r, .search, []⟩) do
         watch .search
         let r := look w.names.length w.rows lim ()
+        M178Find.noteOver over
         return r
       match found with
       | .stopped why => throwThe First ⟨.stopped why, .search, barriers⟩
@@ -178,18 +179,19 @@ where
   /-- `M178Find.search`, word for word but for `one`, and the last checks don't pay for the attempts either. -/
   choose (asked : Question MetaM) (ws : List (Option Way)) : ExceptT First MetaM Choice := do
     let used ← IO.mkRef 0
+    let over ← IO.mkRef 0
     let fast ← readThe Core.Context
     let all := (ws.filterMap id).length
-    let late {α : Type} (x : MetaM α) : MetaM α := do
+    let late (before : Nat) {α : Type} (x : MetaM α) : MetaM α := do
       let u ← used.get
-      withTheReader Core.Context (fun c => { c with initHeartbeats := fast.initHeartbeats + u, maxHeartbeats := fast.maxHeartbeats }) (withPart M186Policy.remaining all all x)
+      withTheReader Core.Context (fun c => { c with initHeartbeats := fast.initHeartbeats + u, maxHeartbeats := fast.maxHeartbeats }) (M178Find.withNoted over (M186Policy.late (← over.get)) all before x)
     let mut parts : List Part := []
     let mut before := 0
     for (w, i) in ws.zipIdx do
       let some w := w
         | parts := parts ++ [.unread]
           continue
-      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining all before (one used late asked i w).run
+      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining all before (one used over (late before) asked i w).run
       before := before + 1
       match ← (liftM tried : ExceptT First MetaM _) with
       | .ok (.inr (us, r)) => return .yes i ws.length w.names us r

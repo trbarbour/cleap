@@ -3,13 +3,13 @@ import Cleap.Bridge.M178Ways
 import Cleap.Bridge.M186Policy
 
 /-!
-# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A, M186A, M190A, M193A, M194A, M197A, M202A and M211A)
+# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A, M186A, M190A, M193A, M194A, M197A, M202A, M211A and M220A)
 
 doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/reports/REPORT-M190A.md; doc/trace/M178A.md, doc/trace/M190A.md. For a request for any result, where step M163 reads at least one alternative of the query. `Cleap.Bridge.M179Find` asks for one value by the same search:
 
 * **Each alternative has a search of its own**, with the command's limits, a second one after a missed division (step M182A). It may use all that the others
   left of the heartbeats of the fast way, and never less than an equal part (`M186Policy.remaining`, step M186A). So no alternative can take the equal part of another.
-* **What a search finds is checked in one more part, with the same rule** (step M197A). A search can't be stopped, so one that uses up its part would leave nothing for the check, and the result would be thrown away.
+* **What a search finds is checked in a part of its own** (step M197A). A search can't be stopped, so one that uses up its part would leave nothing for the check, and the result would be thrown away. The check has the same rule, and up to a second equal part while the alternatives after it can still have both of theirs (`M186Policy.late`, step M220A).
 * The first alternative with a result is the reply, and the kernel checks it on the whole query (`M178Ways.shows`). An alternative before it that had no answer doesn't matter then.
 * **"No result" is said only with evidence against every alternative**, which the kernel checks at once (`M178Ways.excludes`). This check is one more part and has the same rule for its heartbeats (step M193A), so searches that were too long don't take it away.
 * Otherwise nothing is said of the query. The message has what became of each alternative: one without a result is checked by itself (`M178Ways.lacks`), and for one that is open the limits that stopped its
@@ -32,7 +32,7 @@ open Cleap.Bridge.NegFind (Target Known Why Choice Lacking alternativeText read?
 open Cleap.Bridge.M144Stops (First Watch within)
 open Cleap.Bridge.M194Stops (look)
 open Cleap.Bridge.M178Ways (ways count)
-open Cleap.Bridge.M186Policy (Policy remaining)
+open Cleap.Bridge.M186Policy (Policy remaining late)
 
 /-! ## The request -/
 
@@ -164,10 +164,21 @@ def withPart {α : Type} (p : Policy) (all i : Nat) (x : MetaM α) : MetaM α :=
   let now ← IO.getNumHeartbeats
   withTheReader Core.Context (fun c => { c with initHeartbeats := now, maxHeartbeats := if c.maxHeartbeats = 0 then 0 else max 1 (p c.maxHeartbeats (now - c.initHeartbeats) all (all - i - 1)) }) x
 
-/-- Alternative `i`, by itself: a contradiction that the kernel hasn't seen, or numbers with their result. It is searched after `before` others of `all`, and **the check of what is found is a part of its own** (step M197A), counted from the end of the search. -/
-def one (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (all before i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
-  let part {α : Type} (before : Nat) (x : ExceptT First MetaM α) : ExceptT First MetaM α := ExceptT.mk (withPart remaining all before x.run)
-  let found ← part before <| within (fun r => return ⟨.spent r, .search, []⟩) do
+/-- What has been used beyond the part that the context gives, added to `over`. -/
+def noteOver (over : IO.Ref Nat) : MetaM Unit := do
+  let c ← readThe Core.Context
+  if c.maxHeartbeats ≠ 0 then over.modify (· + ((← IO.getNumHeartbeats) - c.initHeartbeats - c.maxHeartbeats))
+
+/-- `withPart` for a piece of work that can be over: a search can't be stopped, and a check notices only at its next step. -/
+def withNoted {α : Type} (over : IO.Ref Nat) (p : Policy) (all i : Nat) (x : MetaM α) : MetaM α := withPart p all i do
+  let a ← x
+  noteOver over
+  return a
+
+/-- Alternative `i`, by itself: a contradiction that the kernel hasn't seen, or numbers with their result. It is searched after `before` others of `all`, and **the check of what is found is a part of its own** (step M197A), counted from the end of the search, with the rule `late` (step M220A). `over` keeps what the pieces were over. -/
+def one (over : IO.Ref Nat) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (all before i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
+  let part {α : Type} (p : Policy) (x : ExceptT First MetaM α) : ExceptT First MetaM α := ExceptT.mk (withNoted over p all before x.run)
+  let found ← part remaining <| within (fun r => return ⟨.spent r, .search, []⟩) do
     watch .search
     let r := look w.names.length w.rows lim ()
     return r
@@ -175,7 +186,7 @@ def one (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (all before
   match found with
   | .error s => throwThe First ⟨.searches s, .search, []⟩
   | .ok (.no D) => return .inl ⟨w.names, w.rows, D⟩
-  | .ok (.yes y) => part all do
+  | .ok (.yes y) => part (late (← over.get)) do
     let us := y.reverse
     let some r ← check do watch .check; q.result us i
       | throwThe First ⟨.unread "result", .check, []⟩
@@ -197,6 +208,7 @@ def again (was : Option Way) (p : Part) (now : Option Way) : Part ⊕ Way := mat
 
 If no alternative has it and one isn't read, `more` is asked for a second reading of all of them, with what is asked then (step M202A). So this costs nothing where the first reading was enough. Each alternative that is new is searched, with the same rule for its heartbeats. -/
 def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : MetaM (Option (Question MetaM × List (Option Way))) := pure none) : ExceptT First MetaM Choice := do
+  let over ← IO.mkRef 0
   let round (q : Question MetaM) (todo : List (Part ⊕ Way)) : ExceptT First MetaM (Choice ⊕ List Part) := do
     let all := todo.countP Sum.isRight
     let mut parts : List Part := []
@@ -205,7 +217,7 @@ def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : Li
       match x with
       | .inl p => parts := parts ++ [p]
       | .inr w =>
-        let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := (one watch q lim all before i w).run
+        let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := (one over watch q lim all before i w).run
         before := before + 1
         match ← (liftM tried : ExceptT First MetaM _) with
         | .ok (.inr (us, r)) => return .inl (.yes i ws.length w.names us r)
@@ -219,7 +231,7 @@ def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : Li
   | .inr ps => parts := ps
   if ws.any Option.isNone then
     -- If Lean's limits stop this reading, the first one stays.
-    let read : MetaM (Except First (Option (Question MetaM × List (Option Way)))) := withPart remaining ws.length ws.length (within (fun r => return ⟨.spent r, .request, []⟩) more).run
+    let read : MetaM (Except First (Option (Question MetaM × List (Option Way)))) := withNoted over remaining ws.length ws.length (within (fun r => return ⟨.spent r, .request, []⟩) more).run
     if let .ok (some (q', ws')) ← (liftM read : ExceptT First MetaM _) then
       q := q'
       match ← round q (((ws.zip parts).zip ws').map fun ((w, p), w') => again w p w') with

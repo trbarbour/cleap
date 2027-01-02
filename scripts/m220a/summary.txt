@@ -1,0 +1,56 @@
+## near: 4 requests, 58 pairs with a limit
+
+wrong: none
+answers before 27, now 58; won 31, lost none
+another verdict than step M220's copy: none
+    of these won 0
+the same verdict in other words: none
+
+## six: 67 requests, 402 pairs with a limit
+
+wrong: none
+answers before 324, now 344; won 20, lost none
+another verdict than step M220's copy: second_held3_easy at 10,000; second_held3_named at 10,000
+    of these won 2
+the same verdict in other words: second_held0_held5 at 50,000
+
+## ordinary: 222 requests, 1332 pairs with a limit
+
+wrong: none
+answers before 1016, now 1029; won 13, lost none
+another verdict than step M220's copy: none
+    of these won 0
+the same verdict in other words: table_held6_easy_unreadWith(6) at 10,000; table_held11_easy_unreadWith(6) at 20,000
+
+## constructed: 37 requests, 1443 pairs with a limit
+
+wrong: none
+answers before 1066, now 1237; won 171, lost none
+another verdict than step M220's copy: second_held0_easy at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040; second_held0_named at 6,950, 7,290, 7,660, 8,040, 8,440, 8,860; second_held3_easy at 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880; second_held3_named at 10,260, 10,780, 11,310, 11,880, 12,470, 13,100
+    of these won 26
+the same verdict in other words: second_held0_named at 6,300, 6,620; second_held3_named at 9,310, 9,770
+
+second_held0_easy: first answer with step M220's copy at 8,440, now 6,000 (6,000 without this step); without an answer after that: none
+second_held3_easy: first answer with step M220's copy at 12,470, now 8,860 (8,860 without this step); without an answer after that: none
+second_held0_named: first answer with step M220's copy at 9,310, now 6,950 (11,310 without this step); without an answer after that: none
+second_held3_named: first answer with step M220's copy at 13,750, now 10,260 (17,550 without this step); without an answer after that: none
+
+## held: 15 requests, 585 pairs with a limit
+
+wrong: none
+answers before 501, now 551; won 50, lost none
+another verdict than step M220's copy: none
+    of these won 0
+the same verdict in other words: none
+
+## more: 28 requests, 616 pairs with a limit
+
+wrong: none
+answers before 262, now 495; won 233, lost none
+another verdict than step M220's copy: none
+    of these won 0
+the same verdict in other words: none
+
+## Times at 10,000, medians of five, 13 requests
+
+before 20.5 s, now 15.6 s; more than 100 ms slower: competing_held0_held3 1964 -> 2108; more than 100 ms faster: 12
