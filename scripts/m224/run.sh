@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step M224: the stages of a refusal. Outside the build and CI. PROTOCOL.md says what is claimed.
-#   LAKE_ARTIFACT_CACHE=false scripts/m224/run.sh DIR [same|stops|exams|days|held|editor|pieces]...
+#   LAKE_ARTIFACT_CACHE=false scripts/m224/run.sh DIR [same|stops|exams|right|days|long|held|editor|pieces]...
 # 16 GB, and a machine that does nothing else, for about two hours. Each part adds to its own file, so a part is run into a new folder or not at all.
 set -euo pipefail
 out=$(mkdir -p "$1" && cd "$1" && pwd); shift
@@ -41,6 +41,9 @@ for part in "$@"; do case $part in
     python3 -B "$here/m166a/answers.py" "$out" > "$out/answers.txt" || echo "a claim about the stops fails: $out/answers.txt" >&2;;
   exams) turns "$out/exams.txt" 0 8 stages exams-10 "one lines";;
   days) turns "$out/days.txt" 0 7 days;;
+  # Added after the counted rounds, for the cases that they left open.
+  right) export M224_FAULTS=right; turns "$out/right.txt" 1 16 stages exams-10 one; unset M224_FAULTS;;
+  long) export M224_FAULTS="right first"; turns "$out/long.txt" 1 12 stages bakery-300 one; unset M224_FAULTS;;
   held) turns "$out/held.txt" 0 4 stages "bakery-100 exams-12 dense-56-40 dense-90-95 fill-60-14" one;;
   editor)
     rm -f "$out/text"; M224_MODE=text M224_NAMES=exams-10 M224_OUT="$out/text" lean

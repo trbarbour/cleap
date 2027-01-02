@@ -44,3 +44,9 @@ Rounds 0 are recorded and named where they lose, but not in the medians.
 The median of differences needn't be the difference of medians. Only the first decides here.
 
 Budget: two and a half hours. A process that fails ends the run, and is reported. Whether the public command changes is Tim's decision, whatever comes out.
+
+## Added after the counted runs
+
+- `right` and `long`: 16 more rounds of ten exams with right evidence, and 12 of 300 days with right evidence and with a wrong first line. The counted rounds left these open or called them slower, though right evidence runs the same code in both commands. The results above aren't replaced.
+- `stops` once more, in a new folder, for its times.
+- `tables.py` required words from every way. Today's command has none where it can't read the reason.

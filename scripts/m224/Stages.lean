@@ -108,6 +108,7 @@ elab "#m224_measured" : command => do
   let some mode ← IO.getEnv "M224_MODE" | return
   let names := ((← IO.getEnv "M224_NAMES").getD "").splitOn " "
   let wanted := ((← IO.getEnv "M224_LAYOUTS").getD "one lines").splitOn " "
+  let faulty := ((← IO.getEnv "M224_FAULTS").getD "right first middle last").splitOn " "
   let round := ((← IO.getEnv "M224_ROUND").getD "0").toNat!
   let h ← IO.FS.Handle.mk (← env "M224_OUT") .append
   for line in ← IO.FS.lines (← env "M224_FILE") do
@@ -116,7 +117,7 @@ elab "#m224_measured" : command => do
     let s ← get
     let free {α : Type} : CommandElabM α → CommandElabM α := withScope fun s => { s with opts := unlimited s.opts }
     free (declare x)
-    let cases := ((layouts.filter (wanted.contains ·.1)).map fun (l, f) => (faults x.D).map fun (fault, D) => (l, fault, f (withZeros D))).flatten
+    let cases := ((layouts.filter (wanted.contains ·.1)).map fun (l, f) => ((faults x.D).filter (faulty.contains ·.1)).map fun (fault, D) => (l, fault, f (withZeros D))).flatten
     let put (l fault what : String) (us : Nat) : CommandElabM Unit := h.putStrLn s!"{x.name}\t{l}\t{fault}\t{what}\t{us}"
     match mode with
     | "text" => for (l, fault, ev) in cases do h.putStrLn s!"{x.name}\t{l}\t{fault}\t{ev.replace "\n" "\\n"}"

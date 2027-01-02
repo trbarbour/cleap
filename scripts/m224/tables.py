@@ -31,7 +31,8 @@ def read(path: Path) -> tuple[Times, Words]:
             cell[way] = int(value) / 1000
     for case, stages in times.items():
         for what, rounds in stages.items():
-            assert all(len(cell) == 3 for cell in rounds.values()), (case, what)
+            # Without a reason there are no words, in `now` and `again` alike.
+            assert all(len(cell) == 3 or what == "words" and set(cell) == {"quick"} for cell in rounds.values()), (case, what)
     return times, words
 
 
@@ -75,10 +76,10 @@ def parts(times: Times, first: int) -> None:
     for case, stages in times.items():
         for way in ("now", "quick"):
             ways = ("now", "again") if way == "now" else ("quick",)
-            values = {what: [cell[w] for cell in counted(rounds, first) for w in ways] for what, rounds in stages.items()}
+            values = {what: [cell[w] for cell in counted(rounds, first) for w in ways if w in cell] for what, rounds in stages.items()}
             off = median(a - b for a, b in zip(values["sum"], values["whole"], strict=True))
             whole = median(values["whole"])
-            row = [f"{median(values[s]):,.0f}" if s in values else "" for s in STAGES]
+            row = [f"{median(values[s]):,.0f}" if values.get(s) else "" for s in STAGES]
             flag = "" if abs(off) <= max(100, whole / 20) else " **claim 1 fails**"
             print(f"| {', '.join(case)} | {way} | {' | '.join(row)} | {median(values['sum']):,.0f} | {whole:,.0f} | {off:+,.0f}{flag} |")
 
@@ -97,7 +98,7 @@ def answers(words: Words) -> None:
 
 if __name__ == "__main__":
     here = Path(sys.argv[1])
-    for part, first in (("exams", 1), ("days", 0), ("held", 1), ("editor", 1)):
+    for part, first in (("exams", 1), ("right", 0), ("days", 0), ("long", 0), ("held", 1), ("editor", 1)):
         path = here / f"{part}.txt"
         if path.exists():
             print(f"\n## {part}\n")
