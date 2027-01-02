@@ -63,15 +63,16 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find choice.replyAny (Request.any (choice.input 2)) runC
 
-/-! ## What still goes to the table, with the reason -/
+/-! ## What this step left to the table -/
 
-/-! A `match` and an undefined input. -/
+/-! A `match`, which the command reads since step M226A, and an undefined input, which still goes to the table, with the reason. -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 0, by alternative 1 of 2, with a = 0 and b = 0
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 2: number 1 is 0
+  alternative 2 of 2: number 1 is a successor
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find mixed.replyAny (Request.any (mixed.input 2)) runM

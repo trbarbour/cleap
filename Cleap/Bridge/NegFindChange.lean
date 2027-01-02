@@ -9,7 +9,7 @@ doc/reports/REPORT-M167A.md; doc/trace/M167A.md. The part of `#logic_neg_find (c
 1. **The name** of a public input, and its position (`named`).
 2. **The check of step M167 on the numbers of the request as they are written** (`answerN?`), so that the size of an input costs nothing. `answerN_ok`: it proves step M167's statement about the query's own term and input.
 3. **The search of step M167**, with the command's limits, in both directions (`change`). The kernel checks each statement. A stop, also one of Lean's, is a value, so the plain reply isn't lost.
-4. **The words** (`Changed.text`, `withLine`). Every number in them is in a statement that the kernel accepted.
+4. **The words** (`Changed.text`, `NegFind.withLine`). Every number in them is in a statement that the kernel accepted.
 
 **The command's own search is `M171Seek.change`**, which also reads names for sums. It uses 1 and 4. `change` (2 and 3) reads plain lists of guards only, and is kept for comparisons.
 -/
@@ -191,10 +191,6 @@ def Changed.text (name : String) (c : Changed) : String :=
     | .undecided w => if c.less = c.more then s!"whether another number helps is undecided, since {reason w}" else each
     | _ => each
   s!"{name}: {said}"
-
-/-- The plain reply with one line more, before the words that say how it was checked. -/
-def withLine (plain line : String) : String :=
-  if plain.endsWith checkedText then s!"{plain.dropEnd checkedText.length}{line}\n{checkedText}" else s!"{plain}\n{line}"
 
 /-- Whether the query is a plain list of guards. The rows with an open input are read only from such a query, while the plain reply also reads names for sums (step M163A). -/
 def isPlain (a : Asked) : MetaM Bool := return (← read? Bool (← mkAppM ``AnyWitness.sumBody #[(← Target.of a).body])) == some true

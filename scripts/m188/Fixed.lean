@@ -58,8 +58,8 @@ def reply (a : NegShow.Asked) (rounds : Nat) : MetaM Reply := do
     let (r, t) ← timed (respond a)
     plainUs := t :: plainUs
     said := match r with
-      | .done (.choice (.excluded ..)) | .done (.direct (.no ..)) => "no"
-      | .done (.choice (.yes ..)) | .done (.direct (.yes ..)) => "yes"
+      | .done (.choice (.excluded ..)) | .done (.cases _ (.excluded ..)) | .done (.direct (.no ..)) => "no"
+      | .done (.choice (.yes ..)) | .done (.cases _ (.yes ..)) | .done (.direct (.yes ..)) => "yes"
       | .done (.table ..) => "table"
       | _ => "stopped"
   unless said == "no" do return ⟨said, plainUs, []⟩

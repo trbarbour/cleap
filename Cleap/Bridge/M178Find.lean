@@ -14,7 +14,7 @@ doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/reports/REPORT-M190
 * **"No result" is said only with evidence against every alternative**, which the kernel checks at once (`M178Ways.excludes`). This check is one more part and has the same rule for its heartbeats (step M193A), so searches that were too long don't take it away.
 * Otherwise nothing is said of the query. The message has what became of each alternative: one without a result is checked by itself (`M178Ways.lacks`), and for one that is open the limits that stopped its
   searches are named (step M194A). Then the query's table is asked.
-* **An alternative that isn't read**, such as one with a `match`, is open, and the others are searched all the same (step M190A). A result of one of them is the query's (`M190Ways.into`), and no evidence is accepted for "no result" then
+* **An alternative that isn't read**, such as a recursion, is open, and the others are searched all the same (step M190A). A result of one of them is the query's (`M190Ways.into`), and no evidence is accepted for "no result" then
   (`M190Ways.unread_any`). It takes no part of the time.
 * **Only if the query is still undecided then**, it is read once more with the unknowns and guards of its names in front (`more`, step M202A), and the alternatives that this adds are searched.
 
@@ -134,6 +134,8 @@ structure Question (μ : Type → Type) where
   /-- "has no result", said of one alternative, and its contradiction. -/
   lacks : String
   text : Lacking → String
+  /-- How the alternatives came about, if they are the cases of a `match` (step M226A). -/
+  cases : List String := []
 
 /-- Any result. -/
 def anyResult (t : Target) (k : Known) : Question MetaM where
@@ -193,21 +195,19 @@ def one (over : IO.Ref Nat) (watch : Watch) (q : Question MetaM) (lim : M92Joint
     if let some w ← check do confirms? (← q.claimYes i us r) then throwThe First ⟨w, .check, []⟩
     return .inr (us, r)
 
-/-- What is known of an alternative, kept for its second reading if that has the same rows. The names are the new ones. Any other alternative that is read now is searched. -/
-def again (was : Option Way) (p : Part) (now : Option Way) : Part ⊕ Way := match was, now with
-  | _, none => .inl .unread
-  | none, some w => .inr w
-  | some v, some w =>
-    if v.names.length = w.names.length && v.rows == w.rows then
-      .inl <| match p with
-        | .no l => .no { l with names := w.names }
-        | p => p
-    else .inr w
+/-- What is known of an alternative, kept for a later reading if one there has the same rows. The names are the new ones. Any other alternative that is read now is searched. -/
+def again (known : List (Option Way × Part)) : Option Way → Part ⊕ Way
+  | none => .inl .unread
+  | some w => match known.find? fun (v, _) => v.any fun v => v.names.length = w.names.length && v.rows == w.rows with
+    | some (_, .no l) => .inl (.no { l with names := w.names })
+    | some (_, p) => .inl p
+    | none => .inr w
 
 /-- **The alternatives in their order**, up to the first one that has what is asked for. One that isn't read is passed over, and then "no result" is never said.
 
-If no alternative has it and one isn't read, `more` is asked for a second reading of all of them, with what is asked then (step M202A). So this costs nothing where the first reading was enough. Each alternative that is new is searched, with the same rule for its heartbeats. -/
-def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : MetaM (Option (Question MetaM × List (Option Way))) := pure none) : ExceptT First MetaM Choice := do
+If no alternative has it and one isn't read, `more` is asked for other readings, one after the other, with what is asked then (steps M202A and M226A). So this costs nothing where the first reading was enough. A later reading may have other alternatives (`Question.cases`). Each one that is
+new is searched, with the same rule for its heartbeats. The last reading is given too. -/
+def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : List (List (Option Way) → MetaM (Option (Question MetaM × List (Option Way)))) := []) : ExceptT First MetaM (List String × Choice) := do
   let over ← IO.mkRef 0
   let round (q : Question MetaM) (todo : List (Part ⊕ Way)) : ExceptT First MetaM (Choice ⊕ List Part) := do
     let all := todo.countP Sum.isRight
@@ -220,22 +220,25 @@ def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : Li
         let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := (one over watch q lim all before i w).run
         before := before + 1
         match ← (liftM tried : ExceptT First MetaM _) with
-        | .ok (.inr (us, r)) => return .inl (.yes i ws.length w.names us r)
+        | .ok (.inr (us, r)) => return .inl (.yes i todo.length w.names us r)
         | .ok (.inl l) => parts := parts ++ [.no l]
         | .error f => parts := parts ++ [.open f]
     return .inr parts
   let mut q := q
+  let mut ws := ws
   let mut parts : List Part := []
   match ← round q (ws.map fun w => w.elim (.inl .unread) .inr) with
-  | .inl c => return c
+  | .inl c => return (q.cases, c)
   | .inr ps => parts := ps
-  if ws.any Option.isNone then
-    -- If Lean's limits stop this reading, the first one stays.
-    let read : MetaM (Except First (Option (Question MetaM × List (Option Way)))) := withNoted over remaining ws.length ws.length (within (fun r => return ⟨.spent r, .request, []⟩) more).run
+  for next in more do if ws.any Option.isNone then
+    -- If Lean's limits stop this reading, the one before it stays.
+    let read : MetaM (Except First (Option (Question MetaM × List (Option Way)))) := withNoted over remaining ws.length ws.length (within (fun r => return ⟨.spent r, .request, []⟩) (next ws)).run
     if let .ok (some (q', ws')) ← (liftM read : ExceptT First MetaM _) then
       q := q'
-      match ← round q (((ws.zip parts).zip ws').map fun ((w, p), w') => again w p w') with
-      | .inl c => return c
+      let known := ws.zip parts
+      ws := ws'
+      match ← round q (ws.map (again known)) with
+      | .inl c => return (q.cases, c)
       | .inr ps => parts := ps
   let checked (c : MetaM Claim) : MetaM (Option First) := do
     match ← (within (ε := First) (fun r => return ⟨.spent r, .check, []⟩) do watch .check; confirms? (← c)).run with
@@ -246,10 +249,10 @@ def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : Li
   if nos.length = ws.length then
     -- One more part, after all the others (step M193A).
     if let some f ← (liftM (withPart remaining ws.length ws.length (checked (q.claimNo nos))) : ExceptT First MetaM _) then throwThe First f
-    return q.no nos
+    return (q.cases, q.no nos)
   let told ← parts.zipIdx.mapM fun (p, i) => do
     let .no l := p | return p.text q i ws.length
     return ((← checked (q.claimPart i l)).elim p .open).text q i ws.length
-  throwThe First ⟨.alternatives told, .search, []⟩
+  throwThe First ⟨.alternatives ((if q.cases.isEmpty then [] else [NegFind.casesText q.cases]) ++ told), .search, []⟩
 
 end Cleap.Bridge.M178Find

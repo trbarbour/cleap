@@ -15,13 +15,18 @@ open Cleap.Bridge.NegTable
 
 namespace Cleap.Tests.M190Tests
 
+/-- The number before `b`, or `a` for 0. It is written as a recursion, which no reader reads. A `match` would be read since step M226A. -/
+@[logic] def under (a : N) : N → N
+  | .zero => a
+  | .succ w => let _before : N := under a w; w
+
 /-! ## A match beside an equation
 
 The second alternative isn't read, and the first is searched all the same. -/
 
 @[logic] def coins : N :=
   let sum : N := free; let a : N := free; let b : N := free
-  (atom!(4 * a + 6 * b = sum) &> Cleap.Std.add a b) <|> (atom!(sum ≤ b) &> atom!(b ≤ 9) &> (match b with | .zero => a | .succ w => w))
+  (atom!(4 * a + 6 * b = sum) &> Cleap.Std.add a b) <|> (atom!(sum ≤ b) &> atom!(b ≤ 9) &> under a b)
 #guard_msgs (drop info) in #logic_graph coins public sum
 #guard_msgs (drop info) in #logic_neg_table coins rules [guardAtom, letFree, guardsClash, alternatives, parity, freeN]
 def runC : RunReport coins.ctx coins.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
@@ -122,7 +127,7 @@ Two unknowns share out a number in the first alternative. The table looks for no
 
 @[logic] def split : N :=
   let need : N := free; let a : N := free; let b : N := free
-  (atom!(need ≤ a + b) &> atom!(a + b ≤ 9) &> atom!(b ≤ 2 * a) &> atom!(2 * a ≤ b + 1) &> Cleap.Std.add a (Cleap.Std.add a b)) <|> (atom!(need ≤ b) &> (match b with | .zero => a | .succ w => w))
+  (atom!(need ≤ a + b) &> atom!(a + b ≤ 9) &> atom!(b ≤ 2 * a) &> atom!(2 * a ≤ b + 1) &> Cleap.Std.add a (Cleap.Std.add a b)) <|> (atom!(need ≤ b) &> under a b)
 #guard_msgs (drop info) in #logic_graph split public need
 #guard_msgs (drop info) in #logic_neg_table split rules [guardAtom, letFree, guardsClash, alternatives, parity, freeN]
 def runP : RunReport split.ctx split.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
@@ -141,7 +146,7 @@ The places are those of the query as it is written. The inner unknown `z` isn't 
 @[logic] def hidden : N :=
   let need : N := free; let a : N := free
   (let y : N := (let z : N := free; atom!(need ≤ 3 * z) &> atom!(z ≤ 7) &> z); Cleap.Std.add y y) <|>
-    ((atom!(a ≤ 3) &> (match a with | .zero => a | .succ w => w)) <|> (let d : N := free; atom!(need ≤ a + d) &> atom!(a = 2 * d) &> atom!(d ≤ 4) &> Cleap.Std.add a a))
+    ((atom!(a ≤ 3) &> under a a) <|> (let d : N := free; atom!(need ≤ a + d) &> atom!(a = 2 * d) &> atom!(d ≤ 4) &> Cleap.Std.add a a))
 #guard_msgs (drop info) in #logic_graph hidden public need
 #guard_msgs (drop info) in #logic_neg_table hidden rules [guardAtom, letFree, guardsClash, alternatives]
 def runH : RunReport hidden.ctx hidden.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
@@ -171,7 +176,7 @@ Neither says anything, and the message has a reason for each. The equation is st
 
 @[logic] def stuck : N :=
   let need : N := free; let a : N := free; let b : N := free; let c : N := free; let d : N := free
-  (atom!(1981 * a + 182 * b + 315 * c + 354 * d = 6933) &> a) <|> (atom!(need ≤ b) &> (match b with | .zero => a | .succ w => w))
+  (atom!(1981 * a + 182 * b + 315 * c + 354 * d = 6933) &> a) <|> (atom!(need ≤ b) &> under a b)
 #guard_msgs (drop info) in #logic_graph stuck public need
 #guard_msgs (drop info) in #logic_neg_table stuck rules [guardAtom, letFree, guardsClash, alternatives]
 def runS : RunReport stuck.ctx stuck.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
@@ -195,14 +200,14 @@ query has no result. -/
 
 @[logic] def shared : N :=
   let need : N := free; let a : N := free; let b : N := free; let x : N := free
-  (atom!(1000000000000 ≤ 200000000009 * a + 1000000000015 * b) &> atom!(9 * a + x ≤ 27 * b + 3) &> atom!(1 ≤ x) &> atom!(27 * b + x ≤ 9 * a) &> a) <|> (atom!(need ≤ b) &> atom!(b ≤ 9) &> (match b with | .zero => a | .succ w => w))
+  (atom!(1000000000000 ≤ 200000000009 * a + 1000000000015 * b) &> atom!(9 * a + x ≤ 27 * b + 3) &> atom!(1 ≤ x) &> atom!(27 * b + x ≤ 9 * a) &> a) <|> (atom!(need ≤ b) &> atom!(b ≤ 9) &> under a b)
 #guard_msgs (drop info) in #logic_graph shared public need
 #guard_msgs (drop info) in #logic_neg_table shared rules [guardAtom, letFree, guardsClash, alternatives]
 def runA : RunReport shared.ctx shared.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 @[logic] def alone : N :=
   let need : N := free; let a : N := free; let b : N := free
-  atom!(need ≤ b) &> atom!(b ≤ 9) &> (match b with | .zero => a | .succ w => w)
+  atom!(need ≤ b) &> atom!(b ≤ 9) &> under a b
 #guard_msgs (drop info) in #logic_graph alone public need
 #guard_msgs (drop info) in #logic_neg_table alone rules [guardAtom, letFree, guardsClash, alternatives]
 def runO : RunReport alone.ctx alone.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
@@ -236,7 +241,7 @@ No alternative is read, so the table is asked at once. -/
 
 @[logic] def neither : N :=
   let need : N := free; let b : N := free
-  (atom!(need ≤ b) &> (match b with | .zero => b | .succ w => w)) <|> (atom!(b ≤ need) &> (match b with | .zero => N.succ b | .succ w => w))
+  (atom!(need ≤ b) &> under b b) <|> (atom!(b ≤ need) &> under (N.succ b) b)
 #guard_msgs (drop info) in #logic_graph neither public need
 #guard_msgs (drop info) in #logic_neg_table neither rules [guardAtom, letFree, guardsClash, alternatives]
 def runN : RunReport neither.ctx neither.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
@@ -277,7 +282,7 @@ run_elab do
   let a ← NegShow.ask (← `(coins.replyAny (Request.any (coins.input 7)) runC)) NegFind.findCmd
   let t ← NegFind.Target.of a
   let k ← t.known
-  let .ok (.choice _ _ none [some w, none]) ← NegFind.problem a | throwError "another request"
+  let .ok (.choice _ _ none [some w, none] _) ← NegFind.problem a | throwError "another request"
   let asked := M178Find.anyResult t k
   let .no D := (M182Retry.look w.names.length w.rows NegFind.commandLimits ()).1 | throwError "no contradiction"
   let l : NegFind.Lacking := ⟨w.names, w.rows, D⟩
