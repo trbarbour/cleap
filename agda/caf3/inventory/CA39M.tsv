@@ -1,0 +1,10 @@
+core-root	clients/CA39M/Continue.agda	--safe --cubical-compatible
+core-root	clients/CA39M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA39M/Cutoff.agda	--safe --cubical-compatible
+core-root	clients/CA39M/Early.agda	--safe --cubical-compatible
+core-root	clients/CA39M/First.agda	--safe --cubical-compatible
+core-root	clients/CA39M/Rounds.agda	--safe --cubical-compatible
+core-root	clients/CA39M/Spare.agda	--safe --cubical-compatible
+core-root	clients/CA39M/Ten.agda	--safe --cubical-compatible
+core-root	clients/CA39M/Window.agda	--safe --cubical-compatible
+refused	test/refused/CA39M/Nine.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
