@@ -1,14 +1,18 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA39
+
+[Interim review](REVIEW-AGDA-CA39.md) · [CA40 and CAF27 for Codex](TASK-AGDA-CA40.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
+
+- **Basis.** [Main through #1812](https://github.com/trbarbour/cleap/tree/5db1ff213bb5bfdeff0ac48fdbcfa8a06a493f42) includes CA39A–J, L, P and CAF26. E and F landed together during review. Recheck K #1811 and M #1814 against the reviewed heads before relying on them. Check N, O and CAU1 for new reports. [CA39Q–T](TASK-AGDA-CA39.md#after-landing) have their prerequisites. Retain their owners and verify local assignments including CA23L.
+- **Guards.** A proves the minimum. B is a partial fast refusal. Preserve names, written exclusions and selected routes. P separates arbitrary guards at low fuel. The [minimum case](REVIEW-AGDA-CA39.md#why-minimum-choices-may-agree-at-every-fuel) has a rank argument and independent checks through six. CA40A and B precede N’s proof. Keep target-only as the private bundle baseline.
+- **Counting.** Direct first for exact counts. Tim selected [Capped](../agda/clients/CA37G/Capped.agda) by name in #1761 for distinct visible rows. Keep `unknown` as default. Study reuse by original occurrence, visible splits and single-turn monitoring privately. G proves cap containment for equal-credit client-first runs. L permits bypassing one global check at reachable looks with multiple queues. Singletons can change publication.
+- **Recovery.** I requires independent command evidence. J assumes single ownership and atomic replacement. Preserve the fixed display and verify recovery after a second interruption. Do not infer history from surviving text or replay credit from possible endings.
+- **Dispatch.** Start CA40A, B, D, F, I, K and CAF27 first. Six more independent tasks and [four gated studies](TASK-AGDA-CA40.md#after-landing). Keep one Codex thread for CAU1. Codex handles concurrency and merging. Keep the single queue, CHECKS rule 5 and seventeen studies plus four shares pending CAF27.
+
 ## Checkpoint after CA38
 
-[CA38 review](REVIEW-AGDA-CA38.md) · [CA39 and CAF26 for Codex](TASK-AGDA-CA39.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
-
-- **Basis.** [Main through #1761](https://github.com/trbarbour/cleap/tree/ab819a023895d5cc5451345a831ba019b23b910b) includes #1701, CA38A–T, CAF25, CAU1’s short path and I51. Tim chose [CA37G.Capped](../agda/clients/CA37G/Capped.agda) by name in #1761. Keep `unknown` as default. The cap counts distinct visible rows. Client, GivenAmount, Certified and fixed saved-row displays retain their existing roles.
-- **First question.** Prove the [minimum guard calculation](REVIEW-AGDA-CA38.md#minimum-guards-from-the-requested-pairs). Independent enumeration agreed for all conditions through bound five. Preserve successful route order and finite-fuel behaviour. CA38P provides three interface statements for exact route proofs. Weaker requirements for replies remain open. Prefer target-only as the private baseline for the bundle.
-- **Counting.** Direct first for exact counts. Client first for low-credit intervals remains a study. CA38G proves unique direct payments. Of 68,077 direct solves after the capped handoff in CA38R, 42,686 repeated earlier work. Investigate reuse and the open regional comparison. CA38S’s pivot evidence is useful on a populated ledger. Keep it off the default path.
-- **Dispatch.** Codex is now the programming agent. Prioritise A, B, D, G, I, L, P and CAF26. Nine other independent starts. [Q–T](TASK-AGDA-CA39.md#after-landing) need named landings. Check local assignments including CA23L and keep CAU1. Codex coordinates concurrency and merges.
-- **CI.** I51 (#1742) installed progress reporting. #1757 installed seventeen study jobs and four roots shares. Observe queue delay alongside execution before changing either. Preserve one integration queue and CHECKS rule 5.
+[CA38 review](REVIEW-AGDA-CA38.md) and [CA39 briefs](TASK-AGDA-CA39.md#dispatch) from #1761 cover the preceding dispatch.
 
 ## Checkpoint after CA37
 
@@ -68,7 +72,7 @@ Use this page to resume independent review of the Cubical Agda (CA) stream of CL
 
 ## Checkpoint after CA24
 
-Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca38) for dispatch.
+Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca39) for dispatch.
 
 ## Starting a fresh conversation
 
