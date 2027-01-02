@@ -1,0 +1,8 @@
+# Step CA39B. ../gate.py explains the kinds.
+driver	ca39b/Main.agda	--cubical-compatible	CA39B.Program as a program, for ca39b/run.py
+library	ca39b/ca39b.agda-lib	name: cleap-agda-ca39b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA39B/Caller.agda	--safe --cubical-compatible
+core-root	clients/CA39B/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA39B/Program.agda	--safe --cubical-compatible	the route and reply comparison with CA38B, as text
+core-root	clients/CA39B/Stops.agda	--safe --cubical-compatible
+refused	test/refused/CA39B/ZeroStop.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

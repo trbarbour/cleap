@@ -1,0 +1,6 @@
+# CA39B verified core. Relative to agda/.
+clients/CA39B/Caller.agda
+clients/CA39B/Controls.agda
+clients/CA39B/Stops.agda
+# Executable support: clients/CA39B/Program.agda
+# Outside the audit classes: ca39b/Main.agda

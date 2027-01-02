@@ -1,8 +1,8 @@
 # Readers' log for the desk sessions
 
-What **people** did with [the first](../lu6/TRY.md) or [the second](TRY.md) desk session, or with an exercise: [a choice](../lu9/CHOICE.md), [fix the request, or change the input](../lu10/FIX.md), [two alternatives at once](../lu11/TOGETHER.md) or [your own first query](../lu12/OWN.md), which has [a shorter form](../lu12/FEEDBACK.md). Runs by a script or by Claude don't belong here: they are in the reports of steps LU6 to LU12.
+What **people** did with [the first](../lu6/TRY.md) or [the second](TRY.md) desk session, or with an exercise: [a choice](../lu9/CHOICE.md), [fix the request, or change the input](../lu10/FIX.md), [two alternatives at once](../lu11/TOGETHER.md), [your own first query](../lu12/OWN.md), [the nearest change](../lu13/NEAREST.md) or [from an explanation to a repair](../lu14/REPAIR.md). The last three use [a shorter form](../lu12/FEEDBACK.md). Runs by a script or by Claude don't belong here: they are in the reports of steps LU6 to LU14.
 
-**No reader yet** (30 December 2026).
+**No reader yet** (2 January 2027).
 
 An entry can be rough, and an unfinished session is as useful as a finished one. Please leave out names, addresses and anything else that is private: this repository is public. "A reader who knows Lean but not CLeaP" is enough.
 
