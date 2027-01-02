@@ -1,0 +1,5 @@
+# Step REP221 (doc/TASK-LEAN-AFTER-1702.md): one choice whose faces are all possible, but not together.
+Cleap/Bridge/REP221Known.lean
+Cleap/Tests/REP221Data.lean
+Cleap/Tests/REP221Faces.lean
+Cleap/Tests/REP221Whole.lean
