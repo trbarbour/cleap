@@ -200,9 +200,16 @@ def own() -> list[Ask]:
     for name, body in VAIN.items():
         d = declared(name, "n", body)
         out += [asked(d, "vain", (n,), v, x) for n, v, x in ((3, None, None), (3, 4, None), (12, None, "n"), (4, 3, "n"))]
-    first = out[-len(VAIN) * 4].query
-    helped = Declared(first.name, UNDER + first.lean)
-    return [dataclasses.replace(a, query=helped) if a.query is first else a for a in out]
+    return out
+
+
+def helped(rs: list[Any]) -> list[Any]:
+    """With `under` in front of the first query that may need it."""
+    first = next((r.query for r in rs if r.key.startswith("vain ")), None)
+    if first is None:
+        return rs
+    with_ = Declared(first.name, UNDER + first.lean)
+    return [dataclasses.replace(r, query=with_) if r.query is first else r for r in rs]
 
 
 def processes(out: Path, before: Path, name: str, rs: list[Any], order: tuple[str, ...], rounds: int) -> dict[str, dict[str, list[list[int]]]]:
@@ -238,12 +245,12 @@ def main(args: list[str]) -> None:
         case ["time", directory, before]:
             out, ok = Path(directory).resolve(), True
             out.mkdir(parents=True, exist_ok=True)
-            slower(processes(out, Path(before).resolve(), "own", own(), ORDER, 2))
+            slower(processes(out, Path(before).resolve(), "own", helped(own()), ORDER, 2))
         case ["again", directory, before, *keys] if keys:
             out, ok = Path(directory).resolve(), True
             out.mkdir(parents=True, exist_ok=True)
             mine = {a.key: a for a in own()}
-            slower(processes(out, Path(before).resolve(), "again", [mine.get(k) or STUDY.keyed(k) for k in keys], ORDER * 2, 5))
+            slower(processes(out, Path(before).resolve(), "again", helped([mine.get(k) or STUDY.keyed(k) for k in keys]), ORDER * 2, 5))
         case _:
             sys.exit(__doc__)
     if not ok:

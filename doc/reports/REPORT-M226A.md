@@ -2,7 +2,7 @@
 
 2 January 2027 · decision: Tim, 2 January, "Add it" · study: `doc/reports/REPORT-M226.md` · base: step M226 (PR 1773) · trace: `doc/trace/M226A.md`
 
-@@LEAD@@
+**`#logic_neg_find` now answers such queries by itself: for the games evening of `scripts/lu13/NEAREST.md`, 5 seats for 14 players and 8 for 16.** Of 5,870 earlier requests 473 have another reply, and each of these is a full answer now. No answer was lost and none is wrong. An answer about a `match` takes 0.2 to 2.0 seconds, 0.7 in the middle. The open reply of before took 0.2 to 0.5. A request that isn't answered better is more than 100 ms slower in one query only, which was made for that.
 
 ## What changed
 
@@ -10,7 +10,7 @@
 
 1. as it was written;
 2. with the unknowns, guards and choices of its names in front (steps M202A and M211A);
-3. **new: with a case for 0 and one for a successor, for each number that it matches on** (`M226Number.split`). This is tried only if the query matches on a number and has at most eight cases.
+3. **new: with a case for 0 and one for a successor, for each number that it matches on** (the cases of step M226). This is tried only if the query matches on a number and has at most eight cases.
 
 The graph, the table and the other commands are as before. The public `#logic_graph` is enough.
 
@@ -67,9 +67,31 @@ The queries of step M226, now through the public `#logic_graph` and `#logic_neg_
 
 ## Time
 
-@@TIME@@
+Step M226's checkout, where the command is that of main, and this one: four processes in the order before, after, after, before, two rounds in each, nothing else running. Medians of all rounds, ms.
+
+| Requests | Number | Before: middle, ninth tenth, longest | Now |
+| --- | ---: | ---: | ---: |
+| Queries with a `match` (12 of seed 13) | 58 | 247, 490, 520 | 683, 1,303, 2,001 |
+| Step M217's sample, a change | 149 | 519, 1,209, 1,462 | 511, 854, 904 |
+| Step M217's sample, plain | 46 | 158, 281, 466 | 152, 226, 509 |
+| Cases made in vain | 20 | 256, 578, 585 | 322, 630, 716 |
+
+**More than 100 ms slower are 63 requests, and 61 of them were open before and are complete now.**
+
+- 47 of the 58 with a `match`: 106 to 1,493 ms more. The slowest, `q13_6`, has six cases and asks for a change. It takes 2.0 seconds, before 0.5.
+- 14 of step M217's sample: 108 to 286 ms more. 54 requests of that sample are complete now. Of these 32 are faster, by up to 610 ms, since the table isn't asked any more.
+- **Two get nothing for it.** In `vain inside` one way is a number and the other a `match` on a recursion that no reader reads. Asked again, in eight processes, five rounds in each:
+
+| Request | Before | Now |
+| --- | ---: | ---: |
+| at 12, any, a change | 310 | 441 |
+| at 4, for 3, a change | 534 | 699 |
+
+Requests that have the same reply as before differ by less than 75 ms in step M217's sample. A query with sixteen cases takes as long as before.
 
 ## Limits
+
+- **First unmet obligation: a predecessor has no name.** It shows as `unknown 2`, although the definition calls it `rest`. Only the definition's text has that name, not the query that is kept.
 
 - At most eight cases. Cases that their guards exclude count too. Such a query has the reply of before.
 - A `match` on a name or sum that may have no number, as in the two queries above.
