@@ -104,13 +104,18 @@ alternative 2 of 2, since these can't hold together:
 
 ## One way that Lean can't read
 
-Now there is an offer: up to four boxes of 10, and one of them is free. The result is the number of boxes that you pay for. It is written with a `match`: zero boxes stay zero, and of `y + 1` boxes you pay for `y`.
+Now there is an offer: up to four boxes of 10, and every second one is free. The result is the number of boxes that you pay for. It is written as a function that calls itself: `half` takes two boxes away, counts one, and goes on with the rest. Lean doesn't look into such a function.
 
 ```sh
 cat >> "$work/Boxes.lean" <<'LEAN'
+@[logic] def half : N → N
+  | .zero => .zero
+  | .succ .zero => .succ .zero
+  | .succ (.succ rest) => .succ (half rest)
+
 @[logic] def offer : N :=
   let size : N := free; let x : N := free
-  atom!(1 ≤ x) &> ((atom!(6 * x = size) &> atom!(x ≤ 3) &> x) <|> (atom!(10 * x = size) &> atom!(x ≤ 4) &> (match x with | .zero => x | .succ y => y)))
+  atom!(1 ≤ x) &> ((atom!(6 * x = size) &> atom!(x ≤ 3) &> x) <|> (atom!(10 * x = size) &> atom!(x ≤ 4) &> half x))
 
 #logic_graph offer public size
 #logic_neg_table offer rules [guardAtom, letFree, guardsClash, alternatives]
@@ -260,7 +265,7 @@ Now it is settled: 7 hours less is the nearest change. The line gave one half of
 
 1. For the count 2, which size is the nearest to 8? And for the count 5? Predict both, then ask, and check a proposal by asking again.
 2. Ask the offer for 8 things. One way is still unread. Why can Lean say no this time, and who says it?
-3. Write the offer so that Lean can read it. *Hint: let `paid` be a number of its own, with the rule `paid + 1 = x`.* Then ask for 20 again, and how `size` has to change for 25.
+3. Write the offer so that Lean can read it. *Hint: let `paid` be a number of its own, with the rules `x ≤ 2 * paid` and `2 * paid ≤ x + 1`.* Then ask for 20 again, and how `size` has to change for 25.
 4. Is 4 excluded by the order's table for the same inputs, and what is said about 3 then?
 5. Look at your five predictions again. Which were wrong, and which word in the reply would have told you?
 

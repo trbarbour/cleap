@@ -175,17 +175,20 @@ certified: this value is excluded
 
 Each need alone is met by one bag, but not by the same bag. The green bag has too few apples (guard 1), and the red one too few pears (guard 2). **So the reason needs both guards**, and no single one is to blame.
 
-Then comes a line that you haven't seen with the loose fruit:
+Then Lean says how far that goes, and this time it names two guards:
 
 ```text
-how much is excluded isn't said (fibreCover): the evidence goes over the numbers that give this one value, so it is about no other
+how much is excluded: no result is 1 or less
+by guards 1 and 2 alone:
+  guard 1: 2 ≤ 2·red + green
+  guard 2: 2 ≤ red + 2·green
 ```
 
 | With one guard | With two guards |
 | --- | --- |
-| `no result is 3 or less`, `by guard 1 alone` | `how much is excluded isn't said` |
-| The guard alone excludes this result, and with it every smaller one | Lean went through the ways to get this one result, and each fails for its own reason |
-| `certified` | `certified`, and just as certain |
+| `by guard 1 alone` | `by guards 1 and 2 alone` |
+| The guard excludes the result by itself | Each guard by itself allows the result. Added up they say that 4 pieces have to fit, and a bag holds 3 |
+| To repair it, this guard has to change | Changing either need can repair it |
 
 ## Repair it again
 
@@ -292,7 +295,7 @@ One was really excluded, and the other has a result.
 Guess, and then ask Lean.
 
 1. You keep 6 apples and 3 bags, and change `pears` instead. To how many pears do you go down? Check the nearer number too.
-2. You keep 6 apples and 5 pears. The evidence for 3 bags says nothing about 2 or 4. What do you expect for each?
-3. Find needs for which 3 bags are too few because of **one guard alone**. What does the line about `how much is excluded` say then?
+2. You keep 6 apples and 5 pears. Ask `#logic_neg_show (explaining)` about 3 bags. What does its evidence say about 2 bags, and what about 4? What is true of 4?
+3. Find needs for which 3 bags are too few because of **one guard alone**. What do the lines from `how much is excluded` on say then?
 
 Compare with [the answers](ANSWERS.md).

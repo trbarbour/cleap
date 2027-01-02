@@ -51,3 +51,5 @@ Tim chose that the command reads such a name also before a choice. So the page's
 | "When Lean can't help" | a third way to play is a `match`, which Lean still doesn't read. Written as a rule with one more unknown, it is read, and repaired |
 
 Sections 1 to 4 describe the page before this change. All 78 steps of `scripts/lu8/session.py` give their printed replies, and no other page needed a change.
+
+**Later (2 January 2027):** since step M226A Lean reads a `match` on a number. So that Lean still can't read one way to play, the page now uses a function that calls itself: everybody brings a friend.

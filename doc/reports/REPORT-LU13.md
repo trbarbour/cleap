@@ -35,3 +35,5 @@ Two teams play, or three teams of which one person is the referee. The second wa
 ## 3. What is open
 
 **A first reader**, for this page or any earlier one. Notes go on step LU12's form, `scripts/lu12/FEEDBACK.md`. The tutorial and the first session don't point to this page, since the brief asks for a private extension.
+
+**Later (2 January 2027):** since step M226A Lean reads a `match` on a number. So that the second way stays open, the page now uses a function that calls itself, with the same replies as before.

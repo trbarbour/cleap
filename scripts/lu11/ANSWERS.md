@@ -61,7 +61,7 @@ This no is as good as any other. Read what comes after `asked the query's table`
 cat >> "$work/Boxes.lean" <<'LEAN'
 @[logic] def plain : N :=
   let size : N := free; let x : N := free; let paid : N := free
-  atom!(1 ≤ x) &> ((atom!(6 * x = size) &> atom!(x ≤ 3) &> x) <|> (atom!(10 * x = size) &> atom!(x ≤ 4) &> atom!(paid + 1 = x) &> paid))
+  atom!(1 ≤ x) &> ((atom!(6 * x = size) &> atom!(x ≤ 3) &> x) <|> (atom!(10 * x = size) &> atom!(x ≤ 4) &> atom!(x ≤ 2 * paid) &> atom!(2 * paid ≤ x + 1) &> paid))
 
 #logic_graph plain public size
 #logic_neg_table plain rules [guardAtom, letFree, guardsClash, alternatives]
