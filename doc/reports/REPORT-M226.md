@@ -70,7 +70,7 @@ The rules were written first. The truth is a loop over all values, which knows n
 
 ## 6. What I propose
 
-`#logic_neg_find` could read a query so by itself, as it does with step M211's `each`: first as it was written, and with its cases only if that reads more. `same_split` is what its replies would need. Queries with a `match` on a number are natural, and a page for readers already has one. This changes a public command, so it is Tim's choice. The time it takes should be measured before it lands.
+`#logic_neg_find` could read a query so by itself, as it does with step M211's `each`: first as it was written, and with its cases only if that reads more. `same_split` is what its replies would need. Queries with a `match` on a number are natural, and a page for readers already has one. This changes a public command, so it is Tim's choice. The time it takes should be measured before it lands. **Tim chose "Add it" on 2 January: step M226A, `doc/reports/REPORT-M226A.md`.**
 
 ## 7. Limits
 

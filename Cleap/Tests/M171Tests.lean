@@ -55,7 +55,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := extra) odd.replyAny (Request.any (odd.input 8)) run
 
-/-! Where nothing is said about a change: there is a result, and a query that isn't read. A requested value is kept, and has a line of its own (step M188A). `lo ≤ x` and `x ≤ 3` fail at 5, but **no number is offered from them alone**. -/
+/-! Where nothing is said about a change: there is a result. A requested value is kept, and has a line of its own (step M188A). Last, a query with a `match`: step M171's search doesn't read it, and the command does since step M226A, by its two cases. -/
 /--
 info: has a result: 36, with x = 3
 size: no change is needed
@@ -74,10 +74,18 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := needMon) direct.reply (Request.value (direct.input 8) (.ofNat 11)) run
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
-cuts of the round, beside the outcome: budget cut at stage 2
-lo: how it has to change isn't read for this query
+info: no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 1: x ≤ 0
+  guard 2: 5 ≤ x
+alternative 2 of 2, since these can't hold together:
+  guard 2: 5 ≤ x
+  guard 3: x ≤ 3
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 2: number 1 is 0
+  alternative 2 of 2: number 1 is a successor
+lo: exactly 2 less is enough (3), by alternative 2 of 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find (changing := lo) partly.replyAny (Request.any (partly.input 5)) run

@@ -1,0 +1,7 @@
+driver	ca39k/Main.agda	--cubical-compatible	Print CA39K.Program replies for the final publication comparison
+library	ca39k/ca39k.agda-lib	name: cleap-agda-ca39k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA39K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA39K/Final.agda	--safe --cubical-compatible
+support-root	clients/CA39K/Program.agda	--safe --cubical-compatible	Driver support using CA38L.Program for lawful forcing and printing
+core-root	clients/CA39K/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA39K/Unchanged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

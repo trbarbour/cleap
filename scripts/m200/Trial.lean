@@ -48,7 +48,7 @@ def exacts : Option Second → List Nat
   | _ => []
 
 def said : M144Stops.Reply → String
-  | .done (.direct (.yes ..)) | .done (.choice (.yes ..)) => "yes"
+  | .done (.direct (.yes ..)) | .done (.choice (.yes ..)) | .done (.cases _ (.yes ..)) => "yes"
   | .done (.table ..) => "table"
   | .done _ => "no"
   | _ => "stopped"

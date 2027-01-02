@@ -28,9 +28,9 @@ The page scripts/lu13/NEAREST.md asks these two questions. Two teams play, or th
 
 /--
 info: Cleap.Tests.M226Tests.games: a graph with a case for each value
-alternative 1 of 3: alternative 1 of 2
-alternative 2 of 3: alternative 2 of 2, number 1 is 0
-alternative 3 of 3: alternative 2 of 2, number 1 is a successor
+alternative 1 of 3: alternative 1 of the query's 2
+alternative 2 of 3: alternative 2 of the query's 2, number 1 is 0
+alternative 3 of 3: alternative 2 of the query's 2, number 1 is a successor
 -/
 #guard_msgs in
 #m226_graph games public seats
@@ -449,9 +449,9 @@ The second way is a product, which no reader reads. It stays open, and nothing i
 
 /--
 info: Cleap.Tests.M226Tests.partly: a graph with a case for each value
-alternative 1 of 3: alternative 1 of 2, number 1 is 0
-alternative 2 of 3: alternative 1 of 2, number 1 is a successor
-alternative 3 of 3: alternative 2 of 2
+alternative 1 of 3: alternative 1 of the query's 2, number 1 is 0
+alternative 2 of 3: alternative 1 of the query's 2, number 1 is a successor
+alternative 3 of 3: alternative 2 of the query's 2
 -/
 #guard_msgs in
 #m226_graph partly public limit

@@ -12,7 +12,7 @@ and a result that is there is thrown away.
 * `run_within`: **the bound for the whole fast way**, with every search, every check and all that they are over. `three_quarters`: where nothing is over, the fast way leaves the table a quarter of the whole limit, whatever is found.
 * `search`, `answer`, `respond`: a private copy of the command with the allowance as a parameter, and a note of what each part costs. With `left` it is meant to be the command before step M197A.
 
-`#logic_neg_find` had `share` from step M197A, by Tim's choice of 31 December 2026, and has `M220Spare.spare` since step M220A, in its own code (`M178Find.one`). Since step M212 this copy also makes the command's second reading (step M202A) and has its words, so with `M220Spare.spare` it is meant to be the command. No command reads this module.
+`#logic_neg_find` had `share` from step M197A, by Tim's choice of 31 December 2026, and has `M220Spare.spare` since step M220A, in its own code (`M178Find.one`). Since step M212 this copy also makes the command's later readings (steps M202A, M211A and M226A) and has its words, so with `M220Spare.spare` it is meant to be the command. No command reads this module.
 -/
 
 namespace Cleap.Bridge.M197Found
@@ -207,7 +207,7 @@ inductive Piece where
   | found (i : Nat)
   | joint
   | single (i : Nat)
-  /-- The second reading of the query. -/
+  /-- A later reading of the query. -/
   | reading
   | table
   deriving Repr, DecidableEq
@@ -271,8 +271,8 @@ def one (note : Note) (checked : {α : Type} → MetaM α → MetaM α) (watch :
       if let some w ← check do confirms? kernel (← q.claimYes i us r) then throwThe First ⟨w, .check, []⟩
       return .inr (us, r)
 
-/-- `M178Find.search`, with both rounds. -/
-def search (r : Rule) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : MetaM (Option (Question MetaM × List (Option Way))) := pure none) : ExceptT First MetaM Choice := do
+/-- `M178Find.search`, with each of its rounds. -/
+def search (r : Rule) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : List (List (Option Way) → MetaM (Option (Question MetaM × List (Option Way)))) := []) : ExceptT First MetaM (List String × Choice) := do
   let fast ← readThe Core.Context
   -- What the pieces were over, which only a `Rule` asks for.
   let over ← IO.mkRef 0
@@ -292,21 +292,24 @@ def search (r : Rule) (note : Note) (watch : Watch) (q : Question MetaM) (lim : 
         let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (one note checked watch q lim all i w)
         before := before + 1
         match ← (liftM tried : ExceptT First MetaM _) with
-        | .ok (.inr (us, n)) => return .inl (.yes i ws.length w.names us n)
+        | .ok (.inr (us, n)) => return .inl (.yes i todo.length w.names us n)
         | .ok (.inl l) => parts := parts ++ [.no l]
         | .error f => parts := parts ++ [.open f]
     return .inr parts
   let mut q := q
+  let mut ws := ws
   let mut parts : List Part := []
   match ← round q (ws.map fun w => w.elim (.inl .unread) .inr) with
-  | .inl c => return c
+  | .inl c => return (q.cases, c)
   | .inr ps => parts := ps
-  if ws.any Option.isNone then
-    let read : MetaM (Except First (Option (Question MetaM × List (Option Way)))) := withPart remaining ws.length ws.length <| noted note .reading ws.length (ending fun x => if x.isSome then "more" else "nothing") fun _ => (within (fun r => return ⟨.spent r, .request, []⟩) more).run
+  for next in more do if ws.any Option.isNone then
+    let read : MetaM (Except First (Option (Question MetaM × List (Option Way)))) := withPart remaining ws.length ws.length <| noted note .reading ws.length (ending fun x => if x.isSome then "more" else "nothing") fun _ => (within (fun r => return ⟨.spent r, .request, []⟩) (next ws)).run
     if let .ok (some (q', ws')) ← (liftM read : ExceptT First MetaM _) then
       q := q'
-      match ← round q (((ws.zip parts).zip ws').map fun ((w, p), w') => M178Find.again w p w') with
-      | .inl c => return c
+      let known := ws.zip parts
+      ws := ws'
+      match ← round q (ws.map (M178Find.again known)) with
+      | .inl c => return (q.cases, c)
       | .inr ps => parts := ps
   let checked (piece : Piece) (all : Nat) (c : MetaM Claim) : MetaM (Option First) := noted note piece all (fun | none => "accepted" | some f => f.text) fun kernel => do
     match ← (within (ε := First) (fun s => return ⟨.spent s, .check, []⟩) do watch .check; confirms? kernel (← c)).run with
@@ -315,16 +318,18 @@ def search (r : Rule) (note : Note) (watch : Watch) (q : Question MetaM) (lim : 
   let nos := parts.filterMap fun | .no l => some l | .open _ | .unread => none
   if nos.length = ws.length then
     if let some f ← (liftM (withPart remaining ws.length ws.length (checked .joint ws.length (q.claimNo nos))) : ExceptT First MetaM _) then throwThe First f
-    return q.no nos
+    return (q.cases, q.no nos)
   let told ← parts.zipIdx.mapM fun (p, i) => do
     let .no l := p | return p.text q i ws.length
     return ((← checked (.single i) 0 (q.claimPart i l)).elim p .open).text q i ws.length
-  throwThe First ⟨.alternatives told, .search, []⟩
+  throwThe First ⟨.alternatives ((if q.cases.isEmpty then [] else [NegFind.casesText q.cases]) ++ told), .search, []⟩
 
 /-- `NegFind.answer` for a query with a choice. Any other request isn't one for this step. -/
 def answer (r : Rule) (note : Note) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Reply := do
   match ← within (fun s => return ⟨.spent s, .request, []⟩) (do watch .request; problem a) with
-  | .ok (.choice t k m ws) => return .choice (← search r note watch (NegFind.question t k m) lim ws (NegFind.more a t k ws))
+  | .ok (.choice t k m ws later) =>
+    let (cases, c) ← search r note watch (NegFind.question t k m) lim ws (later.map (NegFind.more a k))
+    return if cases.isEmpty then .choice c else .cases cases c
   | .ok (.plain ..) => throwError "a query without a choice"
   | .error w => throwThe First ⟨w, .request, []⟩
 

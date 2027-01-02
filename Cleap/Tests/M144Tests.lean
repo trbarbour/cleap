@@ -154,7 +154,7 @@ def outcome (e : Term) (lim : M92Joint.Limits) (at_ : Stage) (what : Trouble) (u
   let x : MetaM String := do
     match ← under (reply a lim (watch := watch)) with
     | .done (.direct _) => return "direct"
-    | .done (.choice _) => return "an alternative's"
+    | .done (.choice _) | .done (.cases ..) => return "an alternative's"
     | .done (.table w ..) => return s!"the table's reply, since {w.text}"
     | .both f s => return s!"both: {f.text} | {s.limit.text}, while {s.stage.text}, {if s.cuts.isSome then "with" else "without"} cuts"
   let said ← fresh (token? := token) fun c s => fun c' s' => do

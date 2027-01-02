@@ -1,11 +1,11 @@
 import Cleap.Bridge.Binder
 import Cleap.Bridge.M225Graph
-import Cleap.Bridge.M226Number
+import Cleap.Bridge.M226Cases
 
 /-!
 # Cleap.Bridge.M226Graph: the graph of a query with a case for each number that it matches on (step M226, an experiment)
 
-doc/TASK-LEAN-AFTER-1702.md M226; doc/reports/REPORT-M226.md. `#logic_graph` accepts a `match` on a number, but no reader of the "no result" proofs reads one. `#m226_graph` is private. It is step M225's command with another body:
+doc/TASK-LEAN-AFTER-1702.md M226; doc/reports/REPORT-M226.md. `#logic_graph` accepts a `match` on a number, and `#logic_neg_find` reads it with its cases since step M226A, but the table doesn't. `#m226_graph` is private. It is step M225's command with another body:
 
 ```
 #m226_graph games public seats
@@ -41,33 +41,19 @@ open Cleap.Bridge.GraphGen (refuseG)
 
 def cmd : Name := .mkSimple "#m226_graph"
 
-/-- As pairs of numbers, which the command reads back. -/
-def codes (ps : List (List Step)) : List (List (Nat × Nat)) := ps.map (·.map fun | .way i n => (i, n) | .zero => (0, 0) | .succ => (1, 0))
-
-def decode : Nat × Nat → Step
-  | (0, 0) => .zero
-  | (_, 0) => .succ
-  | (i, n) => .way i n
-
 /-- How each case of the graph came about. -/
 def steps {Γ : Ctx} {a : Ty} (e : Tm Γ a) : List (List Step) := (cases (inputs Γ) most [] (name e)).map (·.1)
 
-/-- The path in words. Its numbers are counted in the order in which they are taken, which is from the outside. -/
-def text (p : List Step) : String := ", ".intercalate (go 1 p) where
-  go : Nat → List Step → List String
-    | _, [] => []
-    | k, .way i n :: p => s!"alternative {i + 1} of {n}" :: go k p
-    | k, .zero :: p => s!"number {k} is 0" :: go (k + 1) p
-    | k, .succ :: p => s!"number {k} is a successor" :: go (k + 1) p
+def codes {Γ : Ctx} {a : Ty} (e : Tm Γ a) : List (List (Nat × Nat)) := (steps e).map (·.map M226Cases.code)
 
 /-- **`#m226_graph q public x y …`.** -/
 def numbers : M225Graph.Way TermElabM where
   cmd := cmd
   draw := ``split
   legend q written := do
-    let some paths ← NegFind.read? (List (List (Nat × Nat))) (← mkAppM ``codes #[← mkAppM ``steps #[written]]) | refuseG cmd m!"the alternatives of `{q}` couldn't be read"
-    let paths := paths.map (·.map decode)
-    return (paths.length, "\n".intercalate (paths.zipIdx.map fun (p, i) => s!"{NegFind.alternativeText i paths.length}: {if p.isEmpty then "the query" else text p}"))
+    let some paths ← NegFind.read? (List (List (Nat × Nat))) (← mkAppM ``codes #[written]) | refuseG cmd m!"the alternatives of `{q}` couldn't be read"
+    let paths := paths.map (·.map M226Cases.decode)
+    return (paths.length, "\n".intercalate (paths.zipIdx.map fun (p, i) => s!"{NegFind.alternativeText i paths.length}: {if p.isEmpty then "the query" else M226Cases.text p}"))
   source q src split := do
     let id (n : Name) : Ident := mkCIdent (q ++ n)
     let stated ← `(∀ u, Cleap.Bridge.Graph.PEnvTotal $(id `sel) u → ∀ v, Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) u v ↔ Cleap.Source.Total v ∧ Cleap.Bridge.Graph.Fixed $(id `sel) u .nil $src v)
