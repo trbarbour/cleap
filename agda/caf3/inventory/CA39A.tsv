@@ -1,0 +1,8 @@
+# Step CA39A. All six roots are verified core.
+core-root	clients/CA39A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA39A/Count.agda	--safe --cubical-compatible
+core-root	clients/CA39A/Depth.agda	--safe --cubical-compatible
+core-root	clients/CA39A/Minimum.agda	--safe --cubical-compatible
+core-root	clients/CA39A/Thirty.agda	--safe --cubical-compatible
+core-root	clients/CA39A/Two.agda	--safe --cubical-compatible
+refused	test/refused/CA39A/NoGuard.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
