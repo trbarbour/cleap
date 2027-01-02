@@ -1,0 +1,56 @@
+  1 wrong evidence: refused, reason not read -> refused, reason not read
+ 22 wrong evidence: refused, with a reason -> refused, with a reason
+  2 wrong evidence: undecided -> undecided
+  4 right evidence: accepted -> accepted
+  8 right evidence: undecided -> undecided
+request, ms before, ms after, ratio
+right-1	13.3	13.5	1.015
+first-1	24.0	24.5	1.022
+second-1	33.1	33.9	1.023
+end-1	34.4	35.8	1.040
+right-2001	224.7	228.5	1.017
+first-2001	242.9	240.7	0.991
+second-2001	244.6	248.3	1.015
+end-2001	247.9	248.7	1.003
+right-5001	499.5	506.1	1.013
+first-5001	501.2	528.1	1.054
+second-5001	514.8	528.8	1.027
+end-5001	516.1	626.2	1.213
+right-7001	495.1	597.3	1.206
+first-7001	501.4	618.4	1.233
+second-7001	511.2	644.4	1.260
+end-7001	505.9	650.6	1.286
+right-20001	496.1	519.8	1.048
+first-20001	505.3	624.5	1.236
+second-20001	522.9	691.4	1.322
+end-20001	553.9	700.8	1.265
+right-1000000001	515.6	675.3	1.310
+first-1000000001	515.3	718.5	1.394
+second-1000000001	533.1	686.8	1.288
+end-1000000001	516.9	545.1	1.055
+chain-100	108.3	143.9	1.328
+chainbad-100	439.2	447.1	1.018
+chain-400	454.7	457.4	1.006
+chainbad-400	1938.6	1928.6	0.995
+stop-chain-50	632.9	641.3	1.013
+stop-chainbad-50	714.2	727.2	1.018
+stop-chain-100	892.4	914.5	1.025
+stop-chainbad-100	1140.2	1146.3	1.005
+stop-value	542.1	538.6	0.993
+computed-right-5001	533.3	704.8	1.321
+computed-first-5001	540.4	794.3	1.470
+beats-right	93.6	127.1	1.358
+beats-first	92.0	132.4	1.440
+end-5001: more than 100 ms longer
+right-7001: more than 100 ms longer
+first-7001: more than 100 ms longer
+second-7001: more than 100 ms longer
+end-7001: more than 100 ms longer
+first-20001: more than 100 ms longer
+second-20001: more than 100 ms longer
+end-20001: more than 100 ms longer
+right-1000000001: more than 100 ms longer
+first-1000000001: more than 100 ms longer
+second-1000000001: more than 100 ms longer
+computed-right-5001: more than 100 ms longer
+computed-first-5001: more than 100 ms longer
