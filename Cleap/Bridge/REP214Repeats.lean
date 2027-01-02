@@ -3,14 +3,16 @@ import Cleap.Bridge.REP203Three
 /-!
 # Cleap.Bridge.REP214Repeats: how often a list can be absent (step REP214)
 
-doc/trace/REP214.md; results in doc/reports/REPORT-REP214.md. A table lacks the lists `gone`, which need not differ. No search is used here,
-and the number of fields is free.
+doc/trace/REP214.md; results in doc/reports/REPORT-REP214.md. A table lacks the lists `gone`, which need not differ. No
+search is used here, and the number of fields is free.
 
-* **`count_le`**: if no absent list has the field `y`, a list with `k` fields is absent at most `k / 2` times. The words that become `w`
-  without `y` have `y` at different places, and no two of these places are neighbours (`apart`).
-* **`crowd`**: the words that become `u` without `x`, and the absent lists that do, are at most `u.length + 2` different ones.
+* **`count_le`**: if no absent list has the field `y`, a list with `k` fields is absent at most `k / 2` times. The words
+  that become `w` without `y` have `y` at different places, and no two of these places are neighbours (`apart`).
+* **`crowd`**: the words that become `u` without `x`, and the absent lists that do, are at most `u.length + 2` different
+  ones.
 * **`reversed`**: so two different absent lists with the same three fields are each other's reverse.
-* **`triple_two`**: so at most two absent lists have the same three fields, if some field is in no absent list. **`never_triple`**.
+* **`triple_two`**: so at most two absent lists have the same three fields, if some field is in no absent list.
+  **`never_triple`**.
 -/
 
 namespace Cleap.Trace.Obs.FieldsEnv.REP214
@@ -30,7 +32,8 @@ theorem pair_nodup {β : Type} {a b : β} (h : a ≠ b) : [a, b].Nodup :=
   List.nodup_cons.mpr ⟨fun m => h (List.mem_singleton.mp m), List.nodup_cons.mpr ⟨nofun, List.nodup_nil⟩⟩
 
 /-- **A word is what it is without `y`, with `y` at its place.** -/
-theorem put_pos {y : α} : ∀ {v : List α}, v.Nodup → y ∈ v → v = put y (pos y v) (without y v) ∧ pos y v ≤ (without y v).length
+theorem put_pos {y : α} : ∀ {v : List α}, v.Nodup → y ∈ v → v = put y (pos y v) (without y v) ∧ pos y v ≤
+    (without y v).length
   | [], _, h => nomatch h
   | a :: v, n, h => by
     obtain ⟨na, n⟩ := List.nodup_cons.mp n
@@ -52,9 +55,10 @@ include S
 theorem served {x : α} (hx : x ∈ xs) {u : List α} (hu : u.Nodup) (ou : ∀ z ∈ u, z ∈ xs ∧ z ≠ x) :
     (ws.filter fun v => decide (without x v = u)).length = 1 + serving x u gone := S.quota x hx u hu ou
 
-/-- **The places of `y` in two words that become `w` without `y` aren't neighbours**, if no absent list has `y`: without the field between
-them, the two words are the same. -/
-theorem apart {y : α} (fresh : ∀ g ∈ gone, y ∉ g) {v v' : List α} (hv : v ∈ ws) (hv' : v' ∈ ws) (my : y ∈ v) (my' : y ∈ v')
+/-- **The places of `y` in two words that become `w` without `y` aren't neighbours**, if no absent list has `y`: without
+the field between them, the two words are the same. -/
+theorem apart {y : α} (fresh : ∀ g ∈ gone, y ∉ g) {v v' : List α} (hv : v ∈ ws) (hv' : v' ∈ ws) (my : y ∈ v)
+    (my' : y ∈ v')
     (e : without y v = without y v') : pos y v' ≠ pos y v + 1 := fun h => by
   obtain ⟨p, _⟩ := put_pos (S.nodup v hv) my
   obtain ⟨p', l'⟩ := put_pos (S.nodup v' hv') my'
@@ -89,7 +93,8 @@ theorem apart {y : α} (fresh : ∀ g ∈ gone, y ∉ g) {v v' : List α} (hv : 
     match e : gone.filter fun g => decide (without z g = without z v) with
     | [] => rfl
     | g :: _ =>
-      obtain ⟨hg, d⟩ := List.mem_filter.mp (e ▸ List.mem_cons_self : g ∈ gone.filter fun g => decide (without z g = without z v))
+      obtain ⟨hg, d⟩ := List.mem_filter.mp (e ▸ List.mem_cons_self : g ∈ gone.filter fun g => decide
+          (without z g = without z v))
       exact (fresh g hg (mem_without.mp (of_decide_eq_true d ▸ yv)).1).elim
   have ne : v ≠ v' := fun e => by
     rw [← e] at h p'
@@ -104,7 +109,8 @@ theorem apart {y : α} (fresh : ∀ g ∈ gone, y ∉ g) {v v' : List α} (hv : 
   exact absurd (show 2 ≤ 1 from two) (by decide)
 
 /-- **A list with `k` fields is absent at most `k / 2` times**, if some field is in no absent list. -/
-theorem count_le {y : α} (hy : y ∈ xs) (fresh : ∀ g ∈ gone, y ∉ g) {w : List α} (hw : w ∈ gone) (nw : w.Nodup) (ow : ∀ z ∈ w, z ∈ xs) :
+theorem count_le {y : α} (hy : y ∈ xs) (fresh : ∀ g ∈ gone, y ∉ g) {w : List α} (hw : w ∈ gone) (nw : w.Nodup)
+    (ow : ∀ z ∈ w, z ∈ xs) :
     2 * gone.count w ≤ w.length := by
   have q := served S hy nw fun z hz => ⟨ow z hz, fun e => fresh w hw (e ▸ hz)⟩
   have c : serving y w gone = gone.count w := by
@@ -131,7 +137,8 @@ theorem count_le {y : α} (hy : y ∈ xs) (fresh : ∀ g ∈ gone, y ∉ g) {w :
       obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hk
       exact apart S fresh (mem ha).1 (mem hb).1 (mem ha).2.2 (mem hb).2.2 ((mem ha).2.1.trans (mem hb).2.1.symm) e⟩)
     fun i hi => by
-      have le {a : List α} (ha : a ∈ V) : pos y a ≤ w.length := (mem ha).2.1 ▸ (put_pos (S.nodup a (mem ha).1) (mem ha).2.2).2
+      have le {a : List α} (ha : a ∈ V) : pos y a ≤ w.length := (mem ha).2.1 ▸
+          (put_pos (S.nodup a (mem ha).1) (mem ha).2.2).2
       rcases List.mem_append.mp hi with h | h
       · obtain ⟨a, ha, rfl⟩ := List.mem_map.mp h
         have := le ha
@@ -144,8 +151,10 @@ theorem count_le {y : α} (hy : y ∈ xs) (fresh : ∀ g ∈ gone, y ∉ g) {w :
   omega
 
 /-- **Only so many words become `u` without `x`**: those of the table, and different absent lists `D`. -/
-theorem crowd {x : α} (hx : x ∈ xs) {u : List α} (hu : u.Nodup) (ou : ∀ z ∈ u, z ∈ xs ∧ z ≠ x) (hg : ∀ g ∈ gone, g.Nodup)
-    {D : List (List α)} (nD : D.Nodup) (hD : ∀ d ∈ D, d ∈ gone ∧ without x d = u) : serving x u gone + D.length ≤ u.length + 1 := by
+theorem crowd {x : α} (hx : x ∈ xs) {u : List α} (hu : u.Nodup) (ou : ∀ z ∈ u, z ∈ xs ∧ z ≠ x)
+    (hg : ∀ g ∈ gone, g.Nodup)
+    {D : List (List α)} (nD : D.Nodup)
+        (hD : ∀ d ∈ D, d ∈ gone ∧ without x d = u) : serving x u gone + D.length ≤ u.length + 1 := by
   have q := served S hx hu ou
   have all := length_le_of_nodup (l := (ws.filter fun v => decide (without x v = u)) ++ D)
     (xs := u :: (List.range (u.length + 1)).map (put x · u))
@@ -173,7 +182,8 @@ theorem differ (hg : ∀ g ∈ gone, g.Nodup ∧ ∀ z ∈ g, z ∈ xs) {p q : L
   have D : ∀ d ∈ [p, q], d ∈ gone ∧ without x d = without x p :=
     List.forall_mem_cons.mpr ⟨⟨hp, rfl⟩, List.forall_mem_singleton.mpr ⟨hq, e.symm⟩⟩
   have nD : [p, q].Nodup := pair_nodup ne
-  have c := crowd S ((hg p hp).2 x hx) (without_nodup (hg p hp).1) (without_over (hg p hp).2) (fun g h => (hg g h).1) nD D
+  have c := crowd S ((hg p hp).2 x hx) (without_nodup (hg p hp).1) (without_over (hg p hp).2)
+      (fun g h => (hg g h).1) nD D
   have two := length_le_of_nodup (xs := gone.filter fun g => decide (without x g = without x p)) nD fun d hd =>
     List.mem_filter.mpr ⟨(D d hd).1, decide_eq_true (D d hd).2⟩
   have := without_length (hg p hp).1 hx
@@ -185,7 +195,8 @@ end
 
 set_option linter.unusedSimpArgs false in
 /-- Two words of the same three letters that differ without each letter are each other's reverse. -/
-theorem backwards {p q : List α} (l : p.length = 3) (n : p.Nodup) (s : p.Perm q) (h : ∀ x ∈ p, without x p ≠ without x q) :
+theorem backwards {p q : List α} (l : p.length = 3) (n : p.Nodup) (s : p.Perm q)
+    (h : ∀ x ∈ p, without x p ≠ without x q) :
     q = p.reverse := by
   match p, l with
   | [a, b, c], _ =>
@@ -211,20 +222,25 @@ theorem backwards {p q : List α} (l : p.length = 3) (n : p.Nodup) (s : p.Perm q
     | exact ((List.nodup_cons.mp n').1 (.head _)).elim
     | exact ((List.nodup_cons.mp n').1 (.tail _ (.head _))).elim
     | exact ((List.nodup_cons.mp (List.nodup_cons.mp n').2).1 (.head _)).elim
-    | (refine (ha ?_).elim; simp only [without_same, without_other, ne_eq, ab, ac, bc, ab.symm, ac.symm, bc.symm, not_false_eq_true]; done)
-    | (refine (hb ?_).elim; simp only [without_same, without_other, ne_eq, ab, ac, bc, ab.symm, ac.symm, bc.symm, not_false_eq_true]; done)
-    | (refine (hc ?_).elim; simp only [without_same, without_other, ne_eq, ab, ac, bc, ab.symm, ac.symm, bc.symm, not_false_eq_true]; done)
+    | (refine (ha ?_).elim; simp only [without_same, without_other, ne_eq, ab, ac, bc, ab.symm, ac.symm, bc.symm,
+          not_false_eq_true]; done)
+    | (refine (hb ?_).elim; simp only [without_same, without_other, ne_eq, ab, ac, bc, ab.symm, ac.symm, bc.symm,
+          not_false_eq_true]; done)
+    | (refine (hc ?_).elim; simp only [without_same, without_other, ne_eq, ab, ac, bc, ab.symm, ac.symm, bc.symm,
+          not_false_eq_true]; done)
 
 section
 variable {ws gone : List (List α)} {xs : List α} (S : Lacks ws gone xs) (hg : ∀ g ∈ gone, g.Nodup ∧ ∀ z ∈ g, z ∈ xs)
 include S hg
 
 /-- **Two different absent lists with the same three fields are each other's reverse.** -/
-theorem reversed {p q : List α} (hp : p ∈ gone) (hq : q ∈ gone) (ne : p ≠ q) (l : p.length = 3) (s : p.Perm q) : q = p.reverse :=
+theorem reversed {p q : List α} (hp : p ∈ gone) (hq : q ∈ gone) (ne : p ≠ q) (l : p.length = 3)
+    (s : p.Perm q) : q = p.reverse :=
   backwards l (hg p hp).1 s fun _ hx => differ S hg hp hq ne l hx
 
 /-- **At most two absent lists have the same three fields**, if some field is in no absent list. -/
-theorem triple_two {y : α} (hy : y ∈ xs) (fresh : ∀ g ∈ gone, y ∉ g) {D : List (List α)} (sub : D.Sublist gone) {t : List α}
+theorem triple_two {y : α} (hy : y ∈ xs) (fresh : ∀ g ∈ gone, y ∉ g) {D : List (List α)} (sub : D.Sublist gone)
+    {t : List α}
     (l : t.length = 3) (hD : ∀ d ∈ D, d.Perm t) : D.length ≤ 2 := by
   have nD : D.Nodup := List.nodup_iff_count.mpr fun w => by
     by_cases h : w ∈ D
@@ -239,7 +255,8 @@ theorem triple_two {y : α} (hy : y ∈ xs) (fresh : ∀ g ∈ gone, y ∉ g) {D
     refine length_le_of_nodup (xs := [p, p.reverse]) nD fun d hd => ?_
     by_cases e : p = d
     · exact e ▸ .head _
-    · exact .tail _ (List.mem_singleton.mpr (reversed S hg (sub.subset (.head _)) (sub.subset hd) e ((hD p (.head _)).length_eq.trans l)
+    · exact .tail _ (List.mem_singleton.mpr (reversed S hg (sub.subset (.head _)) (sub.subset hd) e
+          ((hD p (.head _)).length_eq.trans l)
         ((hD p (.head _)).trans (hD d hd).symm)))
 
 end
@@ -271,13 +288,9 @@ theorem never_triple : Never [3, 3, 3, 3, 3, 3, 3] := fun α _ ws xs p q r hx h�
       have := length_le_of_nodup hx fun y hy => Decidable.byContradiction fun n => by
         rw [List.any_eq_true.mpr ⟨y, hy, by rw [decide_eq_false n]; rfl⟩] at e; cases e
       omega
-  have := triple_two S (List.forall_mem_cons.mpr ⟨⟨hp, op⟩, List.forall_mem_cons.mpr ⟨⟨hq, oq⟩, List.forall_mem_singleton.mpr ⟨hr, or⟩⟩⟩)
+  have := triple_two S (List.forall_mem_cons.mpr ⟨⟨hp, op⟩, List.forall_mem_cons.mpr
+      ⟨⟨hq, oq⟩, List.forall_mem_singleton.mpr ⟨hr, or⟩⟩⟩)
     hy (fun g hg h => ny ((all g hg).mem_iff.mp h)) (.refl _) lp all
   exact absurd (show 3 ≤ 2 from this) (by decide)
 
 end Cleap.Trace.Obs.FieldsEnv.REP214
-
-#print axioms Cleap.Trace.Obs.FieldsEnv.REP214.count_le
-#print axioms Cleap.Trace.Obs.FieldsEnv.REP214.reversed
-#print axioms Cleap.Trace.Obs.FieldsEnv.REP214.triple_two
-#print axioms Cleap.Trace.Obs.FieldsEnv.REP214.never_triple
