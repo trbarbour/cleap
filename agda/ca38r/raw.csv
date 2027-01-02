@@ -1,0 +1,694 @@
+round,request,credit,way,elapsed ms,allocated MB
+1,"low overlap, the first 100",40,direct at once,69.386,267.969
+1,12 rings,1000000,"direct at once, with the cap",72.474,325.754
+1,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region, with the cap",145.508,313.538
+1,"containment, the first 100",1000000,"client first, then direct by region, with the cap",54.115,86.358
+1,"as before, unfiltered, the first 100",1000000,"client first, then direct by region",78.239,152.944
+1,family 311,1000000,direct at once,6.418,16.542
+1,"separate regions behind hidden names, the first 100",40,direct at once,106.468,457.738
+1,"separate regions behind hidden names, the first 100",1000000,"direct at once, with the cap",614.952,2638.786
+1,the same with long hidden names,1000000,direct at once,70.008,243.970
+1,"large hidden chains, the first 100",1000000,"client first, then direct by region, with the cap",936.127,4916.471
+1,"containment, the first 100",40,"direct at once, with the cap",35.983,144.273
+1,"as before, unfiltered, the first 100",40,"client first, then direct by region, with the cap",58.028,102.929
+1,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region, with the cap",2574.747,8253.993
+1,"the 3,000 held-out families, the first 100",40,"client first, then direct by region",84.197,149.509
+1,"separate regions in sight, the first 100",40,direct at once,69.330,305.655
+1,"separate regions in sight, the first 100",1000000,"client first, then direct by region",1581.584,2313.003
+1,12 fives in which four share something,1000000,"client first, then direct by region",429.730,750.200
+1,start and stop,0,-,0.658,0.073
+1,12 rings behind long hidden names,1000000,"direct at once, with the cap",131.958,515.631
+1,"repeated images, the first 100",40,"direct at once, with the cap",30.015,134.474
+1,"containment, the first 100",1000000,direct at once,41.980,169.191
+1,12 fives in which four share something,1000000,direct at once,82.587,385.842
+1,"as before, unfiltered, the first 100",1000000,direct at once,27.925,110.383
+1,"repeated images, the first 100",1000000,"client first, then direct by region, with the cap",94.234,310.780
+1,the same with long hidden names,1000000,"client first, then direct by region",1055.133,5996.064
+1,"the 3,000 held-out families, the first 100",40,"direct at once, with the cap",35.510,129.060
+1,12 rings,1000000,"client first, then direct by region, with the cap",219.430,401.478
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region",6.477,12.826
+1,"the 3,000 held-out families, the first 100",40,direct at once,33.616,129.040
+1,9 blocks that all share something,1000000,"client first, then direct by region",155.505,531.912
+1,"containment, the first 100",40,"client first, then direct by region",37.237,85.081
+1,"separate regions in sight, the first 100",1000000,"direct at once, with the cap",565.295,2664.794
+1,11 blocks that all share something,1000000,"client first, then direct by region",795.991,2853.499
+1,"containment, the first 100",40,"client first, then direct by region, with the cap",37.415,85.107
+1,"separate regions in sight, the first 100",1000000,"client first, then direct by region, with the cap",1569.196,2313.034
+1,12 rings behind long hidden names,1000000,"client first, then direct by region",2062.494,11480.369
+1,"repeated images, the first 100",40,"client first, then direct by region",82.259,272.397
+1,"as before, unfiltered, the first 100",1000000,"direct at once, with the cap",28.749,110.403
+1,"low overlap, the first 100",1000000,"direct at once, with the cap",120.353,514.744
+1,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region",2533.568,8253.962
+1,"large hidden chains, the first 100",40,"client first, then direct by region",757.051,3927.205
+1,"separate regions behind hidden names, the first 100",1000000,direct at once,585.419,2638.752
+1,12 rings,1000000,direct at once,76.525,325.753
+1,12 fives in which four share something,1000000,"client first, then direct by region, with the cap",437.514,750.202
+1,"low overlap, the first 100",40,"direct at once, with the cap",68.628,268.004
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region, with the cap",6.535,12.828
+1,9 blocks that all share something,1000000,"direct at once, with the cap",121.467,446.774
+1,the same with long hidden names,1000000,"client first, then direct by region, with the cap",1065.238,5996.065
+1,"large hidden chains, the first 100",40,direct at once,103.207,465.168
+1,"the 3,000 held-out families, the first 100",1000000,"direct at once, with the cap",49.220,189.108
+1,"as before, unfiltered, the first 100",40,"client first, then direct by region",59.955,103.214
+1,16 fours with a common triple,1000000,"client first, then direct by region, with the cap",61.211,151.813
+1,"large hidden chains, the first 100",1000000,"direct at once, with the cap",117.868,524.248
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,16.255,65.252
+1,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region",147.927,316.308
+1,"low overlap, the first 100",1000000,direct at once,124.820,514.710
+1,11 blocks that all share something,1000000,direct at once,694.476,2627.067
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,"direct at once, with the cap",16.154,65.254
+1,"large hidden chains, the first 100",40,"direct at once, with the cap",103.668,465.191
+1,9 blocks that all share something,1000000,direct at once,121.798,446.772
+1,"low overlap, the first 100",40,"client first, then direct by region",122.849,242.446
+1,"large hidden chains, the first 100",1000000,direct at once,115.685,524.223
+1,"containment, the first 100",1000000,"client first, then direct by region",38.123,86.333
+1,"large hidden chains, the first 100",1000000,"client first, then direct by region",924.663,4926.103
+1,"containment, the first 100",40,direct at once,34.902,144.247
+1,12 rings,1000000,"client first, then direct by region",217.872,401.476
+1,"containment, the first 100",1000000,"direct at once, with the cap",42.151,169.217
+1,12 rings behind long hidden names,1000000,"client first, then direct by region, with the cap",2075.563,11480.371
+1,"low overlap, the first 100",1000000,"client first, then direct by region",290.182,778.204
+1,16 fours with a common triple,1000000,direct at once,20.940,84.987
+1,"repeated images, the first 100",1000000,"client first, then direct by region",97.611,310.756
+1,12 fives in which four share something,1000000,"direct at once, with the cap",79.811,385.844
+1,"separate regions behind hidden names, the first 100",40,"direct at once, with the cap",104.355,457.772
+1,"the 3,000 held-out families, the first 100",1000000,direct at once,47.425,189.086
+1,family 311,1000000,"direct at once, with the cap",5.272,16.543
+1,11 blocks that all share something,1000000,"client first, then direct by region, with the cap",801.728,2853.502
+1,12 rings behind long hidden names,1000000,direct at once,129.345,515.629
+1,"separate regions in sight, the first 100",40,"client first, then direct by region, with the cap",657.379,1203.366
+1,"low overlap, the first 100",1000000,"client first, then direct by region, with the cap",292.642,778.238
+1,"repeated images, the first 100",40,direct at once,30.741,134.449
+1,16 fours with a common triple,1000000,"direct at once, with the cap",21.956,84.989
+1,"as before, unfiltered, the first 100",1000000,"client first, then direct by region, with the cap",73.341,143.987
+1,family 311,1000000,"client first, then direct by region, with the cap",15.521,31.659
+1,9 blocks that all share something,1000000,"client first, then direct by region, with the cap",155.677,531.914
+1,11 blocks that all share something,1000000,"direct at once, with the cap",668.424,2627.070
+1,"separate regions in sight, the first 100",40,"direct at once, with the cap",67.174,305.688
+1,the same with long hidden names,1000000,"direct at once, with the cap",69.581,243.971
+1,"repeated images, the first 100",40,"client first, then direct by region, with the cap",80.483,272.422
+1,"large hidden chains, the first 100",40,"client first, then direct by region, with the cap",734.247,3924.603
+1,16 fours with a common triple,1000000,"client first, then direct by region",62.069,151.811
+1,"as before, unfiltered, the first 100",40,"direct at once, with the cap",23.709,88.370
+1,"as before, unfiltered, the first 100",40,direct at once,23.993,88.351
+1,"repeated images, the first 100",1000000,"direct at once, with the cap",32.329,136.228
+1,"low overlap, the first 100",40,"client first, then direct by region, with the cap",121.644,242.480
+1,"the 3,000 held-out families, the first 100",40,"client first, then direct by region, with the cap",82.967,149.495
+1,"separate regions in sight, the first 100",40,"client first, then direct by region",660.913,1203.334
+1,family 311,1000000,"client first, then direct by region",22.121,31.658
+1,"repeated images, the first 100",1000000,direct at once,31.605,136.202
+1,"separate regions in sight, the first 100",1000000,direct at once,573.624,2664.761
+2,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region",140.782,316.308
+2,"as before, unfiltered, the first 100",40,"client first, then direct by region",55.614,103.214
+2,"as before, unfiltered, the first 100",40,"direct at once, with the cap",22.517,88.370
+2,"large hidden chains, the first 100",1000000,"direct at once, with the cap",109.832,524.248
+2,"low overlap, the first 100",1000000,direct at once,121.474,514.710
+2,the same with long hidden names,1000000,"client first, then direct by region",1041.013,5996.064
+2,"repeated images, the first 100",1000000,"client first, then direct by region",96.333,310.756
+2,"containment, the first 100",1000000,"client first, then direct by region, with the cap",36.656,86.358
+2,12 fives in which four share something,1000000,"client first, then direct by region",436.361,750.200
+2,"containment, the first 100",40,"client first, then direct by region",37.791,85.081
+2,9 blocks that all share something,1000000,"client first, then direct by region, with the cap",159.970,531.914
+2,"the 3,000 held-out families, the first 100",40,"client first, then direct by region, with the cap",85.920,149.495
+2,12 rings,1000000,"client first, then direct by region, with the cap",226.582,401.478
+2,"low overlap, the first 100",40,"client first, then direct by region, with the cap",123.922,242.480
+2,"separate regions in sight, the first 100",1000000,"client first, then direct by region",1593.609,2313.003
+2,16 fours with a common triple,1000000,"client first, then direct by region",63.230,151.811
+2,"separate regions in sight, the first 100",40,"direct at once, with the cap",68.460,305.688
+2,family 311,1000000,"client first, then direct by region",16.029,31.658
+2,"large hidden chains, the first 100",1000000,"client first, then direct by region",918.545,4926.103
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region",6.282,12.826
+2,"separate regions in sight, the first 100",1000000,"client first, then direct by region, with the cap",1584.645,2313.034
+2,family 311,1000000,"direct at once, with the cap",6.384,16.543
+2,"repeated images, the first 100",40,"direct at once, with the cap",30.458,134.474
+2,9 blocks that all share something,1000000,direct at once,120.263,446.772
+2,"the 3,000 held-out families, the first 100",40,"client first, then direct by region",82.141,149.509
+2,11 blocks that all share something,1000000,direct at once,671.275,2627.067
+2,"separate regions behind hidden names, the first 100",1000000,direct at once,584.285,2638.752
+2,"repeated images, the first 100",1000000,"client first, then direct by region, with the cap",98.704,310.780
+2,"large hidden chains, the first 100",1000000,"client first, then direct by region, with the cap",919.687,4916.471
+2,"separate regions in sight, the first 100",1000000,"direct at once, with the cap",563.976,2664.794
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,15.678,65.252
+2,12 rings behind long hidden names,1000000,"client first, then direct by region, with the cap",2076.006,11480.371
+2,"low overlap, the first 100",1000000,"direct at once, with the cap",125.458,514.744
+2,"containment, the first 100",1000000,"direct at once, with the cap",41.712,169.217
+2,"containment, the first 100",1000000,direct at once,42.375,169.191
+2,the same with long hidden names,1000000,"client first, then direct by region, with the cap",1079.501,5996.065
+2,11 blocks that all share something,1000000,"client first, then direct by region",803.671,2853.499
+2,12 rings behind long hidden names,1000000,"client first, then direct by region",2091.652,11480.369
+2,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region, with the cap",2564.911,8253.993
+2,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region, with the cap",192.535,313.538
+2,12 rings behind long hidden names,1000000,direct at once,137.641,515.629
+2,"separate regions behind hidden names, the first 100",40,"direct at once, with the cap",110.308,457.772
+2,"low overlap, the first 100",1000000,"client first, then direct by region",294.818,778.204
+2,"separate regions behind hidden names, the first 100",40,direct at once,105.253,457.738
+2,"large hidden chains, the first 100",40,"client first, then direct by region",770.356,3927.205
+2,"repeated images, the first 100",40,"client first, then direct by region",85.530,272.397
+2,"separate regions behind hidden names, the first 100",1000000,"direct at once, with the cap",588.033,2638.786
+2,"containment, the first 100",40,"client first, then direct by region, with the cap",36.864,85.107
+2,16 fours with a common triple,1000000,"client first, then direct by region, with the cap",60.580,151.813
+2,"containment, the first 100",40,"direct at once, with the cap",35.501,144.273
+2,16 fours with a common triple,1000000,"direct at once, with the cap",31.828,84.989
+2,"repeated images, the first 100",40,direct at once,31.738,134.449
+2,12 fives in which four share something,1000000,"client first, then direct by region, with the cap",438.664,750.202
+2,"repeated images, the first 100",1000000,direct at once,33.491,136.202
+2,family 311,1000000,"client first, then direct by region, with the cap",15.482,31.659
+2,12 rings,1000000,"client first, then direct by region",225.568,401.476
+2,"separate regions in sight, the first 100",40,"client first, then direct by region",692.760,1203.334
+2,11 blocks that all share something,1000000,"direct at once, with the cap",689.515,2627.070
+2,"containment, the first 100",40,direct at once,35.913,144.247
+2,9 blocks that all share something,1000000,"direct at once, with the cap",126.474,446.774
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region, with the cap",6.037,12.828
+2,"as before, unfiltered, the first 100",1000000,"client first, then direct by region",77.654,152.944
+2,"containment, the first 100",1000000,"client first, then direct by region",36.869,86.333
+2,"low overlap, the first 100",40,direct at once,66.626,267.969
+2,"repeated images, the first 100",40,"client first, then direct by region, with the cap",82.725,272.422
+2,the same with long hidden names,1000000,"direct at once, with the cap",68.488,243.971
+2,"repeated images, the first 100",1000000,"direct at once, with the cap",32.398,136.228
+2,"large hidden chains, the first 100",40,"client first, then direct by region, with the cap",746.795,3924.603
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,"direct at once, with the cap",15.921,65.254
+2,"large hidden chains, the first 100",40,"direct at once, with the cap",103.021,465.191
+2,"as before, unfiltered, the first 100",1000000,"direct at once, with the cap",30.275,110.403
+2,12 rings behind long hidden names,1000000,"direct at once, with the cap",133.351,515.631
+2,"separate regions in sight, the first 100",40,"client first, then direct by region, with the cap",667.887,1203.366
+2,"low overlap, the first 100",40,"direct at once, with the cap",65.338,268.004
+2,16 fours with a common triple,1000000,direct at once,22.068,84.987
+2,"separate regions in sight, the first 100",1000000,direct at once,560.720,2664.761
+2,9 blocks that all share something,1000000,"client first, then direct by region",158.347,531.912
+2,"large hidden chains, the first 100",1000000,direct at once,123.270,524.223
+2,11 blocks that all share something,1000000,"client first, then direct by region, with the cap",809.987,2853.502
+2,"large hidden chains, the first 100",40,direct at once,101.534,465.168
+2,"the 3,000 held-out families, the first 100",1000000,direct at once,48.842,189.086
+2,12 rings,1000000,"direct at once, with the cap",72.788,325.754
+2,the same with long hidden names,1000000,direct at once,70.190,243.970
+2,"as before, unfiltered, the first 100",40,direct at once,24.975,88.351
+2,12 fives in which four share something,1000000,direct at once,84.827,385.842
+2,"as before, unfiltered, the first 100",40,"client first, then direct by region, with the cap",60.002,102.929
+2,"separate regions in sight, the first 100",40,direct at once,73.309,305.655
+2,"low overlap, the first 100",1000000,"client first, then direct by region, with the cap",296.885,778.238
+2,"as before, unfiltered, the first 100",1000000,direct at once,30.188,110.383
+2,"low overlap, the first 100",40,"client first, then direct by region",119.704,242.446
+2,"as before, unfiltered, the first 100",1000000,"client first, then direct by region, with the cap",73.949,143.987
+2,"the 3,000 held-out families, the first 100",1000000,"direct at once, with the cap",48.934,189.108
+2,"the 3,000 held-out families, the first 100",40,"direct at once, with the cap",34.440,129.060
+2,12 rings,1000000,direct at once,71.328,325.753
+2,"the 3,000 held-out families, the first 100",40,direct at once,33.933,129.040
+2,family 311,1000000,direct at once,8.493,16.542
+2,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region",2566.400,8253.962
+2,12 fives in which four share something,1000000,"direct at once, with the cap",84.769,385.844
+2,start and stop,0,-,0.669,0.073
+3,"containment, the first 100",1000000,"direct at once, with the cap",59.954,169.217
+3,12 fives in which four share something,1000000,direct at once,84.468,385.842
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region",6.339,12.826
+3,"as before, unfiltered, the first 100",1000000,"client first, then direct by region, with the cap",74.169,143.987
+3,"large hidden chains, the first 100",1000000,"client first, then direct by region",944.048,4926.103
+3,12 fives in which four share something,1000000,"client first, then direct by region",439.935,750.200
+3,"separate regions behind hidden names, the first 100",1000000,"direct at once, with the cap",590.069,2638.786
+3,16 fours with a common triple,1000000,"direct at once, with the cap",22.750,84.989
+3,12 rings,1000000,"client first, then direct by region, with the cap",225.036,401.478
+3,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region, with the cap",144.181,313.538
+3,12 rings behind long hidden names,1000000,"client first, then direct by region",2238.536,11480.369
+3,"the 3,000 held-out families, the first 100",40,direct at once,34.997,129.040
+3,12 rings behind long hidden names,1000000,"direct at once, with the cap",138.137,515.631
+3,"repeated images, the first 100",40,direct at once,31.515,134.449
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region, with the cap",5.852,12.828
+3,"containment, the first 100",1000000,direct at once,42.884,169.191
+3,"low overlap, the first 100",1000000,"client first, then direct by region, with the cap",297.232,778.238
+3,the same with long hidden names,1000000,"client first, then direct by region, with the cap",1088.357,5996.065
+3,11 blocks that all share something,1000000,"direct at once, with the cap",690.075,2627.070
+3,the same with long hidden names,1000000,"direct at once, with the cap",67.542,243.971
+3,16 fours with a common triple,1000000,"client first, then direct by region",60.663,151.811
+3,"separate regions in sight, the first 100",40,"direct at once, with the cap",69.769,305.688
+3,"low overlap, the first 100",40,"client first, then direct by region",117.938,242.446
+3,the same with long hidden names,1000000,direct at once,66.870,243.970
+3,12 fives in which four share something,1000000,"direct at once, with the cap",83.170,385.844
+3,family 311,1000000,"client first, then direct by region, with the cap",15.861,31.659
+3,"separate regions in sight, the first 100",40,direct at once,97.834,305.655
+3,9 blocks that all share something,1000000,direct at once,122.667,446.772
+3,9 blocks that all share something,1000000,"client first, then direct by region",170.373,531.912
+3,"low overlap, the first 100",40,"client first, then direct by region, with the cap",122.455,242.480
+3,"the 3,000 held-out families, the first 100",1000000,direct at once,49.680,189.086
+3,"repeated images, the first 100",1000000,"direct at once, with the cap",33.231,136.228
+3,"the 3,000 held-out families, the first 100",40,"client first, then direct by region",84.219,149.509
+3,"repeated images, the first 100",40,"direct at once, with the cap",31.725,134.474
+3,12 fives in which four share something,1000000,"client first, then direct by region, with the cap",440.935,750.202
+3,12 rings,1000000,"direct at once, with the cap",73.613,325.754
+3,"large hidden chains, the first 100",1000000,direct at once,117.542,524.223
+3,9 blocks that all share something,1000000,"direct at once, with the cap",136.549,446.774
+3,"separate regions behind hidden names, the first 100",40,"direct at once, with the cap",109.687,457.772
+3,"containment, the first 100",40,"client first, then direct by region",38.397,85.081
+3,"containment, the first 100",40,direct at once,35.893,144.247
+3,"large hidden chains, the first 100",1000000,"direct at once, with the cap",118.772,524.248
+3,"separate regions in sight, the first 100",40,"client first, then direct by region",661.792,1203.334
+3,"repeated images, the first 100",40,"client first, then direct by region, with the cap",80.992,272.422
+3,"containment, the first 100",40,"client first, then direct by region, with the cap",38.482,85.107
+3,16 fours with a common triple,1000000,direct at once,21.338,84.987
+3,"low overlap, the first 100",1000000,"client first, then direct by region",287.987,778.204
+3,"the 3,000 held-out families, the first 100",1000000,"direct at once, with the cap",50.299,189.108
+3,"the 3,000 held-out families, the first 100",40,"direct at once, with the cap",33.615,129.060
+3,"separate regions in sight, the first 100",1000000,direct at once,572.462,2664.761
+3,"containment, the first 100",1000000,"client first, then direct by region",37.220,86.333
+3,"as before, unfiltered, the first 100",1000000,direct at once,29.730,110.383
+3,11 blocks that all share something,1000000,direct at once,695.904,2627.067
+3,"large hidden chains, the first 100",40,"client first, then direct by region",750.014,3927.205
+3,"separate regions behind hidden names, the first 100",1000000,direct at once,581.595,2638.752
+3,"repeated images, the first 100",1000000,"client first, then direct by region, with the cap",95.915,310.780
+3,9 blocks that all share something,1000000,"client first, then direct by region, with the cap",158.061,531.914
+3,"containment, the first 100",40,"direct at once, with the cap",35.850,144.273
+3,"containment, the first 100",1000000,"client first, then direct by region, with the cap",36.901,86.358
+3,16 fours with a common triple,1000000,"client first, then direct by region, with the cap",67.621,151.813
+3,"separate regions in sight, the first 100",1000000,"client first, then direct by region",1609.445,2313.003
+3,"low overlap, the first 100",1000000,"direct at once, with the cap",127.420,514.744
+3,family 311,1000000,"client first, then direct by region",16.396,31.658
+3,"large hidden chains, the first 100",40,direct at once,103.674,465.168
+3,"as before, unfiltered, the first 100",1000000,"direct at once, with the cap",44.486,110.403
+3,"low overlap, the first 100",1000000,direct at once,124.842,514.710
+3,12 rings,1000000,direct at once,98.902,325.753
+3,"low overlap, the first 100",40,direct at once,65.943,267.969
+3,"large hidden chains, the first 100",40,"direct at once, with the cap",103.066,465.191
+3,the same with long hidden names,1000000,"client first, then direct by region",1080.546,5996.064
+3,"repeated images, the first 100",1000000,direct at once,32.094,136.202
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,"direct at once, with the cap",15.277,65.254
+3,"separate regions in sight, the first 100",1000000,"direct at once, with the cap",571.836,2664.794
+3,"as before, unfiltered, the first 100",40,"direct at once, with the cap",22.977,88.370
+3,"large hidden chains, the first 100",1000000,"client first, then direct by region, with the cap",943.036,4916.471
+3,"low overlap, the first 100",40,"direct at once, with the cap",63.239,268.004
+3,"separate regions in sight, the first 100",40,"client first, then direct by region, with the cap",663.742,1203.366
+3,12 rings,1000000,"client first, then direct by region",228.369,401.476
+3,12 rings behind long hidden names,1000000,direct at once,131.167,515.629
+3,"separate regions in sight, the first 100",1000000,"client first, then direct by region, with the cap",1589.817,2313.034
+3,"repeated images, the first 100",40,"client first, then direct by region",84.525,272.397
+3,family 311,1000000,direct at once,6.344,16.542
+3,"as before, unfiltered, the first 100",40,direct at once,23.968,88.351
+3,11 blocks that all share something,1000000,"client first, then direct by region",805.233,2853.499
+3,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region, with the cap",2551.031,8253.993
+3,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region",147.471,316.308
+3,family 311,1000000,"direct at once, with the cap",5.751,16.543
+3,12 rings behind long hidden names,1000000,"client first, then direct by region, with the cap",2120.666,11480.371
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,22.478,65.252
+3,"large hidden chains, the first 100",40,"client first, then direct by region, with the cap",740.130,3924.603
+3,"as before, unfiltered, the first 100",40,"client first, then direct by region, with the cap",58.896,102.929
+3,11 blocks that all share something,1000000,"client first, then direct by region, with the cap",808.588,2853.502
+3,"repeated images, the first 100",1000000,"client first, then direct by region",132.239,310.756
+3,start and stop,0,-,0.736,0.073
+3,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region",2568.718,8253.962
+3,"as before, unfiltered, the first 100",1000000,"client first, then direct by region",81.370,152.944
+3,"as before, unfiltered, the first 100",40,"client first, then direct by region",58.534,103.214
+3,"separate regions behind hidden names, the first 100",40,direct at once,106.525,457.738
+3,"the 3,000 held-out families, the first 100",40,"client first, then direct by region, with the cap",86.984,149.495
+4,"containment, the first 100",1000000,"direct at once, with the cap",42.650,169.217
+4,"repeated images, the first 100",1000000,"direct at once, with the cap",32.176,136.228
+4,"as before, unfiltered, the first 100",1000000,direct at once,29.307,110.383
+4,12 rings behind long hidden names,1000000,"direct at once, with the cap",135.567,515.631
+4,"separate regions in sight, the first 100",40,"direct at once, with the cap",71.274,305.688
+4,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region",2534.158,8253.962
+4,"low overlap, the first 100",40,"client first, then direct by region",168.401,242.446
+4,"as before, unfiltered, the first 100",40,"client first, then direct by region",60.572,103.214
+4,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region, with the cap",142.098,313.538
+4,"the 3,000 held-out families, the first 100",40,"direct at once, with the cap",34.147,129.060
+4,"separate regions in sight, the first 100",40,"client first, then direct by region",670.689,1203.334
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region, with the cap",6.631,12.828
+4,"repeated images, the first 100",1000000,direct at once,31.062,136.202
+4,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region",147.641,316.308
+4,"containment, the first 100",40,"client first, then direct by region, with the cap",36.906,85.107
+4,family 311,1000000,"client first, then direct by region, with the cap",15.503,31.659
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,"direct at once, with the cap",15.425,65.254
+4,"large hidden chains, the first 100",1000000,"direct at once, with the cap",118.033,524.248
+4,"repeated images, the first 100",40,"client first, then direct by region",81.954,272.397
+4,"low overlap, the first 100",1000000,"direct at once, with the cap",127.259,514.744
+4,11 blocks that all share something,1000000,"direct at once, with the cap",680.930,2627.070
+4,"repeated images, the first 100",40,direct at once,32.231,134.449
+4,"containment, the first 100",40,"client first, then direct by region",36.274,85.081
+4,"the 3,000 held-out families, the first 100",40,"client first, then direct by region",83.893,149.509
+4,12 fives in which four share something,1000000,"client first, then direct by region",439.514,750.200
+4,"repeated images, the first 100",40,"direct at once, with the cap",33.610,134.474
+4,"low overlap, the first 100",1000000,"client first, then direct by region, with the cap",303.698,778.238
+4,"low overlap, the first 100",1000000,direct at once,127.762,514.710
+4,"repeated images, the first 100",1000000,"client first, then direct by region",99.447,310.756
+4,the same with long hidden names,1000000,"client first, then direct by region, with the cap",1082.122,5996.065
+4,"large hidden chains, the first 100",1000000,"client first, then direct by region",928.036,4926.103
+4,12 rings behind long hidden names,1000000,direct at once,134.905,515.629
+4,"large hidden chains, the first 100",40,"client first, then direct by region",743.345,3927.205
+4,"separate regions in sight, the first 100",40,direct at once,72.691,305.655
+4,family 311,1000000,"direct at once, with the cap",6.463,16.543
+4,"containment, the first 100",1000000,"client first, then direct by region",38.286,86.333
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,16.152,65.252
+4,"as before, unfiltered, the first 100",1000000,"client first, then direct by region",74.591,152.944
+4,11 blocks that all share something,1000000,"client first, then direct by region, with the cap",801.930,2853.502
+4,"low overlap, the first 100",40,direct at once,66.363,267.969
+4,"the 3,000 held-out families, the first 100",1000000,direct at once,48.954,189.086
+4,"separate regions in sight, the first 100",40,"client first, then direct by region, with the cap",667.833,1203.366
+4,"separate regions in sight, the first 100",1000000,"client first, then direct by region",1593.954,2313.003
+4,16 fours with a common triple,1000000,"direct at once, with the cap",21.699,84.989
+4,"separate regions in sight, the first 100",1000000,direct at once,575.899,2664.761
+4,11 blocks that all share something,1000000,direct at once,683.808,2627.067
+4,start and stop,0,-,0.619,0.073
+4,"low overlap, the first 100",40,"direct at once, with the cap",65.010,268.004
+4,"repeated images, the first 100",40,"client first, then direct by region, with the cap",82.881,272.422
+4,"large hidden chains, the first 100",1000000,direct at once,116.512,524.223
+4,"separate regions in sight, the first 100",1000000,"direct at once, with the cap",580.860,2664.794
+4,"containment, the first 100",1000000,"client first, then direct by region, with the cap",37.768,86.358
+4,"as before, unfiltered, the first 100",40,"client first, then direct by region, with the cap",59.905,102.929
+4,"containment, the first 100",40,"direct at once, with the cap",36.654,144.273
+4,12 fives in which four share something,1000000,"direct at once, with the cap",85.482,385.844
+4,11 blocks that all share something,1000000,"client first, then direct by region",817.029,2853.499
+4,9 blocks that all share something,1000000,"direct at once, with the cap",123.679,446.774
+4,"large hidden chains, the first 100",40,"client first, then direct by region, with the cap",841.376,3924.603
+4,the same with long hidden names,1000000,"direct at once, with the cap",106.266,243.971
+4,"as before, unfiltered, the first 100",40,"direct at once, with the cap",24.699,88.370
+4,"as before, unfiltered, the first 100",1000000,"direct at once, with the cap",29.505,110.403
+4,"large hidden chains, the first 100",1000000,"client first, then direct by region, with the cap",941.711,4916.471
+4,"as before, unfiltered, the first 100",1000000,"client first, then direct by region, with the cap",103.892,143.987
+4,9 blocks that all share something,1000000,"client first, then direct by region",165.743,531.912
+4,"separate regions behind hidden names, the first 100",40,"direct at once, with the cap",108.612,457.772
+4,"separate regions in sight, the first 100",1000000,"client first, then direct by region, with the cap",1626.664,2313.034
+4,"containment, the first 100",1000000,direct at once,42.972,169.191
+4,"separate regions behind hidden names, the first 100",1000000,direct at once,584.683,2638.752
+4,12 rings behind long hidden names,1000000,"client first, then direct by region, with the cap",2125.859,11480.371
+4,family 311,1000000,direct at once,7.181,16.542
+4,"low overlap, the first 100",40,"client first, then direct by region, with the cap",125.202,242.480
+4,12 rings behind long hidden names,1000000,"client first, then direct by region",2274.878,11480.369
+4,16 fours with a common triple,1000000,direct at once,22.284,84.987
+4,9 blocks that all share something,1000000,direct at once,123.208,446.772
+4,"the 3,000 held-out families, the first 100",40,"client first, then direct by region, with the cap",85.748,149.495
+4,12 rings,1000000,direct at once,72.000,325.753
+4,"the 3,000 held-out families, the first 100",1000000,"direct at once, with the cap",49.017,189.108
+4,12 rings,1000000,"client first, then direct by region, with the cap",221.922,401.478
+4,12 fives in which four share something,1000000,"client first, then direct by region, with the cap",454.064,750.202
+4,family 311,1000000,"client first, then direct by region",15.920,31.658
+4,the same with long hidden names,1000000,direct at once,69.975,243.970
+4,9 blocks that all share something,1000000,"client first, then direct by region, with the cap",233.191,531.914
+4,12 rings,1000000,"client first, then direct by region",220.162,401.476
+4,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region, with the cap",2542.272,8253.993
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region",5.982,12.826
+4,"large hidden chains, the first 100",40,direct at once,102.736,465.168
+4,"as before, unfiltered, the first 100",40,direct at once,24.604,88.351
+4,"separate regions behind hidden names, the first 100",1000000,"direct at once, with the cap",579.276,2638.786
+4,"containment, the first 100",40,direct at once,34.399,144.247
+4,16 fours with a common triple,1000000,"client first, then direct by region, with the cap",61.734,151.813
+4,12 fives in which four share something,1000000,direct at once,83.713,385.842
+4,"repeated images, the first 100",1000000,"client first, then direct by region, with the cap",97.651,310.780
+4,"separate regions behind hidden names, the first 100",40,direct at once,107.222,457.738
+4,"large hidden chains, the first 100",40,"direct at once, with the cap",102.527,465.191
+4,"the 3,000 held-out families, the first 100",40,direct at once,33.950,129.040
+4,"low overlap, the first 100",1000000,"client first, then direct by region",291.478,778.204
+4,16 fours with a common triple,1000000,"client first, then direct by region",61.685,151.811
+4,the same with long hidden names,1000000,"client first, then direct by region",1059.222,5996.064
+4,12 rings,1000000,"direct at once, with the cap",71.413,325.754
+5,16 fours with a common triple,1000000,direct at once,20.840,84.987
+5,"containment, the first 100",1000000,"client first, then direct by region, with the cap",37.623,86.358
+5,12 rings behind long hidden names,1000000,"client first, then direct by region, with the cap",2110.364,11480.371
+5,"large hidden chains, the first 100",1000000,direct at once,134.968,524.223
+5,9 blocks that all share something,1000000,"direct at once, with the cap",124.451,446.774
+5,the same with long hidden names,1000000,direct at once,68.188,243.970
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,15.717,65.252
+5,"the 3,000 held-out families, the first 100",40,"client first, then direct by region",89.286,149.509
+5,"separate regions behind hidden names, the first 100",1000000,direct at once,581.437,2638.752
+5,"containment, the first 100",1000000,"client first, then direct by region",37.900,86.333
+5,12 rings behind long hidden names,1000000,"client first, then direct by region",2121.637,11480.369
+5,"the 3,000 held-out families, the first 100",1000000,"direct at once, with the cap",48.341,189.108
+5,"low overlap, the first 100",40,"client first, then direct by region, with the cap",123.614,242.480
+5,"as before, unfiltered, the first 100",1000000,"direct at once, with the cap",28.888,110.403
+5,"large hidden chains, the first 100",1000000,"client first, then direct by region",945.143,4926.103
+5,"separate regions behind hidden names, the first 100",1000000,"direct at once, with the cap",589.943,2638.786
+5,9 blocks that all share something,1000000,"client first, then direct by region",162.015,531.912
+5,"large hidden chains, the first 100",1000000,"client first, then direct by region, with the cap",942.678,4916.471
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region",6.191,12.826
+5,"as before, unfiltered, the first 100",1000000,direct at once,29.230,110.383
+5,12 rings,1000000,"client first, then direct by region",221.221,401.476
+5,16 fours with a common triple,1000000,"client first, then direct by region, with the cap",61.161,151.813
+5,"the 3,000 held-out families, the first 100",40,direct at once,33.421,129.040
+5,"containment, the first 100",40,"client first, then direct by region",35.957,85.081
+5,"separate regions in sight, the first 100",40,"client first, then direct by region, with the cap",691.977,1203.366
+5,"repeated images, the first 100",40,"client first, then direct by region",86.661,272.397
+5,"low overlap, the first 100",1000000,"client first, then direct by region",297.626,778.204
+5,"separate regions in sight, the first 100",40,direct at once,69.472,305.655
+5,the same with long hidden names,1000000,"client first, then direct by region, with the cap",1068.573,5996.065
+5,"as before, unfiltered, the first 100",40,direct at once,24.277,88.351
+5,"low overlap, the first 100",40,direct at once,65.341,267.969
+5,"separate regions in sight, the first 100",1000000,"client first, then direct by region, with the cap",1632.929,2313.034
+5,"as before, unfiltered, the first 100",1000000,"client first, then direct by region, with the cap",76.367,143.987
+5,family 311,1000000,"client first, then direct by region, with the cap",15.818,31.659
+5,start and stop,0,-,0.715,0.073
+5,family 311,1000000,"direct at once, with the cap",6.102,16.543
+5,11 blocks that all share something,1000000,"client first, then direct by region, with the cap",800.421,2853.502
+5,12 rings,1000000,direct at once,71.085,325.753
+5,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region, with the cap",2533.119,8253.993
+5,"as before, unfiltered, the first 100",40,"direct at once, with the cap",24.182,88.370
+5,"separate regions in sight, the first 100",1000000,"client first, then direct by region",1641.036,2313.003
+5,9 blocks that all share something,1000000,"client first, then direct by region, with the cap",174.957,531.914
+5,"low overlap, the first 100",40,"direct at once, with the cap",63.463,268.004
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region, with the cap",6.273,12.828
+5,"as before, unfiltered, the first 100",40,"client first, then direct by region, with the cap",57.526,102.929
+5,"repeated images, the first 100",40,"direct at once, with the cap",31.536,134.474
+5,"large hidden chains, the first 100",40,"client first, then direct by region",740.556,3927.205
+5,"repeated images, the first 100",1000000,"client first, then direct by region, with the cap",97.634,310.780
+5,11 blocks that all share something,1000000,"direct at once, with the cap",690.633,2627.070
+5,"as before, unfiltered, the first 100",40,"client first, then direct by region",59.987,103.214
+5,"large hidden chains, the first 100",40,"client first, then direct by region, with the cap",738.530,3924.603
+5,"separate regions in sight, the first 100",1000000,"direct at once, with the cap",581.273,2664.794
+5,"low overlap, the first 100",1000000,"client first, then direct by region, with the cap",292.131,778.238
+5,"low overlap, the first 100",40,"client first, then direct by region",120.721,242.446
+5,12 fives in which four share something,1000000,"direct at once, with the cap",83.829,385.844
+5,12 rings,1000000,"direct at once, with the cap",72.321,325.754
+5,"containment, the first 100",40,"direct at once, with the cap",34.822,144.273
+5,"separate regions behind hidden names, the first 100",40,direct at once,149.707,457.738
+5,16 fours with a common triple,1000000,"direct at once, with the cap",22.030,84.989
+5,family 311,1000000,"client first, then direct by region",16.838,31.658
+5,"the 3,000 held-out families, the first 100",40,"client first, then direct by region, with the cap",82.475,149.495
+5,"low overlap, the first 100",1000000,direct at once,183.855,514.710
+5,11 blocks that all share something,1000000,direct at once,678.593,2627.067
+5,family 311,1000000,direct at once,6.113,16.542
+5,"repeated images, the first 100",1000000,direct at once,31.277,136.202
+5,"repeated images, the first 100",1000000,"direct at once, with the cap",40.242,136.228
+5,"repeated images, the first 100",40,"client first, then direct by region, with the cap",81.742,272.422
+5,"low overlap, the first 100",1000000,"direct at once, with the cap",121.783,514.744
+5,"large hidden chains, the first 100",40,"direct at once, with the cap",100.467,465.191
+5,"separate regions in sight, the first 100",40,"client first, then direct by region",659.370,1203.334
+5,"as before, unfiltered, the first 100",1000000,"client first, then direct by region",79.214,152.944
+5,12 fives in which four share something,1000000,"client first, then direct by region",437.832,750.200
+5,"large hidden chains, the first 100",40,direct at once,103.350,465.168
+5,"the 3,000 held-out families, the first 100",1000000,direct at once,49.002,189.086
+5,"containment, the first 100",40,"client first, then direct by region, with the cap",53.173,85.107
+5,"large hidden chains, the first 100",1000000,"direct at once, with the cap",117.875,524.248
+5,12 fives in which four share something,1000000,direct at once,83.424,385.842
+5,"containment, the first 100",40,direct at once,35.682,144.247
+5,16 fours with a common triple,1000000,"client first, then direct by region",61.105,151.811
+5,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region, with the cap",144.526,313.538
+5,12 fives in which four share something,1000000,"client first, then direct by region, with the cap",443.380,750.202
+5,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region",2569.418,8253.962
+5,the same with long hidden names,1000000,"direct at once, with the cap",69.078,243.971
+5,12 rings behind long hidden names,1000000,"direct at once, with the cap",132.437,515.631
+5,11 blocks that all share something,1000000,"client first, then direct by region",798.752,2853.499
+5,"repeated images, the first 100",1000000,"client first, then direct by region",96.564,310.756
+5,9 blocks that all share something,1000000,direct at once,120.950,446.772
+5,"separate regions in sight, the first 100",1000000,direct at once,569.891,2664.761
+5,"separate regions in sight, the first 100",40,"direct at once, with the cap",69.186,305.688
+5,"containment, the first 100",1000000,direct at once,59.402,169.191
+5,12 rings,1000000,"client first, then direct by region, with the cap",222.302,401.478
+5,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region",145.368,316.308
+5,the same with long hidden names,1000000,"client first, then direct by region",1106.540,5996.064
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,"direct at once, with the cap",16.425,65.254
+5,"separate regions behind hidden names, the first 100",40,"direct at once, with the cap",108.865,457.772
+5,"repeated images, the first 100",40,direct at once,32.419,134.449
+5,"containment, the first 100",1000000,"direct at once, with the cap",42.915,169.217
+5,"the 3,000 held-out families, the first 100",40,"direct at once, with the cap",35.373,129.060
+5,12 rings behind long hidden names,1000000,direct at once,138.813,515.629
+6,12 rings,1000000,"client first, then direct by region",296.669,401.476
+6,"as before, unfiltered, the first 100",40,"direct at once, with the cap",24.949,88.370
+6,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region, with the cap",2546.995,8253.993
+6,"repeated images, the first 100",40,direct at once,32.607,134.449
+6,"the 3,000 held-out families, the first 100",40,"client first, then direct by region, with the cap",83.614,149.495
+6,start and stop,0,-,0.618,0.073
+6,"low overlap, the first 100",40,"direct at once, with the cap",68.219,268.004
+6,the same with long hidden names,1000000,"direct at once, with the cap",69.239,243.971
+6,12 fives in which four share something,1000000,direct at once,82.455,385.842
+6,"separate regions behind hidden names, the first 100",1000000,"direct at once, with the cap",578.799,2638.786
+6,"large hidden chains, the first 100",1000000,"client first, then direct by region",937.241,4926.103
+6,"repeated images, the first 100",1000000,"client first, then direct by region, with the cap",99.365,310.780
+6,"the 3,000 held-out families, the first 100",40,"direct at once, with the cap",32.430,129.060
+6,"repeated images, the first 100",40,"direct at once, with the cap",31.443,134.474
+6,11 blocks that all share something,1000000,"direct at once, with the cap",680.288,2627.070
+6,"containment, the first 100",40,direct at once,35.564,144.247
+6,"separate regions in sight, the first 100",40,"client first, then direct by region, with the cap",662.620,1203.366
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,"direct at once, with the cap",15.916,65.254
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region",6.604,12.826
+6,"as before, unfiltered, the first 100",40,"client first, then direct by region, with the cap",58.073,102.929
+6,"low overlap, the first 100",1000000,"client first, then direct by region, with the cap",295.087,778.238
+6,12 rings,1000000,"direct at once, with the cap",72.074,325.754
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region, with the cap",9.279,12.828
+6,11 blocks that all share something,1000000,direct at once,678.495,2627.067
+6,"as before, unfiltered, the first 100",40,"client first, then direct by region",57.626,103.214
+6,"separate regions in sight, the first 100",1000000,"direct at once, with the cap",568.581,2664.794
+6,"large hidden chains, the first 100",40,"direct at once, with the cap",99.602,465.191
+6,12 rings,1000000,"client first, then direct by region, with the cap",217.604,401.478
+6,"large hidden chains, the first 100",1000000,"direct at once, with the cap",115.764,524.248
+6,16 fours with a common triple,1000000,"client first, then direct by region, with the cap",61.287,151.813
+6,"containment, the first 100",1000000,"client first, then direct by region, with the cap",37.968,86.358
+6,"separate regions in sight, the first 100",1000000,"client first, then direct by region, with the cap",1597.225,2313.034
+6,16 fours with a common triple,1000000,direct at once,23.076,84.987
+6,the same with long hidden names,1000000,direct at once,69.848,243.970
+6,"repeated images, the first 100",1000000,direct at once,32.015,136.202
+6,family 311,1000000,"client first, then direct by region, with the cap",14.986,31.659
+6,9 blocks that all share something,1000000,"client first, then direct by region",160.773,531.912
+6,the same with long hidden names,1000000,"client first, then direct by region, with the cap",1054.061,5996.065
+6,family 311,1000000,"direct at once, with the cap",6.111,16.543
+6,"separate regions behind hidden names, the first 100",40,direct at once,104.348,457.738
+6,family 311,1000000,direct at once,6.312,16.542
+6,16 fours with a common triple,1000000,"direct at once, with the cap",20.308,84.989
+6,"large hidden chains, the first 100",40,direct at once,101.764,465.168
+6,"low overlap, the first 100",1000000,"client first, then direct by region",290.664,778.204
+6,"containment, the first 100",1000000,"client first, then direct by region",37.163,86.333
+6,"separate regions in sight, the first 100",1000000,direct at once,568.131,2664.761
+6,"separate regions behind hidden names, the first 100",40,"direct at once, with the cap",107.301,457.772
+6,16 fours with a common triple,1000000,"client first, then direct by region",61.593,151.811
+6,"repeated images, the first 100",40,"client first, then direct by region, with the cap",81.176,272.422
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,16.279,65.252
+6,"large hidden chains, the first 100",40,"client first, then direct by region, with the cap",742.740,3924.603
+6,"separate regions in sight, the first 100",40,"client first, then direct by region",674.164,1203.334
+6,"the 3,000 held-out families, the first 100",40,direct at once,33.921,129.040
+6,9 blocks that all share something,1000000,direct at once,124.417,446.772
+6,"separate regions in sight, the first 100",1000000,"client first, then direct by region",1620.537,2313.003
+6,"as before, unfiltered, the first 100",1000000,"client first, then direct by region",78.815,152.944
+6,"repeated images, the first 100",1000000,"direct at once, with the cap",32.072,136.228
+6,"containment, the first 100",40,"client first, then direct by region",35.831,85.081
+6,"low overlap, the first 100",40,"client first, then direct by region",121.486,242.446
+6,"low overlap, the first 100",1000000,"direct at once, with the cap",125.259,514.744
+6,12 rings behind long hidden names,1000000,direct at once,134.412,515.629
+6,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region",141.628,316.308
+6,"the 3,000 held-out families, the first 100",1000000,direct at once,50.340,189.086
+6,9 blocks that all share something,1000000,"direct at once, with the cap",122.365,446.774
+6,9 blocks that all share something,1000000,"client first, then direct by region, with the cap",162.277,531.914
+6,"separate regions behind hidden names, the first 100",1000000,direct at once,582.506,2638.752
+6,12 fives in which four share something,1000000,"client first, then direct by region",434.969,750.200
+6,"low overlap, the first 100",40,direct at once,65.089,267.969
+6,"as before, unfiltered, the first 100",40,direct at once,25.436,88.351
+6,"large hidden chains, the first 100",1000000,"client first, then direct by region, with the cap",936.959,4916.471
+6,"the 3,000 held-out families, the first 100",1000000,"direct at once, with the cap",68.584,189.108
+6,the same with long hidden names,1000000,"client first, then direct by region",1087.152,5996.064
+6,"large hidden chains, the first 100",40,"client first, then direct by region",756.302,3927.205
+6,"repeated images, the first 100",40,"client first, then direct by region",93.100,272.397
+6,12 rings behind long hidden names,1000000,"client first, then direct by region, with the cap",2114.243,11480.371
+6,"large hidden chains, the first 100",1000000,direct at once,117.092,524.223
+6,"containment, the first 100",40,"client first, then direct by region, with the cap",37.078,85.107
+6,"as before, unfiltered, the first 100",1000000,"client first, then direct by region, with the cap",78.347,143.987
+6,12 rings behind long hidden names,1000000,"client first, then direct by region",2080.259,11480.369
+6,"repeated images, the first 100",1000000,"client first, then direct by region",96.796,310.756
+6,"separate regions in sight, the first 100",40,"direct at once, with the cap",69.706,305.688
+6,"low overlap, the first 100",40,"client first, then direct by region, with the cap",121.178,242.480
+6,11 blocks that all share something,1000000,"client first, then direct by region",871.398,2853.499
+6,"containment, the first 100",1000000,"direct at once, with the cap",42.179,169.217
+6,12 rings behind long hidden names,1000000,"direct at once, with the cap",132.874,515.631
+6,"containment, the first 100",1000000,direct at once,40.751,169.191
+6,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region, with the cap",156.473,313.538
+6,"as before, unfiltered, the first 100",1000000,direct at once,31.005,110.383
+6,12 fives in which four share something,1000000,"client first, then direct by region, with the cap",445.013,750.202
+6,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region",2682.080,8253.962
+6,family 311,1000000,"client first, then direct by region",15.056,31.658
+6,11 blocks that all share something,1000000,"client first, then direct by region, with the cap",819.947,2853.502
+6,12 fives in which four share something,1000000,"direct at once, with the cap",84.425,385.844
+6,"the 3,000 held-out families, the first 100",40,"client first, then direct by region",85.450,149.509
+6,"low overlap, the first 100",1000000,direct at once,125.567,514.710
+6,"as before, unfiltered, the first 100",1000000,"direct at once, with the cap",29.918,110.403
+6,"separate regions in sight, the first 100",40,direct at once,71.333,305.655
+6,12 rings,1000000,direct at once,87.857,325.753
+6,"containment, the first 100",40,"direct at once, with the cap",43.961,144.273
+7,"large hidden chains, the first 100",40,direct at once,112.149,465.168
+7,"low overlap, the first 100",40,"client first, then direct by region",120.568,242.446
+7,"separate regions in sight, the first 100",40,"direct at once, with the cap",71.455,305.688
+7,the same with long hidden names,1000000,direct at once,72.774,243.970
+7,"the 3,000 held-out families, the first 100",1000000,"direct at once, with the cap",51.929,189.108
+7,"as before, unfiltered, the first 100",40,direct at once,32.681,88.351
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,"direct at once, with the cap",21.472,65.254
+7,"as before, unfiltered, the first 100",40,"client first, then direct by region, with the cap",62.298,102.929
+7,"large hidden chains, the first 100",1000000,"direct at once, with the cap",120.390,524.248
+7,12 rings,1000000,"client first, then direct by region, with the cap",224.365,401.478
+7,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region",148.167,316.308
+7,family 311,1000000,"direct at once, with the cap",9.067,16.543
+7,"containment, the first 100",40,"client first, then direct by region",38.895,85.081
+7,"the 3,000 held-out families, the first 100",40,"client first, then direct by region, with the cap",83.571,149.495
+7,"as before, unfiltered, the first 100",40,"client first, then direct by region",59.650,103.214
+7,"separate regions in sight, the first 100",1000000,"client first, then direct by region",1617.083,2313.003
+7,"separate regions in sight, the first 100",1000000,direct at once,575.271,2664.761
+7,"the 3,000 held-out families, the first 100",1000000,"client first, then direct by region, with the cap",144.791,313.538
+7,"containment, the first 100",1000000,"direct at once, with the cap",42.564,169.217
+7,the same with long hidden names,1000000,"direct at once, with the cap",69.097,243.971
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region, with the cap",6.385,12.828
+7,"separate regions in sight, the first 100",1000000,"direct at once, with the cap",578.027,2664.794
+7,9 blocks that all share something,1000000,"direct at once, with the cap",122.677,446.774
+7,12 rings,1000000,"direct at once, with the cap",71.716,325.754
+7,"as before, unfiltered, the first 100",1000000,"client first, then direct by region",75.490,152.944
+7,"containment, the first 100",40,"client first, then direct by region, with the cap",36.550,85.107
+7,12 fives in which four share something,1000000,"direct at once, with the cap",85.583,385.844
+7,11 blocks that all share something,1000000,"direct at once, with the cap",694.021,2627.070
+7,12 rings behind long hidden names,1000000,"client first, then direct by region, with the cap",2119.312,11480.371
+7,12 rings,1000000,"client first, then direct by region",227.806,401.476
+7,"the 3,000 held-out families, the first 100",1000000,direct at once,49.060,189.086
+7,"low overlap, the first 100",40,direct at once,66.716,267.969
+7,"repeated images, the first 100",1000000,direct at once,48.564,136.202
+7,16 fours with a common triple,1000000,"client first, then direct by region, with the cap",61.677,151.813
+7,"low overlap, the first 100",40,"direct at once, with the cap",65.558,268.004
+7,9 blocks that all share something,1000000,"client first, then direct by region",164.828,531.912
+7,"repeated images, the first 100",40,"client first, then direct by region, with the cap",81.759,272.422
+7,11 blocks that all share something,1000000,"client first, then direct by region",830.757,2853.499
+7,"repeated images, the first 100",40,"client first, then direct by region",95.273,272.397
+7,"separate regions in sight, the first 100",40,"client first, then direct by region, with the cap",682.290,1203.366
+7,"large hidden chains, the first 100",40,"client first, then direct by region",840.741,3927.205
+7,16 fours with a common triple,1000000,direct at once,21.975,84.987
+7,12 fives in which four share something,1000000,"client first, then direct by region, with the cap",450.455,750.202
+7,family 311,1000000,"client first, then direct by region, with the cap",15.883,31.659
+7,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region, with the cap",2563.599,8253.993
+7,"repeated images, the first 100",1000000,"client first, then direct by region, with the cap",99.391,310.780
+7,12 rings behind long hidden names,1000000,direct at once,135.152,515.629
+7,"low overlap, the first 100",1000000,"client first, then direct by region",297.786,778.204
+7,"separate regions in sight, the first 100",1000000,"client first, then direct by region, with the cap",1627.550,2313.034
+7,"separate regions behind hidden names, the first 100",1000000,"direct at once, with the cap",585.532,2638.786
+7,"large hidden chains, the first 100",1000000,direct at once,117.898,524.223
+7,the same with long hidden names,1000000,"client first, then direct by region",1078.145,5996.064
+7,12 fives in which four share something,1000000,"client first, then direct by region",520.242,750.200
+7,"the 3,000 held-out families, the first 100",40,"client first, then direct by region",88.680,149.509
+7,"repeated images, the first 100",1000000,"client first, then direct by region",101.204,310.756
+7,"as before, unfiltered, the first 100",1000000,direct at once,30.286,110.383
+7,"containment, the first 100",1000000,"client first, then direct by region",37.996,86.333
+7,"repeated images, the first 100",40,"direct at once, with the cap",33.622,134.474
+7,the same with long hidden names,1000000,"client first, then direct by region, with the cap",1073.803,5996.065
+7,"low overlap, the first 100",40,"client first, then direct by region, with the cap",168.139,242.480
+7,"containment, the first 100",1000000,direct at once,41.696,169.191
+7,11 blocks that all share something,1000000,direct at once,695.277,2627.067
+7,"repeated images, the first 100",1000000,"direct at once, with the cap",32.582,136.228
+7,"separate regions in sight, the first 100",40,"client first, then direct by region",656.766,1203.334
+7,"separate regions behind hidden names, the first 100",1000000,"client first, then direct by region",2543.241,8253.962
+7,family 311,1000000,direct at once,5.906,16.542
+7,"separate regions behind hidden names, the first 100",40,direct at once,109.244,457.738
+7,"repeated images, the first 100",40,direct at once,32.328,134.449
+7,"the 3,000 held-out families, the first 100",40,"direct at once, with the cap",35.454,129.060
+7,9 blocks that all share something,1000000,direct at once,123.335,446.772
+7,12 rings behind long hidden names,1000000,"client first, then direct by region",2208.249,11480.369
+7,"as before, unfiltered, the first 100",1000000,"client first, then direct by region, with the cap",75.816,143.987
+7,"large hidden chains, the first 100",40,"direct at once, with the cap",103.750,465.191
+7,"as before, unfiltered, the first 100",40,"direct at once, with the cap",26.120,88.370
+7,"separate regions in sight, the first 100",40,direct at once,68.997,305.655
+7,"as before, unfiltered, the first 100",1000000,"direct at once, with the cap",30.273,110.403
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,"client first, then direct by region",5.821,12.826
+7,11 blocks that all share something,1000000,"client first, then direct by region, with the cap",815.342,2853.502
+7,16 fours with a common triple,1000000,"direct at once, with the cap",22.673,84.989
+7,"large hidden chains, the first 100",1000000,"client first, then direct by region, with the cap",936.304,4916.471
+7,family 311,1000000,"client first, then direct by region",16.813,31.658
+7,"separate regions behind hidden names, the first 100",40,"direct at once, with the cap",123.819,457.772
+7,12 rings behind long hidden names,1000000,"direct at once, with the cap",142.703,515.631
+7,"containment, the first 100",40,direct at once,37.411,144.247
+7,"large hidden chains, the first 100",40,"client first, then direct by region, with the cap",750.989,3924.603
+7,12 fives in which four share something,1000000,direct at once,84.660,385.842
+7,12 rings,1000000,direct at once,71.669,325.753
+7,start and stop,0,-,0.657,0.073
+7,"containment, the first 100",40,"direct at once, with the cap",36.459,144.273
+7,"the 3,000 held-out families, the first 100",40,direct at once,33.863,129.040
+7,16 fours with a common triple,1000000,"client first, then direct by region",63.320,151.811
+7,9 blocks that all share something,1000000,"client first, then direct by region, with the cap",164.595,531.914
+7,"low overlap, the first 100",1000000,"client first, then direct by region, with the cap",292.733,778.238
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,16.337,65.252
+7,"separate regions behind hidden names, the first 100",1000000,direct at once,583.407,2638.752
+7,"low overlap, the first 100",1000000,direct at once,192.314,514.710
+7,"large hidden chains, the first 100",1000000,"client first, then direct by region",953.471,4926.103
+7,"low overlap, the first 100",1000000,"direct at once, with the cap",188.057,514.744
+7,"containment, the first 100",1000000,"client first, then direct by region, with the cap",37.752,86.358
