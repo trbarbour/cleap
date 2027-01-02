@@ -1,0 +1,59 @@
+what one request does with enough credit. all solved: each time that the conditions of a block, or of some together, are solved, so single blocks count here too. conditions: how many the solver takes in
+
+request | blocks | the number | way | limits | by the client | fours | direct | all solved | joins | conditions
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | direct at once | 80 | 0 | 0 | 276 | 300 | 276 | 4944
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | 0, then direct by region | 80 | 0 | 0 | 0 | 24 | 0 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | 20, then direct by region | 80 | 0 | 0 | 0 | 24 | 0 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | all of the client, then direct by region | 80 | 0 | 0 | 0 | 24 | 0 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | ordinary alone | 80 | 0 | 0 | 0 | 24 | 0 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | joined (CA37R) | 80 | 0 | 0 | 0 | 24 | 0 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | the option | 80 | 0 | 0 | 0 | 24 | 0 | 128
+12 rings | 48 | 84 | direct at once | 84 | 0 | 0 | 1188 | 1236 | 1188 | 22756
+12 rings | 48 | 84 | 0, then direct by region | 84 | 0 | 0 | 132 | 228 | 132 | 3252
+12 rings | 48 | 84 | 20, then direct by region | 84 | 20 | 0 | 132 | 248 | 152 | 3592
+12 rings | 48 | 84 | all of the client, then direct by region | 84 | 120 | 0 | 132 | 348 | 300 | 5868
+12 rings | 48 | 84 | ordinary alone | 84 to 96 | 120 | 0 | 0 | 168 | 168 | 2856
+12 rings | 48 | 84 | joined (CA37R) | 84 | 120 | 12 | 0 | 192 | 192 | 3348
+12 rings | 48 | 84 | the option | 84 | 0 | 0 | 132 | 228 | 132 | 3252
+12 fives in which four share something | 60 | 96 | direct at once | 96 | 0 | 0 | 1464 | 1524 | 1464 | 27744
+12 fives in which four share something | 60 | 96 | 0, then direct by region | 96 | 0 | 0 | 144 | 264 | 144 | 3600
+12 fives in which four share something | 60 | 96 | 20, then direct by region | 96 | 20 | 0 | 144 | 284 | 164 | 3941
+12 fives in which four share something | 60 | 96 | all of the client, then direct by region | 96 | 144 | 0 | 144 | 408 | 312 | 6384
+12 fives in which four share something | 60 | 96 | ordinary alone | 84 to 96 | 146 | 0 | 0 | 206 | 172 | 3156
+12 fives in which four share something | 60 | 96 | joined (CA37R) | 96 | 168 | 0 | 0 | 228 | 216 | 3816
+12 fives in which four share something | 60 | 96 | the option | 96 | 0 | 0 | 144 | 264 | 144 | 3600
+16 fours with a common triple | 19 | 112 | direct at once | 112 | 0 | 0 | 236 | 255 | 236 | 4767
+16 fours with a common triple | 19 | 112 | 0, then direct by region | 112 | 0 | 0 | 236 | 274 | 236 | 4850
+16 fours with a common triple | 19 | 112 | 20, then direct by region | 112 | 20 | 0 | 236 | 294 | 256 | 5098
+16 fours with a common triple | 19 | 112 | all of the client, then direct by region | 112 | 100 | 0 | 236 | 374 | 385 | 6526
+16 fours with a common triple | 19 | 112 | ordinary alone | 112 to 128 | 100 | 0 | 0 | 119 | 149 | 1759
+16 fours with a common triple | 19 | 112 | joined (CA37R) | 112 | 100 | 16 | 0 | 136 | 151 | 1968
+16 fours with a common triple | 19 | 112 | the option | 112 | 0 | 0 | 236 | 274 | 236 | 4850
+the same with long hidden names | 19 | 112 | direct at once | 112 | 0 | 0 | 236 | 255 | 236 | 6230
+the same with long hidden names | 19 | 112 | 0, then direct by region | 112 | 0 | 0 | 236 | 274 | 236 | 7776
+the same with long hidden names | 19 | 112 | 20, then direct by region | 112 | 20 | 0 | 236 | 294 | 256 | 11104
+the same with long hidden names | 19 | 112 | all of the client, then direct by region | 112 | 220 | 0 | 236 | 494 | 505 | 48753
+the same with long hidden names | 19 | 112 | ordinary alone | 112 to 128 | 220 | 0 | 0 | 239 | 269 | 42523
+the same with long hidden names | 19 | 112 | joined (CA37R) | 112 | 220 | 16 | 0 | 256 | 271 | 44195
+the same with long hidden names | 19 | 112 | the option | 112 | 0 | 0 | 236 | 274 | 236 | 7776
+9 blocks that all share something | 9 | 511 | direct at once | 511 | 0 | 0 | 502 | 511 | 502 | 13563
+9 blocks that all share something | 9 | 511 | 0, then direct by region | 511 | 0 | 0 | 502 | 520 | 502 | 13572
+9 blocks that all share something | 9 | 511 | 20, then direct by region | 511 | 20 | 0 | 502 | 540 | 522 | 13792
+9 blocks that all share something | 9 | 511 | all of the client, then direct by region | 511 | 120 | 0 | 502 | 640 | 706 | 15732
+9 blocks that all share something | 9 | 511 | ordinary alone | 448 to 832 | 120 | 0 | 0 | 129 | 204 | 2169
+9 blocks that all share something | 9 | 511 | joined (CA37R) | 511 | 120 | 126 | 502 | 822 | 818 | 18168
+9 blocks that all share something | 9 | 511 | the option | 511 | 0 | 0 | 502 | 520 | 502 | 13572
+12 rings behind long hidden names | 48 | 84 | direct at once | 84 | 0 | 0 | 1188 | 1236 | 1188 | 25108
+12 rings behind long hidden names | 48 | 84 | 0, then direct by region | 84 | 0 | 0 | 1188 | 1284 | 1188 | 27700
+12 rings behind long hidden names | 48 | 84 | 20, then direct by region | 84 | 20 | 0 | 1188 | 1304 | 1208 | 29944
+12 rings behind long hidden names | 48 | 84 | all of the client, then direct by region | 84 | 1176 | 0 | 132 | 1404 | 1356 | 142636
+12 rings behind long hidden names | 48 | 84 | ordinary alone | 84 to 96 | 1176 | 0 | 0 | 1224 | 1224 | 137272
+12 rings behind long hidden names | 48 | 84 | joined (CA37R) | 84 | 1176 | 12 | 0 | 1248 | 1248 | 140116
+12 rings behind long hidden names | 48 | 84 | the option | 84 | 0 | 0 | 1188 | 1284 | 1188 | 27700
+11 blocks that all share something | 11 | 2047 | direct at once | 2047 | 0 | 0 | 2036 | 2047 | 2036 | 67199
+11 blocks that all share something | 11 | 2047 | 0, then direct by region | 2047 | 0 | 0 | 2036 | 2058 | 2036 | 67210
+11 blocks that all share something | 11 | 2047 | 20, then direct by region | 2047 | 20 | 0 | 2036 | 2078 | 2056 | 67470
+11 blocks that all share something | 11 | 2047 | all of the client, then direct by region | 2047 | 220 | 0 | 2036 | 2278 | 2421 | 72050
+11 blocks that all share something | 11 | 2047 | ordinary alone | 1792 to 3840 | 220 | 0 | 0 | 231 | 385 | 4851
+11 blocks that all share something | 11 | 2047 | joined (CA37R) | 2047 | 220 | 330 | 2036 | 2728 | 2661 | 79010
+11 blocks that all share something | 11 | 2047 | the option | 2047 | 0 | 0 | 2036 | 2058 | 2036 | 67210

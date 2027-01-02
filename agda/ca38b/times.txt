@@ -1,0 +1,285 @@
+ms for a process, the start included: median (range); allocated MB
+nothing | - | 3.7 (3.5 to 4.5); 0.1
+names, x up to 5 | CA37Q's selection alone | 3.9 (3.8 to 4.2); 0.1
+names, x up to 5 | selection alone | 3.8 (3.5 to 4.9); 0.1
+names, x up to 5 | ordinary | 4.1 (4.0 to 4.4); 0.9
+names, x up to 5 | target only | 4.9 (4.5 to 5.1); 1.3
+names, x up to 5 | CA37Q's caller | 4.2 (4.0 to 5.8); 0.9
+one guard, x up to 5 | CA37Q's selection alone | 3.9 (3.7 to 4.1); 0.1
+one guard, x up to 5 | selection alone | 4.0 (3.7 to 4.5); 0.1
+one guard, x up to 5 | ordinary | 4.3 (4.0 to 4.6); 1.0
+one guard, x up to 5 | target only | 5.4 (4.9 to 6.0); 2.4
+one guard, x up to 5 | CA37Q's caller | 4.5 (4.1 to 5.3); 1.0
+two, near the start, x up to 5 | CA37Q's selection alone | 4.0 (3.5 to 4.5); 0.1
+two, near the start, x up to 5 | selection alone | 3.8 (3.3 to 4.1); 0.2
+two, near the start, x up to 5 | ordinary | 4.3 (4.2 to 5.3); 1.1
+two, near the start, x up to 5 | target only | 5.4 (4.9 to 5.8); 2.5
+two, near the start, x up to 5 | CA37Q's caller | 4.0 (3.8 to 4.6); 0.1
+two, at the end, x up to 5 | CA37Q's selection alone | 3.9 (3.7 to 4.5); 0.2
+two, at the end, x up to 5 | selection alone | 4.0 (3.8 to 4.3); 0.2
+two, at the end, x up to 5 | ordinary | 4.6 (4.4 to 4.9); 1.1
+two, at the end, x up to 5 | target only | 5.5 (5.2 to 5.7); 2.5
+two, at the end, x up to 5 | CA37Q's caller | 3.9 (3.6 to 4.5); 0.2
+none: y is 1, x up to 5 | CA37Q's selection alone | 3.8 (3.7 to 4.5); 0.2
+none: y is 1, x up to 5 | selection alone | 4.2 (4.1 to 4.6); 0.7
+none: y is 1, x up to 5 | ordinary | 4.1 (3.7 to 4.5); 0.7
+none: y is 1, x up to 5 | target only | 4.4 (4.1 to 5.0); 0.7
+none: y is 1, x up to 5 | CA37Q's caller | 3.8 (3.6 to 4.7); 0.2
+none: three pairs, x up to 5 | CA37Q's selection alone | 3.8 (3.6 to 4.1); 0.2
+none: three pairs, x up to 5 | selection alone | 4.0 (3.5 to 4.1); 0.2
+none: three pairs, x up to 5 | ordinary | 4.1 (3.8 to 4.7); 0.2
+none: three pairs, x up to 5 | target only | 3.9 (3.6 to 4.3); 0.2
+none: three pairs, x up to 5 | CA37Q's caller | 3.7 (3.6 to 4.1); 0.2
+a contradiction, x up to 5 | CA37Q's selection alone | 4.0 (3.6 to 4.5); 0.1
+a contradiction, x up to 5 | selection alone | 4.1 (3.5 to 4.2); 0.1
+a contradiction, x up to 5 | ordinary | 3.9 (3.7 to 4.4); 0.2
+a contradiction, x up to 5 | target only | 4.1 (3.9 to 4.4); 0.4
+a contradiction, x up to 5 | CA37Q's caller | 4.0 (3.8 to 4.6); 0.2
+names, x up to 10 | CA37Q's selection alone | 3.9 (3.6 to 5.1); 0.1
+names, x up to 10 | selection alone | 3.7 (3.5 to 3.9); 0.1
+names, x up to 10 | ordinary | 5.6 (5.4 to 5.9); 4.3
+names, x up to 10 | target only | 8.2 (7.9 to 9.0); 8.9
+names, x up to 10 | CA37Q's caller | 6.2 (5.6 to 6.7); 4.3
+one guard, x up to 10 | CA37Q's selection alone | 4.2 (3.8 to 4.9); 0.2
+one guard, x up to 10 | selection alone | 3.9 (3.6 to 4.1); 0.2
+one guard, x up to 10 | ordinary | 5.9 (5.8 to 6.5); 4.6
+one guard, x up to 10 | target only | 10.2 (9.8 to 11.0); 14.1
+one guard, x up to 10 | CA37Q's caller | 6.1 (5.7 to 6.9); 4.6
+two, near the start, x up to 10 | CA37Q's selection alone | 4.0 (3.8 to 4.6); 0.2
+two, near the start, x up to 10 | selection alone | 4.1 (3.8 to 4.5); 0.2
+two, near the start, x up to 10 | ordinary | 6.3 (5.7 to 6.8); 4.6
+two, near the start, x up to 10 | target only | 10.1 (9.3 to 10.8); 14.1
+two, near the start, x up to 10 | CA37Q's caller | 4.0 (3.8 to 4.7); 0.2
+two, at the end, x up to 10 | CA37Q's selection alone | 3.9 (3.6 to 4.5); 0.2
+two, at the end, x up to 10 | selection alone | 4.0 (3.8 to 4.4); 0.3
+two, at the end, x up to 10 | ordinary | 6.3 (5.8 to 6.8); 4.7
+two, at the end, x up to 10 | target only | 10.1 (9.8 to 10.9); 14.3
+two, at the end, x up to 10 | CA37Q's caller | 3.9 (3.6 to 4.5); 0.2
+none: y is 1, x up to 10 | CA37Q's selection alone | 4.1 (3.8 to 4.5); 0.5
+none: y is 1, x up to 10 | selection alone | 7.8 (7.5 to 8.3); 11.8
+none: y is 1, x up to 10 | ordinary | 7.8 (7.3 to 8.5); 11.8
+none: y is 1, x up to 10 | target only | 7.9 (7.5 to 8.8); 11.8
+none: y is 1, x up to 10 | CA37Q's caller | 4.0 (3.7 to 4.2); 0.5
+none: three pairs, x up to 10 | CA37Q's selection alone | 3.8 (3.7 to 4.4); 0.2
+none: three pairs, x up to 10 | selection alone | 4.0 (3.7 to 4.9); 0.3
+none: three pairs, x up to 10 | ordinary | 3.9 (3.8 to 4.6); 0.3
+none: three pairs, x up to 10 | target only | 3.9 (3.7 to 4.4); 0.3
+none: three pairs, x up to 10 | CA37Q's caller | 4.0 (3.8 to 4.5); 0.2
+a contradiction, x up to 10 | CA37Q's selection alone | 4.0 (3.8 to 4.6); 0.2
+a contradiction, x up to 10 | selection alone | 3.9 (3.8 to 4.6); 0.2
+a contradiction, x up to 10 | ordinary | 3.8 (3.7 to 4.1); 0.2
+a contradiction, x up to 10 | target only | 4.3 (4.1 to 4.6); 1.0
+a contradiction, x up to 10 | CA37Q's caller | 3.8 (3.7 to 4.4); 0.2
+names, x up to 20 | CA37Q's selection alone | 4.1 (3.6 to 5.0); 0.2
+names, x up to 20 | selection alone | 4.0 (3.7 to 4.3); 0.2
+names, x up to 20 | ordinary | 12.8 (12.2 to 13.6); 28.2
+names, x up to 20 | target only | 38.8 (37.4 to 39.8); 113.9
+names, x up to 20 | CA37Q's caller | 12.3 (12.1 to 13.0); 28.2
+one guard, x up to 20 | CA37Q's selection alone | 3.9 (3.6 to 4.0); 0.2
+one guard, x up to 20 | selection alone | 3.9 (3.7 to 4.1); 0.2
+one guard, x up to 20 | ordinary | 12.8 (12.5 to 13.7); 28.6
+one guard, x up to 20 | target only | 50.1 (49.0 to 51.8); 160.1
+one guard, x up to 20 | CA37Q's caller | 13.1 (12.5 to 13.4); 28.6
+two, near the start, x up to 20 | CA37Q's selection alone | 3.9 (3.7 to 4.2); 0.3
+two, near the start, x up to 20 | selection alone | 4.1 (3.8 to 4.3); 0.3
+two, near the start, x up to 20 | ordinary | 13.7 (12.6 to 14.1); 28.7
+two, near the start, x up to 20 | target only | 49.5 (49.4 to 52.1); 160.2
+two, near the start, x up to 20 | CA37Q's caller | 3.8 (3.7 to 4.1); 0.3
+two, at the end, x up to 20 | CA37Q's selection alone | 4.1 (3.9 to 4.4); 0.4
+two, at the end, x up to 20 | selection alone | 4.1 (3.8 to 4.2); 0.6
+two, at the end, x up to 20 | ordinary | 14.1 (13.8 to 14.4); 29.1
+two, at the end, x up to 20 | target only | 51.3 (50.5 to 54.7); 160.7
+two, at the end, x up to 20 | CA37Q's caller | 4.2 (4.1 to 4.7); 0.4
+none: y is 1, x up to 20 | CA37Q's selection alone | 5.4 (4.9 to 5.8); 2.8
+none: y is 1, x up to 20 | selection alone | 77.1 (76.4 to 78.4); 298.4
+none: y is 1, x up to 20 | ordinary | 77.8 (76.8 to 80.1); 298.4
+none: y is 1, x up to 20 | target only | 77.5 (76.5 to 78.6); 298.4
+none: y is 1, x up to 20 | CA37Q's caller | 5.3 (5.0 to 5.9); 2.8
+none: three pairs, x up to 20 | CA37Q's selection alone | 4.0 (3.8 to 5.0); 0.5
+none: three pairs, x up to 20 | selection alone | 4.4 (4.0 to 6.2); 0.9
+none: three pairs, x up to 20 | ordinary | 4.3 (4.0 to 4.7); 0.9
+none: three pairs, x up to 20 | target only | 4.4 (4.1 to 4.6); 0.9
+none: three pairs, x up to 20 | CA37Q's caller | 4.0 (3.8 to 4.3); 0.5
+a contradiction, x up to 20 | CA37Q's selection alone | 3.9 (3.6 to 4.3); 0.3
+a contradiction, x up to 20 | selection alone | 4.0 (3.7 to 4.2); 0.3
+a contradiction, x up to 20 | ordinary | 4.2 (4.0 to 5.1); 0.4
+a contradiction, x up to 20 | target only | 6.7 (6.3 to 7.9); 4.3
+a contradiction, x up to 20 | CA37Q's caller | 4.1 (3.7 to 4.4); 0.4
+names, x up to 30 | CA37Q's selection alone | 3.9 (3.6 to 4.3); 0.3
+names, x up to 30 | selection alone | 3.9 (3.5 to 4.8); 0.3
+names, x up to 30 | ordinary | 36.4 (35.4 to 39.3); 92.9
+names, x up to 30 | target only | 182.1 (178.4 to 186.2); 617.0
+names, x up to 30 | CA37Q's caller | 37.1 (35.7 to 39.3); 92.9
+one guard, x up to 30 | CA37Q's selection alone | 4.1 (3.9 to 4.8); 0.3
+one guard, x up to 30 | selection alone | 4.0 (3.8 to 4.5); 0.3
+one guard, x up to 30 | ordinary | 39.3 (38.2 to 41.7); 93.3
+one guard, x up to 30 | target only | 219.1 (216.2 to 227.7); 798.6
+one guard, x up to 30 | CA37Q's caller | 39.7 (37.8 to 49.0); 93.3
+two, near the start, x up to 30 | CA37Q's selection alone | 4.0 (3.9 to 5.3); 0.4
+two, near the start, x up to 30 | selection alone | 4.1 (3.9 to 4.6); 0.5
+two, near the start, x up to 30 | ordinary | 38.2 (36.6 to 41.6); 93.5
+two, near the start, x up to 30 | target only | 217.0 (212.6 to 221.4); 798.8
+two, near the start, x up to 30 | CA37Q's caller | 3.9 (3.7 to 4.3); 0.4
+two, at the end, x up to 30 | CA37Q's selection alone | 4.4 (4.1 to 5.0); 0.8
+two, at the end, x up to 30 | selection alone | 4.5 (4.3 to 4.9); 1.3
+two, at the end, x up to 30 | ordinary | 42.5 (41.6 to 43.6); 94.6
+two, at the end, x up to 30 | target only | 220.8 (215.8 to 223.8); 800.0
+two, at the end, x up to 30 | CA37Q's caller | 4.2 (3.9 to 4.9); 0.8
+none: y is 1, x up to 30 | CA37Q's selection alone | 7.8 (7.5 to 8.6); 8.7
+none: y is 1, x up to 30 | selection alone | 591.2 (587.5 to 836.2); 2112.7
+none: y is 1, x up to 30 | ordinary | 586.3 (582.7 to 789.2); 2112.7
+none: y is 1, x up to 30 | target only | 591.0 (581.3 to 598.6); 2112.7
+none: y is 1, x up to 30 | CA37Q's caller | 7.7 (7.4 to 9.7); 8.7
+none: three pairs, x up to 30 | CA37Q's selection alone | 4.4 (4.1 to 4.8); 0.9
+none: three pairs, x up to 30 | selection alone | 4.7 (4.6 to 5.3); 2.0
+none: three pairs, x up to 30 | ordinary | 4.9 (4.5 to 5.4); 2.0
+none: three pairs, x up to 30 | target only | 4.8 (4.6 to 5.4); 2.0
+none: three pairs, x up to 30 | CA37Q's caller | 4.4 (4.2 to 4.7); 0.9
+a contradiction, x up to 30 | CA37Q's selection alone | 4.0 (3.8 to 4.4); 0.4
+a contradiction, x up to 30 | selection alone | 4.1 (3.9 to 4.3); 0.4
+a contradiction, x up to 30 | ordinary | 4.4 (4.1 to 4.7); 0.6
+a contradiction, x up to 30 | target only | 10.5 (10.1 to 11.4); 12.2
+a contradiction, x up to 30 | CA37Q's caller | 4.4 (4.1 to 4.9); 0.6
+
+most live kB that a collection saw, one process each, -A64k -G1
+nothing | - | 53
+names, x up to 5 | CA37Q's selection alone | 69
+names, x up to 5 | selection alone | 69
+names, x up to 5 | ordinary | 81
+names, x up to 5 | target only | 98
+names, x up to 5 | CA37Q's caller | 81
+one guard, x up to 5 | CA37Q's selection alone | 70
+one guard, x up to 5 | selection alone | 70
+one guard, x up to 5 | ordinary | 86
+one guard, x up to 5 | target only | 119
+one guard, x up to 5 | CA37Q's caller | 86
+two, near the start, x up to 5 | CA37Q's selection alone | 69
+two, near the start, x up to 5 | selection alone | 71
+two, near the start, x up to 5 | ordinary | 87
+two, near the start, x up to 5 | target only | 128
+two, near the start, x up to 5 | CA37Q's caller | 69
+two, at the end, x up to 5 | CA37Q's selection alone | 69
+two, at the end, x up to 5 | selection alone | 69
+two, at the end, x up to 5 | ordinary | 90
+two, at the end, x up to 5 | target only | 131
+two, at the end, x up to 5 | CA37Q's caller | 69
+none: y is 1, x up to 5 | CA37Q's selection alone | 71
+none: y is 1, x up to 5 | selection alone | 73
+none: y is 1, x up to 5 | ordinary | 73
+none: y is 1, x up to 5 | target only | 73
+none: y is 1, x up to 5 | CA37Q's caller | 72
+none: three pairs, x up to 5 | CA37Q's selection alone | 71
+none: three pairs, x up to 5 | selection alone | 71
+none: three pairs, x up to 5 | ordinary | 71
+none: three pairs, x up to 5 | target only | 71
+none: three pairs, x up to 5 | CA37Q's caller | 71
+a contradiction, x up to 5 | CA37Q's selection alone | 70
+a contradiction, x up to 5 | selection alone | 70
+a contradiction, x up to 5 | ordinary | 74
+a contradiction, x up to 5 | target only | 82
+a contradiction, x up to 5 | CA37Q's caller | 74
+names, x up to 10 | CA37Q's selection alone | 70
+names, x up to 10 | selection alone | 70
+names, x up to 10 | ordinary | 106
+names, x up to 10 | target only | 182
+names, x up to 10 | CA37Q's caller | 106
+one guard, x up to 10 | CA37Q's selection alone | 70
+one guard, x up to 10 | selection alone | 70
+one guard, x up to 10 | ordinary | 115
+one guard, x up to 10 | target only | 199
+one guard, x up to 10 | CA37Q's caller | 115
+two, near the start, x up to 10 | CA37Q's selection alone | 73
+two, near the start, x up to 10 | selection alone | 73
+two, near the start, x up to 10 | ordinary | 119
+two, near the start, x up to 10 | target only | 228
+two, near the start, x up to 10 | CA37Q's caller | 73
+two, at the end, x up to 10 | CA37Q's selection alone | 72
+two, at the end, x up to 10 | selection alone | 72
+two, at the end, x up to 10 | ordinary | 124
+two, at the end, x up to 10 | target only | 237
+two, at the end, x up to 10 | CA37Q's caller | 73
+none: y is 1, x up to 10 | CA37Q's selection alone | 75
+none: y is 1, x up to 10 | selection alone | 75
+none: y is 1, x up to 10 | ordinary | 76
+none: y is 1, x up to 10 | target only | 76
+none: y is 1, x up to 10 | CA37Q's caller | 75
+none: three pairs, x up to 10 | CA37Q's selection alone | 74
+none: three pairs, x up to 10 | selection alone | 75
+none: three pairs, x up to 10 | ordinary | 75
+none: three pairs, x up to 10 | target only | 75
+none: three pairs, x up to 10 | CA37Q's caller | 74
+a contradiction, x up to 10 | CA37Q's selection alone | 71
+a contradiction, x up to 10 | selection alone | 71
+a contradiction, x up to 10 | ordinary | 75
+a contradiction, x up to 10 | target only | 121
+a contradiction, x up to 10 | CA37Q's caller | 75
+names, x up to 20 | CA37Q's selection alone | 75
+names, x up to 20 | selection alone | 75
+names, x up to 20 | ordinary | 202
+names, x up to 20 | target only | 527
+names, x up to 20 | CA37Q's caller | 203
+one guard, x up to 20 | CA37Q's selection alone | 79
+one guard, x up to 20 | selection alone | 79
+one guard, x up to 20 | ordinary | 225
+one guard, x up to 20 | target only | 658
+one guard, x up to 20 | CA37Q's caller | 225
+two, near the start, x up to 20 | CA37Q's selection alone | 74
+two, near the start, x up to 20 | selection alone | 77
+two, near the start, x up to 20 | ordinary | 211
+two, near the start, x up to 20 | target only | 704
+two, near the start, x up to 20 | CA37Q's caller | 75
+two, at the end, x up to 20 | CA37Q's selection alone | 79
+two, at the end, x up to 20 | selection alone | 79
+two, at the end, x up to 20 | ordinary | 250
+two, at the end, x up to 20 | target only | 760
+two, at the end, x up to 20 | CA37Q's caller | 80
+none: y is 1, x up to 20 | CA37Q's selection alone | 81
+none: y is 1, x up to 20 | selection alone | 81
+none: y is 1, x up to 20 | ordinary | 82
+none: y is 1, x up to 20 | target only | 82
+none: y is 1, x up to 20 | CA37Q's caller | 82
+none: three pairs, x up to 20 | CA37Q's selection alone | 79
+none: three pairs, x up to 20 | selection alone | 81
+none: three pairs, x up to 20 | ordinary | 81
+none: three pairs, x up to 20 | target only | 81
+none: three pairs, x up to 20 | CA37Q's caller | 79
+a contradiction, x up to 20 | CA37Q's selection alone | 77
+a contradiction, x up to 20 | selection alone | 78
+a contradiction, x up to 20 | ordinary | 97
+a contradiction, x up to 20 | target only | 266
+a contradiction, x up to 20 | CA37Q's caller | 97
+names, x up to 30 | CA37Q's selection alone | 83
+names, x up to 30 | selection alone | 83
+names, x up to 30 | ordinary | 389
+names, x up to 30 | target only | 1548
+names, x up to 30 | CA37Q's caller | 392
+one guard, x up to 30 | CA37Q's selection alone | 87
+one guard, x up to 30 | selection alone | 87
+one guard, x up to 30 | ordinary | 430
+one guard, x up to 30 | target only | 1716
+one guard, x up to 30 | CA37Q's caller | 430
+two, near the start, x up to 30 | CA37Q's selection alone | 80
+two, near the start, x up to 30 | selection alone | 82
+two, near the start, x up to 30 | ordinary | 395
+two, near the start, x up to 30 | target only | 1876
+two, near the start, x up to 30 | CA37Q's caller | 80
+two, at the end, x up to 30 | CA37Q's selection alone | 87
+two, at the end, x up to 30 | selection alone | 87
+two, at the end, x up to 30 | ordinary | 470
+two, at the end, x up to 30 | target only | 1762
+two, at the end, x up to 30 | CA37Q's caller | 88
+none: y is 1, x up to 30 | CA37Q's selection alone | 90
+none: y is 1, x up to 30 | selection alone | 90
+none: y is 1, x up to 30 | ordinary | 91
+none: y is 1, x up to 30 | target only | 91
+none: y is 1, x up to 30 | CA37Q's caller | 91
+none: three pairs, x up to 30 | CA37Q's selection alone | 88
+none: three pairs, x up to 30 | selection alone | 90
+none: three pairs, x up to 30 | ordinary | 90
+none: three pairs, x up to 30 | target only | 90
+none: three pairs, x up to 30 | CA37Q's caller | 88
+a contradiction, x up to 30 | CA37Q's selection alone | 87
+a contradiction, x up to 30 | selection alone | 87
+a contradiction, x up to 30 | ordinary | 116
+a contradiction, x up to 30 | target only | 706
+a contradiction, x up to 30 | CA37Q's caller | 116

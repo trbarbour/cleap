@@ -1,0 +1,31 @@
+a whole process for one request, reading and printing included; one warm-up, then 7 rounds in mixed order; none was stopped by the limits of 60 s and 2 GB
+live: the most that a collection saw in one more run with -G1 -A64k
+input | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.66 (0.55-0.72) | 0.07 | 0.05
+12 rings, after the client with credit 0 | CA37G | 23.84 (23.40-24.89) | 78.99 | 1.12
+12 rings, after the client with credit 0 | with the ledger | 15.36 (14.89-15.91) | 30.57 | 1.12
+12 rings, after the client with credit 100 | CA37G | 47.19 (46.86-47.99) | 114.13 | 1.12
+12 rings, after the client with credit 100 | with the ledger | 39.27 (38.95-50.12) | 65.95 | 1.12
+12 rings, after the client with all it wants | CA37G | 59.95 (59.41-67.34) | 131.09 | 1.12
+12 rings, after the client with all it wants | with the ledger | 51.29 (50.41-52.09) | 82.48 | 1.12
+12 fives in which four share something, after the client with all it wants | CA37G | 107.31 (106.61-110.19) | 212.39 | 2.02
+12 fives in which four share something, after the client with all it wants | with the ledger | 97.86 (95.94-100.70) | 153.16 | 2.02
+16 fours with a common triple, after the client with all it wants | CA37G | 12.98 (12.55-13.34) | 29.78 | 0.29
+16 fours with a common triple, after the client with all it wants | with the ledger | 11.99 (11.82-12.18) | 24.39 | 0.33
+the same with long hidden names, after the client with all it wants | CA37G | 251.50 (247.93-258.91) | 1210.76 | 2.41
+the same with long hidden names, after the client with all it wants | with the ledger | 250.87 (247.79-256.05) | 1205.37 | 2.44
+9 blocks that all share something, after the client with credit 60 | CA37G | 27.38 (27.11-28.04) | 93.18 | 2.19
+9 blocks that all share something, after the client with credit 60 | with the ledger | 28.30 (27.77-28.82) | 95.74 | 2.18
+12 rings, answers given | CA37G | 16.23 (16.10-16.63) | 65.51 | 0.49
+12 rings, answers given | no answer | 18.25 (17.82-18.33) | 68.80 | 0.51
+12 rings, answers given | 20 zeros | 19.24 (18.86-19.54) | 68.09 | 0.53
+12 rings, answers given | all zeros | 20.65 (20.23-21.24) | 34.26 | 0.59
+12 rings, answers given | all zeros, other order | 20.60 (20.01-20.95) | 34.26 | 0.59
+12 rings, answers given | all zeros, and a false 0 beside each other answer | 24.22 (23.69-24.73) | 38.14 | 0.59
+9 blocks that all share something, answers given | CA37G | 25.91 (25.71-26.41) | 89.46 | 2.20
+9 blocks that all share something, answers given | no answer | 27.05 (26.61-31.60) | 90.01 | 2.19
+9 blocks that all share something, answers given | 36 positive answers, and a false 0 beside each | 26.69 (26.23-27.06) | 90.22 | 2.20
+64 blocks that share nothing, answers given | CA37G | 14.31 (14.18-14.64) | 56.01 | 0.33
+64 blocks that share nothing, answers given | no answer | 18.13 (17.88-18.45) | 62.86 | 0.34
+64 blocks that share nothing, answers given | 100 zeros | 19.10 (18.53-25.73) | 61.92 | 0.41
+64 blocks that share nothing, answers given | all zeros | 41.42 (41.24-42.11) | 52.40 | 0.78

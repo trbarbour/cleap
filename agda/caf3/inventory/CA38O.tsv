@@ -1,0 +1,12 @@
+# Step CA38O. ../gate.py explains the kinds.
+driver	ca38o/Main.agda	--cubical-compatible	CA38O.Program as a program; what ca38o/run.py compares, counts and times
+library	ca38o/ca38o.agda-lib	name: cleap-agda-ca38o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA38O/Check.agda	--safe --cubical-compatible
+core-root	clients/CA38O/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA38O/Lines.agda	--safe --cubical-compatible	small cases of the whole client on text, and that a line which passes the check gets CA37O's answer
+core-root	clients/CA38O/Means.agda	--safe --cubical-compatible
+support-root	clients/CA38O/Program.agda	--safe --cubical-compatible	checks a line of CA37O.Program by its length and the digits of its numerals, and passes it on or says why not; what ca38o/run.py compares, counts and times when compiled
+core-root	clients/CA38O/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA38O/OneLonger.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38O/SizeFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38O/ZerosCount.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,34 @@
+the start of a process takes 4.6 ms (4.5 to 4.8)
+line | way | answer | median ms (least to most) | allocated MB | most live MB
+2,000 pages of 10 rows | no check | 2000 20000 0 0 2000 2000+0 | 1/1+0 999997999 commands 10 0 0 0 2000 1000000000 rows left; 400000+20000 420000 more cut | 18.2 (17.7 to 36.1) | 23.9 | 0.18
+2,000 pages of 10 rows | 200 characters, 20 digits | 2000 20000 0 0 2000 2000+0 | 1/1+0 999997999 commands 10 0 0 0 2000 1000000000 rows left; 400000+20000 420000 more cut | 18.1 (17.2 to 19.4) | 24.0 | 0.16
+a numeral of 1,000 digits | no check | too large 0 1+0 | 5.2 (5.0 to 6.2) | 0.8 | 0.11
+a numeral of 1,000 digits | 20 digits | too many digits | 4.6 (4.4 to 5.0) | 0.4 | 0.04
+a numeral of 1,000 digits | 1,000 digits | too large 0 1+0 | 5.5 (5.0 to 6.1) | 1.2 | 0.08
+a numeral of 1,000 digits | verdict only | fine | 4.7 (4.5 to 5.7) | 0.5 | 0.04
+a numeral of 4,000 digits | no check | too large 0 1+0 | 7.7 (6.8 to 8.2) | 8.1 | 0.30
+a numeral of 4,000 digits | 20 digits | too many digits | 5.4 (5.1 to 6.0) | 1.3 | 0.04
+a numeral of 4,000 digits | 4,000 digits | too large 0 1+0 | 8.1 (7.6 to 9.0) | 9.6 | 0.29
+a numeral of 4,000 digits | verdict only | fine | 5.3 (5.1 to 7.6) | 1.6 | 0.04
+a numeral of 16,000 digits | no check | too large 0 1+0 | 47.3 (46.1 to 53.3) | 111.7 | 1.10
+a numeral of 16,000 digits | 20 digits | too many digits | 7.2 (6.9 to 7.3) | 5.1 | 0.05
+a numeral of 16,000 digits | 16,000 digits | too large 0 1+0 | 51.2 (48.2 to 52.8) | 117.6 | 1.10
+a numeral of 16,000 digits | verdict only | fine | 7.5 (6.8 to 7.8) | 6.0 | 0.05
+100,000 digits that nothing reads | no check | 9 0 1+0 | 14.9 (14.1 to 16.6) | 16.3 | 3.36
+100,000 digits that nothing reads | 20 digits | too many digits | 12.5 (12.2 to 13.9) | 31.5 | 0.17
+100,000 zeros and a 9 | no check | 9 0 1+0 | 22.6 (21.8 to 30.5) | 24.5 | 6.55
+100,000 zeros and a 9 | 1 digit | 9 0 1+0 | 29.2 (28.8 to 32.0) | 57.3 | 6.55
+100,000 zeros and a 9 | verdict only | fine | 14.2 (13.7 to 15.5) | 33.1 | 0.17
+5,000,000 characters | 200 characters, 20 digits | too long | 37.8 (37.4 to 39.0) | 11.6 | 5.24
+64,000 digits in numerals of 16, all used | no check | 1 0 8001+4000 | 25.1 (24.2 to 28.1) | 33.9 | 3.70
+64,000 digits in numerals of 16, all used | 16 digits | 1 0 8001+4000 | 34.4 (32.2 to 40.8) | 73.2 | 3.70
+64,000 digits in numerals of 16, all used | verdict only | fine | 14.9 (14.7 to 16.4) | 39.7 | 0.19
+64,000 digits in numerals of 1,000, all used | no check | 1 0 129+64 | 29.9 (27.8 to 36.1) | 47.8 | 2.20
+64,000 digits in numerals of 1,000, all used | 1,000 digits | 1 0 129+64 | 33.7 (31.3 to 37.7) | 72.0 | 2.23
+64,000 digits in numerals of 1,000, all used | verdict only | fine | 11.5 (11.2 to 11.6) | 24.4 | 0.14
+64,000 digits in numerals of 16,000, all used | no check | 1 0 9+4 | 235.9 (221.2 to 244.3) | 558.1 | 3.23
+64,000 digits in numerals of 16,000, all used | 16,000 digits | 1 0 9+4 | 239.6 (232.0 to 274.2) | 587.6 | 3.23
+64,000 digits in numerals of 16,000, all used | verdict only | fine | 12.3 (11.6 to 13.0) | 29.8 | 0.15
+64,000 digits in numerals of 64,000, all used | no check | 1 0 3+1 | 1136.8 (1106.3 to 1275.0) | 3444.3 | 6.41
+64,000 digits in numerals of 64,000, all used | 64,000 digits | 1 0 3+1 | 1135.5 (1111.2 to 1169.7) | 3491.4 | 6.41
+64,000 digits in numerals of 64,000, all used | verdict only | fine | 15.7 (15.5 to 17.7) | 47.5 | 0.20
