@@ -1,0 +1,80 @@
+== judge 21
+seed 21: 40 queries, 2 of them with more than eight alternatives, 215 requests, 0 errors
+  change, at most eight: a number: 27
+  change, at most eight: no number helps: 70
+  change, more than eight alternatives: not read: 8
+  find, at most eight: truth no, reply no: 97
+  find, at most eight: truth yes, reply yes: 110
+  find, more than eight alternatives: truth no, reply open: 8
+  show, at most eight: truth no, reply no: 24
+  show, at most eight: truth no, reply open: 73
+  show, at most eight: truth yes, reply open: 83
+  show, at most eight: truth yes, reply yes: 27
+  show, more than eight alternatives: truth no, reply open: 8
+FAULTS: 0
+== judge 22
+seed 22: 40 queries, 1 of them with more than eight alternatives, 208 requests, 0 errors
+  change, at most eight: a number: 33
+  change, at most eight: no number helps: 77
+  change, more than eight alternatives: undecided: 2
+  find, at most eight: truth no, reply no: 110
+  find, at most eight: truth yes, reply yes: 92
+  find, more than eight alternatives: truth no, reply open: 2
+  find, more than eight alternatives: truth yes, reply open: 1
+  find, more than eight alternatives: truth yes, reply yes: 3
+  show, at most eight: truth no, reply no: 25
+  show, at most eight: truth no, reply open: 85
+  show, at most eight: truth yes, reply open: 83
+  show, at most eight: truth yes, reply yes: 9
+  show, more than eight alternatives: truth no, reply open: 2
+  show, more than eight alternatives: truth yes, reply open: 4
+FAULTS: 0
+== judge before21
+seed 21: 40 queries, 0 of them with more than eight alternatives, 215 requests, 0 errors
+  change, at most eight: a number: 4
+  change, at most eight: no number helps: 9
+  change, at most eight: not read: 55
+  change, at most eight: undecided: 37
+  find, at most eight: truth no, reply no: 12
+  find, at most eight: truth no, reply open: 93
+  find, at most eight: truth yes, reply open: 45
+  find, at most eight: truth yes, reply yes: 65
+  show, at most eight: truth no, reply no: 8
+  show, at most eight: truth no, reply open: 97
+  show, at most eight: truth yes, reply open: 110
+FAULTS: 0
+== judge-old old16
+seed 16: 40 queries, 1 of them with more than eight alternatives, 210 requests, 0 errors
+  change, at most eight: a number: 29
+  change, at most eight: no number helps: 77
+  change, more than eight alternatives: undecided: 4
+  find, at most eight: truth no, reply no: 106
+  find, at most eight: truth yes, reply yes: 100
+  find, more than eight alternatives: truth no, reply open: 4
+  show, at most eight: truth no, reply no: 8
+  show, at most eight: truth no, reply open: 98
+  show, at most eight: truth yes, reply open: 92
+  show, at most eight: truth yes, reply yes: 8
+  show, more than eight alternatives: truth no, reply open: 4
+FAULTS: 0
+== same m226_16 old16
+496 messages, 19 differ
+  q16_2, graph: q16_2: a graph with a case for each value | q16_2: a graph with a case for each value
+  q16_2, table: #logic_neg_table q16_2: rules [guardAtom, | #logic_neg_table q16_2: rules [guardAtom,
+  q16_2 6 6 any plain, find: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards wit | has a result: 6, by alternative 5 of 5, with unknown 1 = 5, unknown 2 = 2 and unknown 3 = 0
+  q16_2 6 6 any plain, show: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the t | unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the t
+  q16_2 6 6 6 plain, find: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards wit | has a result: 6, by alternative 5 of 5, with unknown 1 = 5, unknown 2 = 2 and unknown 3 = 0
+  q16_2 6 6 6 plain, show: unanswered: no rule of the table applies (the checker is exact for the table at this input) | unanswered: no rule of the table applies (the checker is exact for the table at this input)
+  q16_2 6 6 0 n, find: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards wit | this value is excluded, since no alternative has it:
+  q16_2 6 6 0 n, show: unanswered: no rule of the table applies (the checker is exact for the table at this input) | unanswered: no rule of the table applies (the checker is exact for the table at this input)
+  q16_2 3 2 any plain, find: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards wit | has a result: 2, by alternative 5 of 5, with unknown 1 = 2, unknown 2 = 2 and unknown 3 = 0
+  q16_2 3 2 any plain, show: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the t | unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the t
+  q16_2 3 2 2 plain, find: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards wit | has a result: 2, by alternative 5 of 5, with unknown 1 = 2, unknown 2 = 2 and unknown 3 = 0
+  q16_2 3 2 2 plain, show: unanswered: no rule of the table applies (the checker is exact for the table at this input) | unanswered: no rule of the table applies (the checker is exact for the table at this input)
+  q16_2 3 2 1 m, find: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards wit | this value is excluded, since no alternative has it:
+  q16_2 3 2 1 m, show: unanswered: no rule of the table applies (the checker is exact for the table at this input) | unanswered: no rule of the table applies (the checker is exact for the table at this input)
+  q16_34, graph: q16_34: a graph with a case for each value | q16_34: a graph of the query as it was written, since it has 9 alternatives and the search reads 8
+  q16_34 0 6 any m, find: undecided by the fast search: | undecided by the fast search:
+  q16_34 0 6 8 m, find: undecided by the fast search: | undecided by the fast search:
+  q16_34 5 4 any m, find: undecided by the fast search: | undecided by the fast search:
+  q16_34 5 4 4 m, find: undecided by the fast search: | undecided by the fast search:
