@@ -93,6 +93,8 @@ The table has no evidence at all where an unknown is used twice beside another. 
 
 `#logic_neg_show (explaining)` should use this. The change is one line and its import (`scripts/m218/adopt.patch`): `M191Explain.Read.orSum` asks `M218Joint.tree`. It was tried: the tests of steps M191, M201, M214 and M218 pass but for the two outputs, in M214 and M218, that show today's reason. It is a small change to a public command, so it is a question for Tim.
 
+**Since then**: Tim chose "Yes, add it". Step M218A did it (`doc/reports/REPORT-M218A.md`), and the patch, `M218Explain` and `#m218_show` are gone.
+
 ## 8. To repeat it
 
-`lake build Cleap.Tests.M218Tests` computes the explanations again. For the count: `lake build` in `scripts/m218`, then `python3 scripts/m218/run.py ask DIR` (9 minutes, four processes) and `time DIR` (1 minute). `python3 scripts/m218/run.py tables scripts/m218/runs.jsonl scripts/m218/times.jsonl` judges the recorded answers and prints `summary.txt`.
+`lake build Cleap.Tests.M218Tests` computes the explanations again. For the count, at commit a06bf4249, which still has the private command: `lake build` in `scripts/m218`, then `python3 scripts/m218/run.py ask DIR` (9 minutes, four processes) and `time DIR` (1 minute). `python3 scripts/m218/run.py tables scripts/m218/runs.jsonl scripts/m218/times.jsonl` judges the recorded answers and prints `summary.txt`.

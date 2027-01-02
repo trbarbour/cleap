@@ -1,0 +1,20 @@
+landed: library 373 s, clients 44 s, CA38P 12 s; as said
+touched: library 23 s, clients 44 s, CA38P 12 s; as said
+renamed: library 23 s, clients 0 s, CA38P 0 s; as said
+  CA37A/Caller.agda: CA37A/Hidden.agda:59.7-14: error: [GenericDocError] CA37A.Hidden: not used there: CA35B.Language.say when checking that the expression unquote the-say has type
+  CA37B/Caller.agda: CA37B/Hidden.agda:72.15-23: error: [GenericDocError] CA37B.Hidden: not used there: CA35B.Run.tested-rows when checking that the expression unquote the-rows has type
+  CA37Q/Caller.agda: CA37A/Hidden.agda:59.7-14: error: [GenericDocError] CA37A.Hidden: not used there: CA35B.Language.say when checking that the expression unquote the-say has type
+  CA38P/Replies.agda: CA37A/Hidden.agda:59.7-14: error: [GenericDocError] CA37A.Hidden: not used there: CA35B.Language.say when checking that the expression unquote the-say has type
+changed: library 24 s, clients 0 s, CA38P 0 s; as said
+  CA37A/Caller.agda: CA37A/Lists.agda:204.18-22: error: [UnequalTerms] CA35B.Language.same? false b != not b of type Bool when checking that the expression refl has type
+  CA37Q/Caller.agda: CA37A/Lists.agda:204.18-22: error: [UnequalTerms] CA35B.Language.same? false b != not b of type Bool when checking that the expression refl has type
+  CA38P/Replies.agda: CA37A/Lists.agda:204.18-22: error: [UnequalTerms] CA35B.Language.same? false b != not b of type Bool when checking that the expression refl has type
+beside: library 24 s, clients 46 s, CA38P 11 s; as said
+renamed-beside: library 24 s, clients 46 s, CA38P 11 s; as said
+changed-beside: library 24 s, clients 48 s, CA38P 11 s; as said
+last-pair-beside: library 14 s, clients 0 s, CA38P 0 s; as said
+  CA36A/Wider.agda:197.37-90: error: [UnequalTerms] or-else _x_464 (first-of m (λ i → k (suc i))) != found (CA36A.Wider.by m h (inl x) w) of type Maybe Pair-and-names
+last-pair-untold: library 24 s, clients 0 s, CA38P 0 s; as said
+  CA37A/Caller.agda: CA38P/Statements.agda:17.6-16: error: [NoSuchModule] No module First-pair in scope when scope checking the declaration
+  CA37Q/Caller.agda: CA38P/Statements.agda:17.6-16: error: [NoSuchModule] No module First-pair in scope when scope checking the declaration
+  CA38P/Replies.agda: CA38P/Statements.agda:17.6-16: error: [NoSuchModule] No module First-pair in scope when scope checking the declaration

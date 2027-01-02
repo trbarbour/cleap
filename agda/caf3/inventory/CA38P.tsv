@@ -1,0 +1,9 @@
+# Step CA38P. ../gate.py explains the kinds.
+core-root	clients/CA38P/Blocked.agda	--safe --cubical-compatible
+core-root	clients/CA38P/Holds.agda	--safe --cubical-compatible
+core-root	clients/CA38P/Replies.agda	--safe --cubical-compatible
+core-root	clients/CA38P/Reply.agda	--safe --cubical-compatible
+core-root	clients/CA38P/Route.agda	--safe --cubical-compatible
+core-root	clients/CA38P/Statements.agda	--safe --cubical-compatible
+refused	test/refused/CA38P/LaterExclusion.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38P/TalkativeNames.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,223 @@
+an empty input: 3.8 ms (3.6 to 4.2)
+
+all, 180 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 737 (716 to 774), 89; 4; 8; ; 0
+  selection alone | 2158 (2126 to 2329), 5580; 11; 598; ; 0
+  ordinary | 68237 (65830 to 71841), 82017; 2331; 10000; 9057; 111; 1
+  target only | 20719 (20541 to 21972), 76044; 624; 1606; 287; 134; 0
+  z >= 16 | 19420 (19146 to 20822), 70166; 622; 1620; 298; 143; 0
+  aimed | 19721 (19378 to 21015), 67999; 626; 1615; 683; 150; 0
+  the better of the two searches | 18414
+
+all but the large ones, 165 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 676 (657 to 711), 81; 4; 8; ; 0
+  selection alone | 2095 (2066 to 2263), 5570; 19; 598; ; 0
+  ordinary | 18715 (18164 to 20178), 34566; 596; 2439; 2348; 110; 0
+  target only | 9798 (9729 to 10229), 32347; 315; 600; 284; 120; 0
+  z >= 16 | 8447 (8315 to 8876), 26469; 279; 601; 137; 137; 0
+  aimed | 8073 (7990 to 8387), 24871; 246; 598; 61; 144; 0
+  the better of the two searches | 7779
+
+route: names, 13 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 51 (50 to 54), 2; 4; 4; ; 0
+  selection alone | 51 (48 to 54), 2; 4; 4; ; 0
+  ordinary | 594 (574 to 684), 911; 226; 226; 164; 5; 0
+  target only | 181 (175 to 189), 429; 62; 62; 5; 12; 0
+  z >= 16 | 193 (191 to 203), 481; 61; 61; 18; 11; 0
+  aimed | 175 (171 to 185), 417; 61; 61; 2; 12; 0
+  the better of the two searches | 174
+
+route: guard, 11 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 44 (42 to 46), 2; 4; 4; ; 0
+  selection alone | 43 (42 to 45), 2; 4; 4; ; 0
+  ordinary | 4059 (3848 to 4447), 5042; 2439; 2439; 2348; 7; 0
+  target only | 481 (474 to 504), 1767; 187; 187; 142; 8; 0
+  z >= 16 | 334 (326 to 349), 1170; 127; 127; 1; 11; 0
+  aimed | 335 (330 to 345), 1180; 125; 125; 3; 10; 0
+  the better of the two searches | 332
+
+route: two, 120 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 482 (469 to 507), 40; 4; 5; ; 0
+  selection alone | 498 (484 to 525), 67; 5; 7; ; 0
+  ordinary | 62019 (59862 to 65227), 70556; 2498; 10000; 9057; 63; 1
+  target only | 18489 (18329 to 19600), 68339; 722; 1606; 287; 79; 0
+  z >= 16 | 17327 (17083 to 18669), 63007; 726; 1620; 298; 86; 0
+  aimed | 17641 (17323 to 18861), 60892; 729; 1615; 683; 94; 0
+  the better of the two searches | 16348
+
+route: none, 36 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 160 (156 to 170), 45; 7; 8; ; 0
+  selection alone | 1566 (1549 to 1705), 5508; 289; 598; ; 0
+  ordinary | 1566 (1545 to 1646), 5508; 292; 597; 2; 36; 0
+  target only | 1568 (1552 to 1680), 5508; 290; 600; 3; 35; 0
+  z >= 16 | 1566 (1546 to 1717), 5508; 287; 601; 3; 35; 0
+  aimed | 1570 (1553 to 1637), 5509; 288; 598; 3; 34; 0
+  the better of the two searches | 1561
+
+two pairs, small x, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 60 (57 to 65), 4; 4; 4; ; 0
+  selection alone | 62 (60 to 66), 5; 4; 4; ; 0
+  ordinary | 3054 (2942 to 3209), 5081; 1345; 1345; 1186; 6; 0
+  target only | 1688 (1664 to 1749), 5762; 399; 399; 284; 10; 0
+  z >= 16 | 1394 (1373 to 1449), 4540; 367; 367; 137; 11; 0
+  aimed | 1232 (1215 to 1287), 3755; 361; 361; 5; 14; 0
+  the better of the two searches | 1238
+
+two pairs, large x, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 62 (59 to 67), 6; 4; 4; ; 0
+  selection alone | 63 (62 to 65), 9; 5; 5; ; 0
+  ordinary | 3672 (3592 to 4404), 5710; 1768; 1768; 1510; 11; 0
+  target only | 1714 (1697 to 1768), 5982; 334; 334; 120; 6; 0
+  z >= 16 | 1276 (1262 to 1351), 4156; 335; 335; 74; 14; 0
+  aimed | 1195 (1181 to 1273), 3820; 332; 332; 2; 14; 0
+  the better of the two searches | 1208
+
+two pairs and names, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 61 (60 to 65), 7; 4; 4; ; 0
+  selection alone | 69 (67 to 77), 22; 7; 7; ; 0
+  ordinary | 1208 (1175 to 1325), 2728; 650; 650; 143; 9; 0
+  target only | 1314 (1305 to 1376), 4642; 507; 507; 223; 7; 0
+  z >= 16 | 932 (910 to 1219), 2928; 512; 512; 7; 12; 0
+  aimed | 987 (975 to 1045), 3218; 511; 511; 50; 11; 0
+  the better of the two searches | 916
+
+two pairs, dense answers, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 59 (57 to 63), 3; 4; 4; ; 0
+  selection alone | 59 (57 to 64), 4; 4; 4; ; 0
+  ordinary | 1234 (1197 to 1388), 2404; 340; 340; 198; 7; 0
+  target only | 732 (727 to 789), 2420; 157; 157; 5; 13; 0
+  z >= 16 | 727 (712 to 757), 2389; 157; 157; 5; 13; 0
+  aimed | 723 (708 to 748), 2284; 157; 157; 3; 14; 0
+  the better of the two searches | 716
+
+two pairs, forced target, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 61 (58 to 64), 5; 5; 5; ; 0
+  selection alone | 62 (60 to 66), 7; 4; 4; ; 0
+  ordinary | 911 (891 to 945), 2835; 304; 304; 291; 5; 0
+  target only | 300 (295 to 309), 856; 92; 92; 62; 14; 0
+  z >= 16 | 398 (389 to 417), 1084; 92; 92; 70; 8; 0
+  aimed | 261 (254 to 275), 626; 65; 65; 12; 13; 0
+  the better of the two searches | 238
+
+two pairs, large, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 61 (59 to 65), 7; 4; 4; ; 0
+  selection alone | 63 (60 to 66), 10; 4; 4; ; 0
+  ordinary | 49522 (47563 to 51664), 47451; 10000; 10000; 9057; 1; 1
+  target only | 10922 (10789 to 11743), 43697; 1606; 1606; 287; 14; 0
+  z >= 16 | 10973 (10831 to 12062), 43697; 1620; 1620; 298; 6; 0
+  aimed | 11648 (11352 to 12629), 43128; 1615; 1615; 683; 6; 0
+  the better of the two searches | 10635
+
+two pairs, little fuel, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 59 (57 to 62), 3; 4; 4; ; 0
+  selection alone | 60 (57 to 63), 4; 4; 4; ; 0
+  ordinary | 776 (736 to 975), 1471; 608; 608; 293; 13; 0
+  target only | 630 (621 to 666), 1860; 315; 315; 60; 8; 0
+  z >= 16 | 586 (577 to 708), 1706; 320; 320; 62; 10; 0
+  aimed | 587 (579 to 612), 1710; 317; 317; 61; 10; 0
+  the better of the two searches | 475
+
+two pairs, little budget, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 59 (58 to 63), 4; 4; 4; ; 0
+  selection alone | 60 (59 to 64), 5; 4; 4; ; 0
+  ordinary | 1640 (1578 to 1717), 2734; 596; 596; 373; 9; 0
+  target only | 1082 (1059 to 1149), 2691; 279; 279; 57; 8; 0
+  z >= 16 | 980 (953 to 1054), 2331; 279; 279; 57; 12; 0
+  aimed | 945 (932 to 994), 2171; 274; 274; 51; 13; 0
+  the better of the two searches | 859
+
+three pairs, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 61 (59 to 63), 5; 4; 4; ; 0
+  selection alone | 65 (63 to 68), 12; 5; 5; ; 0
+  ordinary | 64 (62 to 68), 12; 5; 5; 0; 15; 0
+  target only | 64 (62 to 67), 12; 5; 5; 0; 15; 0
+  z >= 16 | 64 (63 to 68), 12; 5; 5; 0; 15; 0
+  aimed | 65 (63 to 71), 12; 5; 5; 0; 15; 0
+  the better of the two searches | 63
+
+y is or isn't u, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 75 (72 to 81), 36; 8; 8; ; 0
+  selection alone | 1456 (1443 to 1593), 5423; 598; 598; ; 0
+  ordinary | 1457 (1441 to 1531), 5423; 597; 597; 2; 15; 0
+  target only | 1459 (1445 to 1567), 5423; 600; 600; 3; 14; 0
+  z >= 16 | 1458 (1440 to 1605), 5423; 601; 601; 3; 14; 0
+  aimed | 1460 (1447 to 1520), 5423; 598; 598; 3; 13; 0
+  the better of the two searches | 1453
+
+one pair or names, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 59 (58 to 62), 3; 4; 4; ; 0
+  selection alone | 59 (56 to 63), 3; 4; 4; ; 0
+  ordinary | 4361 (4137 to 4751), 5609; 2439; 2439; 2348; 8; 0
+  target only | 568 (558 to 592), 2017; 187; 187; 142; 12; 0
+  z >= 16 | 432 (424 to 450), 1471; 127; 127; 18; 14; 0
+  aimed | 412 (406 to 430), 1413; 125; 125; 0; 15; 0
+  the better of the two searches | 414
+
+mixed, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the better of the two searches; within 2 ms of it; stopped after 10 s
+  CA37Q's selection alone | 60 (57 to 66), 5; 5; 5; ; 0
+  selection alone | 80 (78 to 86), 76; 19; 19; ; 0
+  ordinary | 338 (332 to 364), 560; 155; 155; 134; 12; 0
+  target only | 246 (243 to 271), 683; 125; 125; 44; 13; 0
+  z >= 16 | 200 (196 to 238), 429; 80; 80; 2; 14; 0
+  aimed | 206 (199 to 219), 438; 83; 83; 3; 12; 0
+  the better of the two searches | 198
+
+where target only loses most, in ms: its time, the better one, and the selection alone
+  two pairs, large, x up to 32, z up to 19, target 118, budget 1000, fuel 1000, ((7, 21, 10), (7, 21, 19)): 625, 338, 4
+  two pairs, small x, x up to 29, z up to 12, target 67, budget 1000, fuel 1000, ((7, 4, 1), (7, 4, 2)): 399, 115, 4
+  two pairs and names, x up to 28, z up to 15, target 78, budget 1000, fuel 1000, ((7, 16, 5), (7, 19, 7), (6, 3, 0)): 368, 146, 7
+  one pair or names, x up to 25, z up to 8, target 54, budget 1000, fuel 1000, ((7, 2, 1),): 187, 45, 4
+  two pairs, small x, x up to 26, z up to 20, target 77, budget 1000, fuel 1000, ((7, 2, 1), (7, 4, 3)): 368, 230, 4
+
+where z >= 16 loses most, in ms: its time, the better one, and the selection alone
+  two pairs, large, x up to 32, z up to 19, target 118, budget 1000, fuel 1000, ((7, 21, 10), (7, 21, 19)): 636, 338, 4
+  two pairs, small x, x up to 26, z up to 20, target 77, budget 1000, fuel 1000, ((7, 2, 1), (7, 4, 3)): 367, 230, 4
+  two pairs, large x, x up to 26, z up to 20, target 36, budget 1000, fuel 1000, ((7, 25, 24), (7, 25, 10)): 327, 253, 5
+  two pairs, forced target, x up to 33, z up to 8, target 4, budget 1000, fuel 1000, ((7, 6, 3), (7, 16, 11)): 92, 22, 4
+  two pairs, little fuel, x up to 20, z up to 27, target 130, budget 1000, fuel 17, ((7, 10, 6), (7, 19, 7)): 77, 15, 4
+
+where aimed loses most, in ms: its time, the better one, and the selection alone
+  two pairs, large, x up to 28, z up to 33, target 97, budget 1000, fuel 1000, ((7, 18, 4), (7, 17, 7)): 1469, 786, 4
+  two pairs, large, x up to 32, z up to 19, target 118, budget 1000, fuel 1000, ((7, 21, 10), (7, 21, 19)): 628, 338, 4
+  two pairs, little fuel, x up to 20, z up to 27, target 130, budget 1000, fuel 17, ((7, 10, 6), (7, 19, 7)): 76, 15, 4
+  two pairs, little budget, x up to 17, z up to 27, target 61, budget 1, fuel 1000, ((7, 3, 1), (7, 17, 5)): 274, 223, 4
+  two pairs and names, x up to 24, z up to 8, target 85, budget 1000, fuel 1000, ((7, 22, 12), (7, 13, 7), (6, 24, 0)): 89, 39, 4
+
+most live kB that a collection saw, one process each, -A64k -G1; the first three requests of each group
+an empty input: 53
+two pairs, small x, x up to 29, z up to 12, target 67 | CA37Q's selection alone 79; selection alone 83; ordinary 678; target only 2043; z >= 16 678; aimed 678
+two pairs, small x, x up to 8, z up to 45, target 10 | CA37Q's selection alone 72; selection alone 72; ordinary 250; target only 529; z >= 16 529; aimed 517
+two pairs, small x, x up to 27, z up to 2, target 87 | CA37Q's selection alone 79; selection alone 80; ordinary 243; target only 506; z >= 16 243; aimed 488
+two pairs, large x, x up to 6, z up to 0, target 11 | CA37Q's selection alone 71; selection alone 71; ordinary 80; target only 100; z >= 16 80; aimed 80
+two pairs, large x, x up to 9, z up to 0, target 25 | CA37Q's selection alone 72; selection alone 72; ordinary 85; target only 103; z >= 16 85; aimed 86
+two pairs, large x, x up to 21, z up to 0, target 42 | CA37Q's selection alone 80; selection alone 80; ordinary 171; target only 469; z >= 16 168; aimed 171
+two pairs and names, x up to 24, z up to 1, target 9 | CA37Q's selection alone 78; selection alone 79; ordinary 213; target only 438; z >= 16 213; aimed 213
+two pairs and names, x up to 15, z up to 8, target 60 | CA37Q's selection alone 77; selection alone 77; ordinary 168; target only 231; z >= 16 168; aimed 249
+two pairs and names, x up to 23, z up to 4, target 55 | CA37Q's selection alone 80; selection alone 80; ordinary 260; target only 773; z >= 16 259; aimed 260
+two pairs, dense answers, x up to 13, z up to 16, target 47 | CA37Q's selection alone 73; selection alone 75; ordinary 247; target only 522; z >= 16 522; aimed 249
+two pairs, dense answers, x up to 17, z up to 31, target 88 | CA37Q's selection alone 76; selection alone 76; ordinary 562; target only 1066; z >= 16 1066; aimed 1063
+two pairs, dense answers, x up to 5, z up to 17, target 49 | CA37Q's selection alone 69; selection alone 71; ordinary 107; target only 143; z >= 16 143; aimed 149
+two pairs, forced target, x up to 33, z up to 8, target 4 | CA37Q's selection alone 83; selection alone 89; ordinary 610; target only 753; z >= 16 610; aimed 764
+two pairs, forced target, x up to 21, z up to 12, target 6 | CA37Q's selection alone 79; selection alone 79; ordinary 364; target only 313; z >= 16 364; aimed 338
+two pairs, forced target, x up to 27, z up to 4, target 6 | CA37Q's selection alone 79; selection alone 82; ordinary 325; target only 572; z >= 16 324; aimed 323
+two pairs, large, x up to 32, z up to 19, target 118 | CA37Q's selection alone 84; selection alone 89; ordinary 1053; target only 1723; z >= 16 1723; aimed 1723
+two pairs, large, x up to 26, z up to 29, target 110 | CA37Q's selection alone 82; selection alone 82; ordinary 1084; target only 2050; z >= 16 2050; aimed 2050
+two pairs, large, x up to 26, z up to 41, target 64 | CA37Q's selection alone 83; selection alone 83; ordinary 1404; target only 4126; z >= 16 4126; aimed 4126
+two pairs, little fuel, x up to 10, z up to 18, target 0 | CA37Q's selection alone 73; selection alone 73; ordinary 156; target only 149; z >= 16 149; aimed 149
+two pairs, little fuel, x up to 10, z up to 23, target 47 | CA37Q's selection alone 73; selection alone 73; ordinary 210; target only 413; z >= 16 413; aimed 413
+two pairs, little fuel, x up to 20, z up to 37, target 106 | CA37Q's selection alone 77; selection alone 79; ordinary 775; target only 1537; z >= 16 1537; aimed 1537
+two pairs, little budget, x up to 12, z up to 7, target 29 | CA37Q's selection alone 72; selection alone 74; ordinary 153; target only 338; z >= 16 153; aimed 153
+two pairs, little budget, x up to 17, z up to 27, target 61 | CA37Q's selection alone 77; selection alone 77; ordinary 500; target only 5359; z >= 16 5359; aimed 5359
+two pairs, little budget, x up to 11, z up to 39, target 119 | CA37Q's selection alone 73; selection alone 73; ordinary 357; target only 477; z >= 16 477; aimed 477
+three pairs, x up to 25, z up to 14, target 24 | CA37Q's selection alone 79; selection alone 81; ordinary 81; target only 81; z >= 16 81; aimed 79
+three pairs, x up to 20, z up to 38, target 151 | CA37Q's selection alone 78; selection alone 81; ordinary 81; target only 81; z >= 16 81; aimed 81
+three pairs, x up to 20, z up to 35, target 149 | CA37Q's selection alone 76; selection alone 79; ordinary 80; target only 80; z >= 16 80; aimed 80
+y is or isn't u, x up to 17, z up to 38, target 17 | CA37Q's selection alone 76; selection alone 77; ordinary 78; target only 78; z >= 16 78; aimed 78
+y is or isn't u, x up to 29, z up to 15, target 39 | CA37Q's selection alone 80; selection alone 81; ordinary 82; target only 82; z >= 16 82; aimed 82
+y is or isn't u, x up to 30, z up to 33, target 72 | CA37Q's selection alone 88; selection alone 88; ordinary 88; target only 88; z >= 16 88; aimed 88
+one pair or names, x up to 14, z up to 16, target 86 | CA37Q's selection alone 74; selection alone 74; ordinary 211; target only 168; z >= 16 168; aimed 178
+one pair or names, x up to 4, z up to 4, target 0 | CA37Q's selection alone 69; selection alone 69; ordinary 77; target only 74; z >= 16 77; aimed 74
+one pair or names, x up to 6, z up to 30, target 50 | CA37Q's selection alone 70; selection alone 70; ordinary 131; target only 228; z >= 16 228; aimed 222
+mixed, x up to 7, z up to 15, target 11 | CA37Q's selection alone 72; selection alone 73; ordinary 119; target only 212; z >= 16 119; aimed 201
+mixed, x up to 21, z up to 11, target 82 | CA37Q's selection alone 78; selection alone 80; ordinary 80; target only 80; z >= 16 80; aimed 81
+mixed, x up to 21, z up to 15, target 77 | CA37Q's selection alone 78; selection alone 80; ordinary 443; target only 814; z >= 16 443; aimed 442
