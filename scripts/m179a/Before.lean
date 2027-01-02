@@ -22,11 +22,11 @@ open Cleap.Bridge.M174Divide (look)
 
 /-- **The request in rows**, or why the search isn't for it. A plain list of guards is read as it stands where any result will do. A requested value is always read by coefficients (step M170), and so is any result of a query that
 gives names to sums (step M163). If a query for any result isn't read so either, it may have choices, and then each alternative is read. -/
-def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning)) := do
+def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning NegFind.Later)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
-  let coefficients (rows : Expr) (claim : Target → Known → Meaning) (otherwise : MetaM (Except Why (NegFind.Task Meaning))) : MetaM (Except Why (NegFind.Task Meaning)) := do
+  let coefficients (rows : Expr) (claim : Target → Known → Meaning) (otherwise : MetaM (Except Why (NegFind.Task Meaning NegFind.Later))) : MetaM (Except Why (NegFind.Task Meaning NegFind.Later)) := do
     let some rows ← read? (Option (Nat × List Con)) rows | return .error (.unread "guards")
     let some (n, gs) := rows | otherwise
     return .ok (.plain ⟨k, t.body, ``M163Any.numberOf, ← allNames n a.type.getAppArgs, gs⟩ (claim t k))

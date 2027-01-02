@@ -62,11 +62,14 @@ structure Problem where
 /-- What an answer of the search means: the statement for the kernel, with its proof. -/
 abbrev Meaning := Direct → MetaM Claim
 
-/-- **What the request asks for**: one search, or one for each alternative of a query with choices, for any result (step M178A) or for the value `m` (step M179A). `μ` is what gives an answer its meaning, here always `Meaning`. It is a parameter so that the theorems which Lean
+/-- **What the request asks for**: one search, or one for each alternative of a query with choices, for any result (step M178A) or for the value `m` (step M179A). `μ` is what gives an answer its meaning, here always `Meaning`, and `ν` is a way to read the query again, here always `Later`. They are parameters so that the theorems which Lean
 makes for this type don't speak of `MetaM`. -/
-inductive Task (μ : Type) where
+inductive Task (μ ν : Type) where
   | plain (p : Problem) (claim : μ)
-  | choice (t : Target) (k : Known) (m : Option Nat) (ways : List (Option M178Find.Way)) (later : List (MetaM (Option Target)))
+  | choice (t : Target) (k : Known) (m : Option Nat) (ways : List (Option M178Find.Way)) (later : List ν)
+
+/-- Another reading of the query, if there is one. -/
+abbrev Later := MetaM (Option Target)
 
 /-- **The same query with each alternative written out, and the unknowns, guards and choices of the names that it needs in front**, and the proof that it has the same results (steps M202 and M211). -/
 def front (t : Target) : MetaM Target :=
@@ -83,7 +86,7 @@ def alternatives (a : Asked) (t : Target) (k : Known) : MetaM (Except Why (Optio
     | none => w)
 
 /-- **`t`'s query, read by coefficients** (steps M163 and M170). If it isn't read so, it may have choices, and then each alternative is read by itself. -/
-def coefficients (a : Asked) (t : Target) (k : Known) (later : List (MetaM (Option Target))) : MetaM (Except Why (Task Meaning)) := do
+def coefficients (a : Asked) (t : Target) (k : Known) (later : List Later) : MetaM (Except Why (Task Meaning Later)) := do
   let (rows, claim) ← if a.isValue then pure (← mkAppM ``M170Value.valueRows #[k.nums, t.body, k.value], M170Value.claim)
     else pure (← mkAppM ``M163Any.anyRows #[k.nums, t.body], M163Any.claim)
   let some rows ← read? (Option (Nat × List Con)) rows | return .error (.unread "guards")
@@ -92,10 +95,10 @@ def coefficients (a : Asked) (t : Target) (k : Known) (later : List (MetaM (Opti
   return .ok (.plain ⟨k, t.body, ``M163Any.numberOf, names, gs⟩ (claim t k))
 
 /-- **What is tried where the query isn't read as it was written**, in this order: with what its names have in front, and with a case for each number that it matches on (step M226A). Each starts from the query as it was written. -/
-def readings (a : Asked) (t : Target) (k : Known) : List (MetaM (Option Target)) := [some <$> front t, M226Cases.cased a.type.getAppArgs k t]
+def readings (a : Asked) (t : Target) (k : Known) : List Later := [some <$> front t, M226Cases.cased a.type.getAppArgs k t]
 
 /-- The first of these readings that reads something. -/
-def reread (a : Asked) (k : Known) : List (MetaM (Option Target)) → MetaM (Except Why (Task Meaning))
+def reread (a : Asked) (k : Known) : List Later → MetaM (Except Why (Task Meaning Later))
   | [] => return .error (.outside .form)
   | next :: later => do
     if let some t ← next then if let .ok p ← coefficients a t k later then return .ok p
@@ -103,7 +106,7 @@ def reread (a : Asked) (k : Known) : List (MetaM (Option Target)) → MetaM (Exc
 
 /-- **The request in rows**, or why the search isn't for it. A plain list of guards is read as it stands where any result will do. A requested value is always read by coefficients (step M170), and so is any result of a query that
 gives names to sums (step M163). A query of which nothing is read so is read in other ways (`readings`). -/
-def problem (a : Asked) : MetaM (Except Why (Task Meaning)) := do
+def problem (a : Asked) : MetaM (Except Why (Task Meaning Later)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
@@ -119,7 +122,7 @@ def problem (a : Asked) : MetaM (Except Why (Task Meaning)) := do
 def question (t : Target) (k : Known) (m : Option Nat) : M178Find.Question MetaM := { m.elim (M178Find.anyResult t k) (M179Find.oneValue t k) with cases := (t.cases.map (·.ways)).getD [] }
 
 /-- **Another reading of the alternatives**, if it reads more of them than `ws`. Where they are the same alternatives, it has to read each that `ws` has (step M202A). -/
-def more (a : Asked) (k : Known) (next : MetaM (Option Target)) (ws : List (Option M178Find.Way)) : MetaM (Option (M178Find.Question MetaM × List (Option M178Find.Way))) := do
+def more (a : Asked) (k : Known) (next : Later) (ws : List (Option M178Find.Way)) : MetaM (Option (M178Find.Question MetaM × List (Option M178Find.Way))) := do
   let some t ← next | return none
   let .ok (m, ws') ← alternatives a t k | return none
   unless ws.countP Option.isSome < ws'.countP Option.isSome && (t.cases.isSome || (ws.zip ws').all fun (w, w') => w.isNone || w'.isSome) do return none

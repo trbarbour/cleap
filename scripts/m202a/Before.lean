@@ -21,7 +21,7 @@ open Cleap.Bridge.M194Stops (look)
 open Cleap.Bridge.NegFind hiding problem answer respond
 
 /-- `NegFind.problem` without step M202A. -/
-def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning)) := do
+def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning NegFind.Later)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
