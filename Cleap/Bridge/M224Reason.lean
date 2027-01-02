@@ -1,4 +1,5 @@
 import Cleap.Bridge.M159Confirm
+import Cleap.Bridge.M137Cheap
 import Cleap.Bridge.NegFindParts
 
 /-!
@@ -104,44 +105,44 @@ open Cleap.Bridge.NegTable (Table)
 open Cleap.Bridge.ValRule (libXV)
 open Cleap.Bridge.M107Read
 
-variable {Γ : Ctx} {a : Ty} {tbl : Table libXV.Root} {ns : List Nat} {e : Tm Γ a} {D : Derivation} {n : Nat} {rows more : List Con}
+variable {Γ : Ctx} {a : Ty}
 
-/-- **What the quick reading works out is the command's refusal**, if the data is the request's: for a request about every value, -/
-theorem quick_guards (ht : About.guards.root ∈ tbl.names) (h : system (at_ ns) 0 e = (n, rows)) :
-    refusalAt tbl ns e D .guards = (check n rows D).map .derivation := by
+/-- The command's refusal of a derivation, on data, for a table that has the entry. Compiled. -/
+def refusalOf (ns : List Nat) (e : Tm Γ a) (D : Derivation) (b : About) : Option M19Cert.Refusal := (b.check (at_ ns) e D).map .derivation
+
+/-- **It is the command's**, if the data is the request's. -/
+theorem refusalOf_eq {tbl : Table libXV.Root} {ns : List Nat} {e : Tm Γ a} {D : Derivation} {b : About} (ht : b.root ∈ tbl.names) : refusalOf ns e D b = refusalAt tbl ns e D b := by
   unfold refusalAt
   rw [ite_eq_left ht]
-  show (guardsAt (at_ ns) e D).map _ = _
-  unfold guardsAt
-  rw [h]
-
-/-- and for one about a value, whose equation adds rows. -/
-theorem quick_value {m : Option Nat} (ht : (About.value m).root ∈ tbl.names) (h : system (at_ ns) 0 e = (n, rows)) (hm : consAt (at_ ns) e m = more) :
-    refusalAt tbl ns e D (.value m) = (check n (rows ++ more) D).map .derivation := by
-  unfold refusalAt
-  rw [ite_eq_left ht]
-  show (valueAt (at_ ns) e m D).map _ = _
-  unfold valueAt
-  rw [h, hm]
+  rfl
 
 end Theory
 
-/-- `refusalAt`, on data. The request's rows are read by reduction, and the lines are worked out by compiled code. `none` where something isn't data, where the table lacks the entry, and where nothing is wrong. -/
+/-- A query's body as data, if it is written with constructors once its name is unfolded, as the generators write it. The types are read from the term's type. -/
+def bodyOf (body : Expr) : MetaM (Option ((Γ : Cleap.Source.Ctx) × (a : Cleap.Source.Ty) × Cleap.Source.Tm Γ a)) := do
+  let .app (.app _ Γ) a ← whnf (← inferType body) | return none
+  let (some Γ, some a) := (← NegFind.read? Cleap.Source.Ctx Γ, ← NegFind.read? Cleap.Source.Ty a) | return none
+  return (M137Cheap.readTm readDepth Γ a (← withTransparency .all (whnf body))).map (⟨Γ, a, ·⟩)
+
+/-- What a derivation is about, as data. -/
+def aboutOf (about : Expr) : MetaM (Option M107Read.About) := do
+  if about.isConstOf ``M107Read.About.guards then return some .guards
+  return (← NegFind.read? (Option Nat) about.appArg!).map .value
+
+/-- The refusal from data. `none` where something isn't data, where the table lacks the entry, and where nothing is wrong. -/
 def quick? (r : Asked) (w : Expr) : MetaM (Option M19Cert.Refusal) := do
   let some (about, D) ← M107Read.readDerivation (r.point?.map (·.1)) w | return none
   let some D ← dataOf D | return none
+  let some about ← aboutOf about | return none
+  let some roots ← NegTableGen.readList NegTableGen.readRoot readDepth (← mkAppM ``NegTable.Table.names #[r.tbl]) | return none
+  unless roots.contains about.root do return none
   let some ns ← M107Read.readNums readDepth r.ρ | return none
-  let numbers ← mkAppM ``M107Read.at_ #[toExpr ns]
-  let root ← withTransparency .all (whnf (← mkAppM ``M107Read.About.root #[about]))
-  let listed ← mkDecide (← mkAppM ``Membership.mem #[← mkAppM ``NegTable.Table.names #[r.tbl], root])
-  unless (← withTransparency .all (whnf listed)).isConstOf ``Bool.true do return none
-  let some (n, rows) ← NegFind.read? (Nat × List Con) (← mkAppM ``system #[numbers, mkRawNatLit 0, r.body]) | return none
-  let some more ← if about.isConstOf ``M107Read.About.guards then pure (some []) else NegFind.read? (List Con) (← mkAppM ``M107Read.consAt #[numbers, r.body, about.appArg!]) | return none
-  return (check n (rows ++ more) D).map .derivation
+  let some ⟨_, _, e⟩ ← bodyOf r.body | return none
+  return refusalOf ns e D about
 
-/-- **Why the evidence is refused**: from the data, or else as the command reads it. An interruption is thrown on. Any other limit on the way leaves the reading to the command. -/
+/-- **Why the evidence is refused**: from the data, or else as the command reads it. `tryCatchRuntimeEx` throws an interruption on. Any other limit on the way leaves the reading to the command. -/
 def quickReason (r : Asked) (w : Expr) : MetaM (Except Exception (Option M19Cert.Refusal)) := do
-  if let some why ← tryCatchRuntimeEx (quick? r w) fun x => if x.isInterrupt then throw x else return none then return .ok (some why)
+  if let some why ← tryCatchRuntimeEx (quick? r w) fun _ => return none then return .ok (some why)
   readReason r w
 
 /-! ## The command, with a clock between its parts -/
