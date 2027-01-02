@@ -1,0 +1,2 @@
+# Step REP220 (doc/TASK-LEAN-AFTER-1702.md): the order rules of steps REP205 to REP207 joined with the exclusions.
+Cleap/Tests/REP220Join.lean

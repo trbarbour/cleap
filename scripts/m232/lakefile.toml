@@ -1,0 +1,14 @@
+# Step M232: a second search that begins among the first one's divisions, outside the build. PROTOCOL.md says what is asked.
+name = "M232"
+defaultTargets = ["Ask"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Ask"

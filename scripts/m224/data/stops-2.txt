@@ -1,0 +1,44 @@
+  1 wrong evidence: refused, reason not read -> refused, reason not read
+ 22 wrong evidence: refused, with a reason -> refused, with a reason
+  2 wrong evidence: undecided -> undecided
+  4 right evidence: accepted -> accepted
+  8 right evidence: undecided -> undecided
+request, ms before, ms after, ratio
+right-1	13.5	13.4	0.993
+first-1	24.2	23.8	0.985
+second-1	32.4	33.7	1.038
+end-1	34.3	34.7	1.012
+right-2001	225.5	230.0	1.020
+first-2001	235.1	241.4	1.027
+second-2001	244.1	258.6	1.059
+end-2001	256.8	255.0	0.993
+right-5001	496.2	518.8	1.045
+first-5001	513.6	522.8	1.018
+second-5001	545.3	546.3	1.002
+end-5001	530.1	525.0	0.990
+right-7001	500.4	515.8	1.031
+first-7001	507.6	523.3	1.031
+second-7001	531.9	525.6	0.988
+end-7001	538.2	520.5	0.967
+right-20001	520.6	508.8	0.977
+first-20001	537.3	519.2	0.966
+second-20001	546.7	528.2	0.966
+end-20001	530.1	525.4	0.991
+right-1000000001	512.4	513.2	1.002
+first-1000000001	523.5	510.5	0.975
+second-1000000001	568.2	523.6	0.922
+end-1000000001	543.7	529.2	0.973
+chain-100	111.1	110.2	0.992
+chainbad-100	439.5	434.5	0.989
+chain-400	585.0	463.8	0.793
+chainbad-400	1921.6	1914.5	0.996
+stop-chain-50	672.8	658.4	0.979
+stop-chainbad-50	737.9	797.4	1.081
+stop-chain-100	885.4	875.8	0.989
+stop-chainbad-100	1146.2	1156.2	1.009
+stop-value	554.2	546.3	0.986
+computed-right-5001	552.7	582.0	1.053
+computed-first-5001	565.1	559.1	0.989
+beats-right	97.2	98.7	1.016
+beats-first	97.5	97.2	0.997
+every claim holds
