@@ -3,9 +3,9 @@
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
 
-**Latest Lean assignments after #1635** · [Review](doc/REVIEW-LEAN-AFTER-1635.md) · [Twenty-one briefs](doc/TASK-LEAN-AFTER-1635.md#dispatch) · [Checkpoint](doc/HANDOVER-LEAN.md#current-checkpoint-after-1635)
+**Latest Lean assignments after #1702** · [Review](doc/REVIEW-LEAN-AFTER-1702.md) · [23 briefs](doc/TASK-LEAN-AFTER-1702.md#dispatch) · [Checkpoint](doc/HANDOVER-LEAN.md#current-checkpoint-after-1702)
 
-LU13, M215–223 and REP202–212 start independently on #1699. Reserve LU13 for usability. Prioritise M215, M217–218, REP202–205 and REP210. Preserve local owners, including #1700. Follow CHECKS rule 5 for bounded batches. This supersedes previous Lean start lists.
+LU14, M224–232 and REP213–225 start independently on #1761. Reserve LU14 for usability. Prioritise M224–225, M228–229, REP213–214, REP217–218 and REP221. Claude checks local ownership, schedules and integrates. Follow CHECKS rule 5. This supersedes previous Lean start lists.
 
 One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
