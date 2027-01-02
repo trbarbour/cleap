@@ -1,3 +1,7 @@
+decl 34 none
+proof 32 none
+proof 82 propext + Quot.sound
+found:
 decl 32 none
 proof 32 none
 proof 83 propext + Quot.sound
