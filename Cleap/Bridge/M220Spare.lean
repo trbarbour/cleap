@@ -1,17 +1,17 @@
 import Cleap.Bridge.M212Fall
 
 /-!
-# Cleap.Bridge.M220Spare: up to two equal parts for the check of a found result (step M220, an experiment)
+# Cleap.Bridge.M220Spare: up to two equal parts for the check of a found result (steps M220 and M220A)
 
 doc/TASK-LEAN-AFTER-1635.md M220; doc/reports/REPORT-M220.md. Step M212 found answers of the table that step M197A's rule loses: the check of a found result has one equal part, is stopped just before its end, and the table then has too little. A smaller part would lose answers that checks give now. So the one rule of this step gives more:
 
 * `spare`: up to **two** equal parts, but the second only where each alternative that comes after can still have both of its parts, one for its search and one for a check, within three quarters of the whole limit.
-* `accepts_mono`: **no answer of a check is lost**, against `share`, the command's rule.
+* `accepts_mono`: **no answer of a check is lost**, against `share`, the rule of step M197A.
 * `ran_spare`, `spare_le_left`: **the spending inequality.** A failed check costs the table at most one equal part more than with `share`, and two more than without any. So an answer of the table can still be lost, if it had less than that.
 * `three_quarters`: with nothing over, a round leaves the table a quarter of the whole limit, as `M197Found.three_quarters` has it for `share`. What the searches are over comes on top.
 * `failed_costs`, `less_misses`: **no rule avoids both kinds of loss.** Whatever it allows is lost to the table if the check fails, and one that allows less than another misses a check that the other accepts.
 
-No command reads this module.
+`#logic_neg_find` has this rule since step M220A, by Tim's choice of 1 January 2027 (`M186Policy.late`). No command reads this module.
 -/
 
 namespace Cleap.Bridge.M220Spare
@@ -20,15 +20,14 @@ open Cleap.Bridge.M186Policy (remaining)
 open Cleap.Bridge.M197Found (Allowance Rule left share)
 
 /-- **The rule of this step.** Of what was used, `over` was over what the pieces were allowed. That doesn't count against the second part, since no rule can bound it. Three times the limit of the fast way is three quarters of the whole limit. -/
-def spare : Rule := fun others over limit used all _ _ =>
-  max (remaining limit used all 0) (min (2 * (limit / all)) (3 * limit - 2 * others * (limit / all) - (used - over)))
+def spare : Rule := fun others over limit used all _ _ => M186Policy.late over limit used all others
 
 /-- No check gets less than now. -/
 theorem share_le_spare (others over limit used all part gone : Nat) : share limit used all part gone ≤ spare others over limit used all part gone := Nat.le_max_left _ _
 
 /-- And at most one equal part more. -/
 theorem spare_le_share (others over limit used all part gone : Nat) : spare others over limit used all part gone ≤ share limit used all part gone + limit / all := by
-  unfold spare share remaining
+  unfold spare M186Policy.late share remaining
   generalize limit / all = e
   generalize 3 * limit - 2 * others * e - (used - over) = x
   simp only [Nat.max_def, Nat.min_def]
@@ -122,7 +121,7 @@ theorem after_spare (limit : Nat) (s : Step) (u : Used) :
     simp only [Option.isSome_some, ite_true, Used.sum]
     constructor <;> omega
 
-/-- **The spending inequality**: if all checks fail, the fast way uses at most one equal part more for each found result than with the command's rule. `M212Fall.ran_share` compares that one with no part at all, so together it is two. -/
+/-- **The spending inequality**: if all checks fail, the fast way uses at most one equal part more for each found result than with `share`. `M212Fall.ran_share` compares that one with no part at all, so together it is two. -/
 theorem ran_spare (limit : Nat) : ∀ (ss : List Step) (u : Used), (ran spare limit ss u).sum ≤ (ran share.rule limit ss u).sum + parts limit ss
   | [], _ => Nat.le_refl _
   | s :: ss, u => by
@@ -162,7 +161,7 @@ theorem allowed_near {limit : Nat} (s : Step) {u v : Used} (h : Near limit u v) 
     rw [Nat.sub_eq_zero_of_le g1]
     exact Nat.max_le.2 ⟨Nat.zero_le _, Nat.le_max_right _ _⟩
 
-/-- **Where a check is accepted with the command's rule, one is with this.** -/
+/-- **Where a check is accepted with `share`, one is with this.** -/
 theorem accepts_mono (limit : Nat) : ∀ (ss : List Step) {u v : Used}, Near limit u v → accepts share.rule limit ss u = true → accepts spare limit ss v = true
   | [], _, _, _, h => h
   | s :: ss, u, v, near, h => by
@@ -206,7 +205,7 @@ theorem inside_within {limit all : Nat} : ∀ (ss : List Step) (u : Used), Round
     have e1 : 2 * (ss.length + 1) * (limit / all) = 2 * ss.length * (limit / all) + 2 * (limit / all) := by rw [Nat.mul_add, Nat.add_mul]
     have e2 : 2 * ((ss.length + 1) * (limit / all)) = 2 * ss.length * (limit / all) + 2 * (limit / all) := by rw [← Nat.mul_assoc, e1]
     rw [List.length_cons, e1] at h
-    unfold Step.after Step.allowed Step.searched spare Used.sum remaining
+    unfold Step.after Step.allowed Step.searched spare M186Policy.late Used.sum remaining
     simp only [ha, ho]
     generalize 2 * ss.length * (limit / all) = l at *
     generalize (ss.length + 1) * (limit / all) = m at *
