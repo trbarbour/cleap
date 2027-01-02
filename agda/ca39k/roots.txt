@@ -1,0 +1,3 @@
+clients/CA39K/Controls.agda
+clients/CA39K/Final.agda
+clients/CA39K/Right.agda
